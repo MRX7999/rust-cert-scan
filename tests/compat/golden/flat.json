@@ -1,0 +1,37 @@
+[
+  {
+    "id": "service",
+    "ip": "api.example.test/192.0.2.27",
+    "port": "443",
+    "severity": "INFO",
+    "finding": "file"
+  },
+  {
+    "id": "cert_serialNumber",
+    "ip": "api.example.test/192.0.2.27",
+    "port": "443",
+    "severity": "INFO",
+    "finding": "80123456789ABCDE"
+  },
+  {
+    "id": "cert_fingerprintSHA1",
+    "ip": "api.example.test/192.0.2.27",
+    "port": "443",
+    "severity": "INFO",
+    "finding": "57E2A7BB3B54D00FA0E7A1CD75894C03A60E4EF1"
+  },
+  {
+    "id": "cert_fingerprintSHA256",
+    "ip": "api.example.test/192.0.2.27",
+    "port": "443",
+    "severity": "INFO",
+    "finding": "7B470C7EE3E61329D3C15F64B5DEE0D3BEEBA729ECDE2ECF51A33B37ABEB59F3"
+  },
+  {
+    "id": "scanTime",
+    "ip": "api.example.test/192.0.2.27",
+    "port": "443",
+    "severity": "INFO",
+    "finding": "1"
+  }
+]

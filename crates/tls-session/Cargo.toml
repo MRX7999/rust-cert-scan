@@ -17,4 +17,10 @@ default = []
 openssl-fallback = []
 
 [dependencies]
+rustls = { version = "0.23.49", default-features = false, features = ["std", "tls12", "logging", "ring"] }
 tls-probe.workspace = true
+tokio = { version = "1.54.1", default-features = false, features = ["io-util", "time"] }
+
+[dev-dependencies]
+rcgen = "0.14.12"
+tokio = { version = "1.54.1", default-features = false, features = ["rt", "macros", "io-util", "time"] }

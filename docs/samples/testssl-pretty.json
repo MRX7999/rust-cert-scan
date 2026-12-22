@@ -1,0 +1,100 @@
+{
+  "Invocation": "certscan (offline)",
+  "at": "local:offline",
+  "version": "certscan 0.2.0",
+  "openssl": "not used",
+  "startTime": "1797950211",
+  "scanResult": [
+    {
+      "targetHost": "leaf.pem",
+      "ip": "",
+      "port": "0",
+      "rDNS": "",
+      "service": "file",
+      "pretest": [],
+      "protocols": [],
+      "grease": [],
+      "ciphers": [],
+      "serverPreferences": [],
+      "fs": [],
+      "serverDefaults": [
+        {
+          "id": "cert_serialNumber",
+          "severity": "INFO",
+          "finding": "80123456789ABCDE"
+        },
+        {
+          "id": "cert_fingerprintSHA256",
+          "severity": "INFO",
+          "finding": "7B470C7EE3E61329D3C15F64B5DEE0D3BEEBA729ECDE2ECF51A33B37ABEB59F3"
+        },
+        {
+          "id": "cert_commonName",
+          "severity": "OK",
+          "finding": "api.example.test"
+        },
+        {
+          "id": "cert_expirationStatus",
+          "severity": "OK",
+          "finding": "1106 >= 60 days"
+        },
+        {
+          "id": "cert_notAfter",
+          "severity": "OK",
+          "finding": "2030-01-01 00:00"
+        }
+      ],
+      "headerResponse": [],
+      "vulnerabilities": [],
+      "cipherTests": [],
+      "browserSimulations": [],
+      "rating": []
+    },
+    {
+      "targetHost": "expired.pem",
+      "ip": "",
+      "port": "0",
+      "rDNS": "",
+      "service": "file",
+      "pretest": [],
+      "protocols": [],
+      "grease": [],
+      "ciphers": [],
+      "serverPreferences": [],
+      "fs": [],
+      "serverDefaults": [
+        {
+          "id": "cert_serialNumber",
+          "severity": "INFO",
+          "finding": "123456789ABCDF01"
+        },
+        {
+          "id": "cert_fingerprintSHA256",
+          "severity": "INFO",
+          "finding": "13D1EE229983EDF102894B61D607AA6F5278F73D5B9D2D0BFD5DF336447A7EA0"
+        },
+        {
+          "id": "cert_commonName",
+          "severity": "INFO",
+          "finding": "no CN field in subject"
+        },
+        {
+          "id": "cert_expirationStatus",
+          "severity": "CRITICAL",
+          "finding": "expired"
+        },
+        {
+          "id": "cert_notAfter",
+          "severity": "CRITICAL",
+          "finding": "2020-01-01 00:00"
+        }
+      ],
+      "headerResponse": [],
+      "vulnerabilities": [],
+      "cipherTests": [],
+      "browserSimulations": [],
+      "rating": []
+    }
+  ],
+  "scanTime": 1
+}

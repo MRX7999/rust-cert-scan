@@ -1,0 +1,45 @@
+{
+  "Invocation": "testssl.sh (offline fixture)",
+  "at": "local:openssl",
+  "version": "3.2.5 4f17be93",
+  "openssl": "OpenSSL fixture from test harness",
+  "startTime": "1797949800",
+  "scanResult": [
+    {
+      "targetHost": "api.example.test",
+      "ip": "192.0.2.27",
+      "port": "443",
+      "rDNS": "",
+      "service": "file",
+      "pretest": [],
+      "protocols": [],
+      "grease": [],
+      "ciphers": [],
+      "serverPreferences": [],
+      "fs": [],
+      "serverDefaults": [
+        {
+          "id": "cert_serialNumber",
+          "severity": "INFO",
+          "finding": "80123456789ABCDE"
+        },
+        {
+          "id": "cert_fingerprintSHA1",
+          "severity": "INFO",
+          "finding": "57E2A7BB3B54D00FA0E7A1CD75894C03A60E4EF1"
+        },
+        {
+          "id": "cert_fingerprintSHA256",
+          "severity": "INFO",
+          "finding": "7B470C7EE3E61329D3C15F64B5DEE0D3BEEBA729ECDE2ECF51A33B37ABEB59F3"
+        }
+      ],
+      "headerResponse": [],
+      "vulnerabilities": [],
+      "cipherTests": [],
+      "browserSimulations": [],
+      "rating": []
+    }
+  ],
+  "scanTime": 1
+}

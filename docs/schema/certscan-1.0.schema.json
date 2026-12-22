@@ -1,0 +1,445 @@
+{
+  "$defs": {
+    "CheckResult": {
+      "properties": {
+        "connections": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "cve": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cwe": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "error": {
+          "default": null
+        },
+        "finding": {
+          "$ref": "#/$defs/Finding"
+        },
+        "group": {
+          "type": "string"
+        },
+        "hint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "raw": {
+          "default": null
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Severity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "testssl_id": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "testssl_id",
+        "group",
+        "title",
+        "status",
+        "severity",
+        "finding",
+        "raw",
+        "error"
+      ],
+      "type": "object"
+    },
+    "Finding": {
+      "type": "string"
+    },
+    "ScanMeta": {
+      "properties": {
+        "args": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "config_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "evaluated_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "preset": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profile": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "started_at": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "started_at",
+        "finished_at",
+        "duration_ms",
+        "args",
+        "preset",
+        "profile",
+        "config_hash"
+      ],
+      "type": "object"
+    },
+    "Scanner": {
+      "properties": {
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "commit"
+      ],
+      "type": "object"
+    },
+    "Severity": {
+      "oneOf": [
+        {
+          "const": "OK",
+          "type": "string"
+        },
+        {
+          "const": "INFO",
+          "type": "string"
+        },
+        {
+          "const": "LOW",
+          "type": "string"
+        },
+        {
+          "const": "MEDIUM",
+          "type": "string"
+        },
+        {
+          "const": "HIGH",
+          "type": "string"
+        },
+        {
+          "const": "CRITICAL",
+          "type": "string"
+        }
+      ]
+    },
+    "Status": {
+      "oneOf": [
+        {
+          "const": "ok",
+          "type": "string"
+        },
+        {
+          "const": "not_applicable",
+          "type": "string"
+        },
+        {
+          "const": "not_tested",
+          "type": "string"
+        },
+        {
+          "const": "skipped_budget",
+          "type": "string"
+        },
+        {
+          "const": "error",
+          "type": "string"
+        }
+      ]
+    },
+    "Summary": {
+      "properties": {
+        "by_severity": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "connections_total": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "interrupted": {
+          "type": "boolean"
+        },
+        "targets_completed": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "targets_failed": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "targets_total": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "targets_total",
+        "targets_completed",
+        "targets_failed",
+        "by_severity",
+        "interrupted"
+      ],
+      "type": "object"
+    },
+    "Target": {
+      "properties": {
+        "host": {
+          "type": "string"
+        },
+        "input": {
+          "type": "string"
+        },
+        "ip": {
+          "type": "string"
+        },
+        "ip_version": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "port": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "proxy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rdns": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "service": {
+          "type": "string"
+        },
+        "sni": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "starttls": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "input",
+        "host",
+        "ip",
+        "ip_version",
+        "port",
+        "sni",
+        "starttls",
+        "proxy",
+        "rdns",
+        "service"
+      ],
+      "type": "object"
+    },
+    "TargetResult": {
+      "properties": {
+        "certificate": {},
+        "connections": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "errors": {
+          "default": [],
+          "items": true,
+          "type": "array"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/$defs/CheckResult"
+          },
+          "type": "array"
+        },
+        "source": {},
+        "started_at": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/TargetStatus"
+        },
+        "target": {
+          "$ref": "#/$defs/Target"
+        }
+      },
+      "required": [
+        "target",
+        "status",
+        "started_at",
+        "duration_ms",
+        "results",
+        "errors"
+      ],
+      "type": "object"
+    },
+    "TargetStatus": {
+      "oneOf": [
+        {
+          "const": "completed",
+          "type": "string"
+        },
+        {
+          "const": "partial",
+          "type": "string"
+        },
+        {
+          "const": "unreachable",
+          "type": "string"
+        },
+        {
+          "const": "not_tls",
+          "type": "string"
+        },
+        {
+          "const": "blocked_or_down",
+          "type": "string"
+        },
+        {
+          "const": "error",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native JSON output, not the testssl.sh compatibility layouts or NDJSON events.",
+  "properties": {
+    "example_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scan": {
+      "$ref": "#/$defs/ScanMeta"
+    },
+    "scanner": {
+      "$ref": "#/$defs/Scanner"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "type": "string"
+    },
+    "summary": {
+      "$ref": "#/$defs/Summary"
+    },
+    "targets": {
+      "items": {
+        "$ref": "#/$defs/TargetResult"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "scanner",
+    "scan",
+    "targets",
+    "summary"
+  ],
+  "title": "certscan 1.0 report",
+  "type": "object"
+}
