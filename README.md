@@ -1,96 +1,145 @@
-# certscan
+<p align="center">
+  <img src="docs/visuals/banner.svg" alt="certscan: a host or certificate file goes in, a JSON report comes out" width="100%">
+</p>
 
-[![CI](https://github.com/MRX7999/rust-cert-scan/actions/workflows/ci.yml/badge.svg)](https://github.com/MRX7999/rust-cert-scan/actions/workflows/ci.yml)
-[![Downloads across all releases](https://img.shields.io/github/downloads/MRX7999/rust-cert-scan/total?style=flat-square&label=downloads%20%2F%20all&color=007c75)](https://github.com/MRX7999/rust-cert-scan/releases)
-[![Latest release downloads](https://img.shields.io/github/downloads/MRX7999/rust-cert-scan/latest/total?style=flat-square&label=downloads%20%2F%20latest&color=2363a1)](https://github.com/MRX7999/rust-cert-scan/releases/latest)
-[![Rust 1.96+](https://img.shields.io/badge/Rust-1.96%2B-923d21?style=flat-square)](Cargo.toml)
-[![License: GPL-2.0-only](https://img.shields.io/badge/license-GPL--2.0--only-414754?style=flat-square)](LICENSE)
+<p align="center">
+  <a href="https://github.com/MRX7999/rust-cert-scan/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/MRX7999/rust-cert-scan/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/MRX7999/rust-cert-scan/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/MRX7999/rust-cert-scan?color=ff9f43"></a>
+  <a href="https://github.com/MRX7999/rust-cert-scan/releases"><img alt="Downloads across all releases" src="https://img.shields.io/github/downloads/MRX7999/rust-cert-scan/total?label=downloads%20%2F%20all&color=4fd1c5"></a>
+  <a href="https://github.com/MRX7999/rust-cert-scan/releases/latest"><img alt="Latest release downloads" src="https://img.shields.io/github/downloads/MRX7999/rust-cert-scan/latest/total?label=downloads%20%2F%20latest&color=6ca0ff"></a>
+  <a href="Cargo.toml"><img alt="Rust 1.96+" src="https://img.shields.io/badge/Rust-1.96%2B-f472b6"></a>
+  <a href="LICENSE"><img alt="License: GPL-2.0-only" src="https://img.shields.io/badge/license-GPL--2.0--only-facc15"></a>
+</p>
 
-Inspect a certificate before you deploy it. **certscan** reads a local PEM chain or DER file — or fetches the certificate a live endpoint presents — checks its dates and optional DNS or IP identity, and produces JSON your existing [testssl.sh](https://github.com/testssl/testssl.sh/releases/tag/v3.2.5) readers can consume.
+<p align="center">
+  <b>Give it a domain, an IP with a port, or a certificate file. Get JSON your testssl.sh readers can parse.</b><br>
+  <a href="#quick-start">Quick start</a> · <a href="#speed">Speed</a> · <a href="docs/README.md">User guide</a> · <a href="docs/output.md">JSON reference</a> · <a href="docs/samples/">Sample reports</a>
+</p>
 
-One Rust binary. Give it a target and it does the rest itself: resolves the name, opens the connection, completes the TLS handshake and reports the presented chain. No external OpenSSL process, no terminal colors. Keep the native report to answer new questions about the same run without reconnecting.
+<p align="center">
+  <img src="docs/visuals/terminal.svg" alt="Findings for example.com: signature algorithm, key size, common name, SAN match, days left and expiry date" width="100%">
+</p>
 
-[User guide](docs/README.md) · [JSON reference](docs/output.md) · [Sample reports](docs/samples/) · [Benchmarks](docs/BENCHMARKS.md) · [Releases](https://github.com/MRX7999/rust-cert-scan/releases)
+## Quick start
 
-## Try it
-
-This guide covers **0.2.0**. Build from a checkout containing these changes with Rust 1.96 or newer. The [older v0.1.0 archives](https://github.com/MRX7999/rust-cert-scan/releases/tag/v0.1.0) only print help and version information.
+On a Mac with Apple Silicon:
 
 ```sh
+curl -fsSL https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-aarch64-apple-darwin.tar.gz | tar xz
+cd certscan-v0.2.0-aarch64-apple-darwin
+./certscan example.com
+```
+
+| Platform | Download v0.2.0 |
+|---|---|
+| macOS | [Apple Silicon](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-aarch64-apple-darwin.tar.gz) · [Intel](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-x86_64-apple-darwin.tar.gz) |
+| Linux | [x86-64 static (musl)](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-x86_64-unknown-linux-musl.tar.gz) · [x86-64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-x86_64-unknown-linux-gnu.tar.gz) · [arm64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-aarch64-unknown-linux-gnu.tar.gz) |
+| Windows | [x86-64](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-x86_64-pc-windows-msvc.zip) |
+
+Checksums are in [SHA256SUMS](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/SHA256SUMS). The commands below assume `certscan` is on your PATH.
+
+```sh
+certscan example.com                         # domain, port 443
+certscan 192.0.2.1:8443                      # IP and port
+certscan https://example.com --json-pretty   # URL, grouped JSON
+certscan example.com github.com --no-pem     # several targets in one report
+certscan --cert leaf.pem                     # local file, no network
+```
+
+<details>
+<summary><b>Build from source</b></summary>
+
+You need Rust 1.96 or newer.
+
+```sh
+git clone https://github.com/MRX7999/rust-cert-scan.git
+cd rust-cert-scan
 cargo build --release --locked -p cli
-./target/release/certscan example.com --only cert_trust,cert_notAfter --pretty
+./target/release/certscan example.com
 ```
 
-The default output is a flat array. Give a domain, an IP, `host:port` or an `https://` URL; the port defaults to 443 and everything else — resolution, connection, TLS handshake, certificate extraction — happens by itself.
+</details>
 
-```json
-[
-  {"id":"service","ip":"example.com/104.20.23.154","port":"443","severity":"INFO","finding":"https"},
-  {"id":"cert_trust","ip":"example.com/104.20.23.154","port":"443","severity":"OK","finding":"example.com matches SAN; chain not verified"},
-  {"id":"cert_notAfter","ip":"example.com/104.20.23.154","port":"443","severity":"OK","finding":"2027-02-22 23:53"},
-  {"id":"scanTime","ip":"example.com/104.20.23.154","port":"443","severity":"INFO","finding":"1"}
-]
-```
+## How it works
 
-The same catalog of certificate fields works for local files. The synthetic certificate included in this repository never needs a network connection:
+<p align="center"><img src="docs/visuals/workflow.svg" alt="Target, connect, handshake, inspect, report. Local files start at the inspect step." width="100%"></p>
 
-```sh
-./target/release/certscan --cert tests/certs/leaf.pem \
-  --check-name api.example.test --ip 192.0.2.27 --port 443 \
-  --at 2026-12-22T00:00:00Z --only cert_trust,cert_notAfter --pretty
-```
+certscan handles DNS, TCP and TLS itself. It does not start OpenSSL or need a CA bundle. An unreachable host is recorded in the report, and the other targets are still scanned.
 
-A matching name is not a trusted chain. This version captures the certificate the endpoint presents, but does not build a path to a trusted root, verify signatures, or check revocation. A live report shows what the service presented, including the risk that an active interceptor (MITM) substituted its own chain.
+## What it checks
 
-## Choose an output
+| certscan reports | certscan does not do |
+|---|---|
+| Expiry and start dates | Verify signatures or the chain of trust |
+| DNS name or IP match against the SAN | Check revocation |
+| Key type and size, signature algorithm, key usage | Audit ciphers and protocol versions |
+| Serial number, SHA-1 and SHA-256 fingerprints | Test for vulnerabilities |
+| Dates and fingerprints of the other presented certificates | Detect a substituted chain (MITM) |
 
-| Need | Option | Example |
+For the right-hand column, except for MITM detection, use [testssl.sh](https://github.com/testssl/testssl.sh). A `cert_trust` result of `OK` in certscan means only that the name matches.
+
+### Expiry thresholds
+
+<p align="center"><img src="docs/visuals/expiry.svg" alt="Leaf certificates: high below 30 days, medium below 60. Let's Encrypt leaves: high below 15, medium below 30. Other chain certificates: high up to 20 days, medium up to 40." width="100%"></p>
+
+Leaf certificates issued for 10 days or less follow a separate rule: `HIGH` only in the last 24 hours, if they were issued for more than a day.
+
+## Speed
+
+<p align="center"><img src="docs/visuals/speed.svg" alt="Median local report time: certscan takes 3.76 to 4.13 ms, testssl.sh functions with OpenSSL take 77.80 to 316.72 ms" width="100%"></p>
+
+This compares reading local PEM files, extracting the serial number and two fingerprints, and writing JSON. The reference runs the original testssl.sh 3.2.5 functions in a local harness, not the full scanner. **It says nothing about the speed of a network scan.** certscan was timed as a file-only build, before live mode was added to the 0.2.0 release.
+
+<p align="center"><img src="docs/visuals/spread.svg" alt="All 168 measured launches on a logarithmic scale. The certscan and reference groups do not overlap." width="100%"></p>
+
+[Method and reproduction](docs/BENCHMARKS.md) · [Raw timings](benches/certificate/results/2026-12-22-darwin-arm64.json)
+
+## Output formats
+
+| You need | Option | Sample |
 |---|---|---|
-| A flat testssl.sh array | Default, `--json` or `-oj FILE` | [Flat JSON](docs/samples/testssl-flat.json) |
-| Findings grouped by target and section | `--json-pretty` or `-oJ FILE` | [Grouped JSON](docs/samples/testssl-pretty.json) |
-| A replayable record with raw fields, times and totals | `--format json` | [Native 1.0](docs/samples/certscan-1.0.json) · [Schema](docs/schema/certscan-1.0.schema.json) |
-| A JSON line per certificate file | `--format ndjson-host` | [Hosts](docs/samples/hosts.ndjson) |
-| A JSON line per event | `--format ndjson-finding` | [Events](docs/samples/findings.ndjson) |
+| Flat testssl.sh array | default, or `-oj FILE` | [flat](docs/samples/testssl-flat.json) |
+| testssl.sh JSON grouped by target | `--json-pretty`, or `-oJ FILE` | [grouped](docs/samples/testssl-pretty.json) |
+| Full record you can convert later | `--format json` | [native](docs/samples/certscan-1.0.json) · [schema](docs/schema/certscan-1.0.schema.json) |
+| One line per target | `--format ndjson-host` | [hosts](docs/samples/hosts.ndjson) |
+| One line per event | `--format ndjson-finding` | [events](docs/samples/findings.ndjson) |
 
-`--pretty` changes whitespace. `--json-pretty` changes the document structure. See [what matches the original](tests/compat/README.md) for the exact comparison and its limits.
+The JSON structure matches testssl.sh. The wording of some findings can differ: see [what was compared](tests/compat/README.md).
 
-## Save once, render twice
-
-The commands below assume `certscan` is on your PATH. From an extracted 0.2.0 archive, use `./certscan` or `.\certscan.exe` instead. Output files must be new.
+Scan once, then convert without reconnecting:
 
 ```sh
-certscan --cert tests/certs/leaf.pem --cert tests/certs/expired.pem \
-  --no-pem --format json -o inventory.json
-certscan --from-json inventory.json -oJ grouped.json
-certscan --from-json inventory.json --format ndjson-finding -o events.ndjson
+certscan example.com --format json -o scan.json
+certscan --from-json scan.json -oJ grouped.json
 ```
 
-For a deployment check, select only the fields that matter and set an exit threshold. The following example writes a complete report and returns **1** because the fixture is expired. Without `--fail-on`, a completed report returns 0 regardless of its findings.
+## Use it in CI
+
+Fail the job when a certificate is close to expiry:
 
 ```sh
-certscan --cert tests/certs/expired.pem --at 2026-12-22T00:00:00Z \
-  --only cert.validity --fail-on HIGH
+certscan example.com --only cert.validity --fail-on MEDIUM
 ```
 
-Run `certscan --list-checks` to discover all field IDs. Use `--no-pem` when the report should not contain the public certificate bodies. Names and fingerprints are still present unless you filter them out.
+| Exit code | Meaning |
+|---:|---|
+| 0 | Finished, nothing at or above `--fail-on` |
+| 1 | A finding reached `--fail-on` |
+| 2 | Invalid arguments |
+| 3 | A target could not be reached or scanned |
 
-## How fast is the offline path?
+The [JSON reference](docs/output.md) lists the remaining codes. `certscan --list-checks` prints every field ID.
 
-Time to open local PEM files, extract the serial number and both fingerprints, and write a new JSON file on an Apple M3 Pro. Each cell is the median of 21 launches, including process startup.
+## Under the hood
 
-| Files | Layout | certscan 0.2.0 | testssl.sh 3.2.5 functions + OpenSSL | Time ratio |
-|---:|---|---:|---:|---:|
-| 1 | Flat | 3.76 ms | 77.80 ms | 20.7× |
-| 1 | Grouped | 4.04 ms | 115.74 ms | 28.7× |
-| 3 | Flat | 3.88 ms | 203.13 ms | 52.4× |
-| 3 | Grouped | 4.13 ms | 316.72 ms | 76.6× |
+<p align="center"><img src="docs/visuals/architecture.svg" alt="The cli crate passes live targets through engine, net and tls-session to x509-check, then output. Local files go straight to x509-check." width="100%"></p>
 
-The reference runs the original certificate extraction and JSON functions in a local harness, not the full scanner. **These ratios do not measure network or TLS scan speed.** Every pair was checked for matching output. [Method, p95 and reproduction](docs/BENCHMARKS.md) · [Raw timings](benches/certificate/results/2026-12-22-darwin-arm64.json)
+<p align="center"><img src="docs/visuals/sizes.svg" alt="Release archives range from 1.11 MB on Apple Silicon to 1.35 MB for Linux musl" width="100%"></p>
 
-## Distribution and development
+<sub>The charts are generated by <code>node docs/visuals/generate.mjs</code>. Timing data comes from the raw benchmark file.</sub>
 
-The release workflow targets Linux (x86-64 glibc and musl, arm64 glibc), macOS (Apple Silicon and Intel) and Windows (x86-64). Check `certscan --version` before using a downloaded archive. The badges count GitHub release asset downloads, including checksums, not installations or unique users.
+## Contributing and license
 
-For build verification, see [Contributing](CONTRIBUTING.md). Report sensitive issues using the [security policy](SECURITY.md). The [user guide](docs/README.md) distinguishes what ships in this binary from the longer-term workspace design.
+See [Contributing](CONTRIBUTING.md) for the build checks and [Security](SECURITY.md) for private reports. Download badges count release files, including checksums, not unique users.
 
-Licensed under [GPL-2.0-only](LICENSE). This project is derived from [testssl.sh](https://github.com/testssl/testssl.sh). The source tree records the [upstream data](crates/tls-data/data/SOURCES.md) and [copyright notice](crates/tls-data/data/testssl/NOTICE.md). Binary archives include `THIRD-PARTY-NOTICES.txt` for the selected platform.
+[GPL-2.0-only](LICENSE). Derived from [testssl.sh](https://github.com/testssl/testssl.sh): [data sources](crates/tls-data/data/SOURCES.md), [copyright notice](crates/tls-data/data/testssl/NOTICE.md).

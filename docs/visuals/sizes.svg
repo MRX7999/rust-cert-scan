@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="312" viewBox="0 0 1000 312" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Release archive size by platform</title>
+<rect x="0" y="0" width="1000" height="312" rx="18" fill="#0f1014" />
+<text x="28" y="42" font-size="22" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">Download size, v0.2.0</text>
+<text x="236" y="85" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">macOS · Apple Silicon</text>
+<rect x="250" y="66" width="474.22" height="26" rx="4" fill="#8ab4ff" />
+<text x="734.22" y="85" font-size="15" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">1.11 MB</text>
+<text x="236" y="123" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">Windows · x86-64</text>
+<rect x="250" y="104" width="483.77" height="26" rx="4" fill="#4fd1c5" />
+<text x="743.77" y="123" font-size="15" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">1.13 MB</text>
+<text x="236" y="161" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">Linux · arm64 glibc</text>
+<rect x="250" y="142" width="513.95" height="26" rx="4" fill="#ff9f43" />
+<text x="773.95" y="161" font-size="15" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">1.20 MB</text>
+<text x="236" y="199" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">macOS · Intel</text>
+<rect x="250" y="180" width="523.05" height="26" rx="4" fill="#8ab4ff" />
+<text x="783.05" y="199" font-size="15" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">1.23 MB</text>
+<text x="236" y="237" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">Linux · x86-64 glibc</text>
+<rect x="250" y="218" width="547.84" height="26" rx="4" fill="#ff9f43" />
+<text x="807.84" y="237" font-size="15" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">1.28 MB</text>
+<text x="236" y="275" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">Linux · x86-64 musl</text>
+<rect x="250" y="256" width="576.27" height="26" rx="4" fill="#ff9f43" />
+<text x="836.27" y="275" font-size="15" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">1.35 MB</text>
+</svg>

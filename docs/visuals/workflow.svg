@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="246" viewBox="0 0 1200 246" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>How certscan works: target, connect, handshake, inspect, report</title>
+<rect x="0" y="0" width="1200" height="246" rx="18" fill="#0f1014" />
+<rect x="20" y="20" width="208" height="148" rx="12" fill="#17181d" stroke="#ff9f43" stroke-width="2"/>
+<rect x="36" y="35" width="34" height="4" rx="2" fill="#ff9f43" />
+<text x="36" y="67" font-size="19" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">1  Target</text>
+<text x="36" y="97" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">domain or IP</text>
+<text x="36" y="122" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">host:port</text>
+<text x="36" y="147" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">https:// URL</text>
+<rect x="256" y="20" width="208" height="148" rx="12" fill="#17181d" stroke="#f472b6" stroke-width="2"/>
+<rect x="272" y="35" width="34" height="4" rx="2" fill="#f472b6" />
+<text x="272" y="67" font-size="19" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">2  Connect</text>
+<text x="272" y="97" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">system DNS</text>
+<text x="272" y="122" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">one connection</text>
+<text x="272" y="147" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">timeout: 10 s</text>
+<rect x="492" y="20" width="208" height="148" rx="12" fill="#17181d" stroke="#facc15" stroke-width="2"/>
+<rect x="508" y="35" width="34" height="4" rx="2" fill="#facc15" />
+<text x="508" y="67" font-size="19" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">3  Handshake</text>
+<text x="508" y="97" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">TLS 1.2 / 1.3</text>
+<text x="508" y="122" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">rustls</text>
+<text x="508" y="147" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">captures chain</text>
+<rect x="728" y="20" width="208" height="148" rx="12" fill="#17181d" stroke="#4fd1c5" stroke-width="2"/>
+<rect x="744" y="35" width="34" height="4" rx="2" fill="#4fd1c5" />
+<text x="744" y="67" font-size="19" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">4  Inspect</text>
+<text x="744" y="97" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">dates, SAN, keys</text>
+<text x="744" y="122" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">serial number</text>
+<text x="744" y="147" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">fingerprints</text>
+<rect x="964" y="20" width="208" height="148" rx="12" fill="#17181d" stroke="#4ade80" stroke-width="2"/>
+<rect x="980" y="35" width="34" height="4" rx="2" fill="#4ade80" />
+<text x="980" y="67" font-size="19" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">5  Report</text>
+<text x="980" y="97" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">flat or grouped</text>
+<text x="980" y="122" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">native, NDJSON</text>
+<text x="980" y="147" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">exit code</text>
+<path d="M231 94L246 94" stroke="#7f8696" stroke-width="2" fill="none" /><path d="M244 89L253 94L244 99Z" fill="#7f8696"/>
+<path d="M467 94L482 94" stroke="#7f8696" stroke-width="2" fill="none" /><path d="M480 89L489 94L480 99Z" fill="#7f8696"/>
+<path d="M703 94L718 94" stroke="#7f8696" stroke-width="2" fill="none" /><path d="M716 89L725 94L716 99Z" fill="#7f8696"/>
+<path d="M939 94L954 94" stroke="#7f8696" stroke-width="2" fill="none" /><path d="M952 89L961 94L952 99Z" fill="#7f8696"/>
+<path d="M596 220L832 220" stroke="#8ab4ff" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+<path d="M827 184L832 174L837 184Z" fill="#8ab4ff"/>
+<path d="M832 220L832 182" stroke="#8ab4ff" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+<text x="582" y="225" font-size="16" fill="#8ab4ff" font-weight="400" text-anchor="end" xml:space="preserve">Local PEM or DER files skip the network and start here</text>
+</svg>
