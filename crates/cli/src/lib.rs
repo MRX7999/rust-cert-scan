@@ -4,6 +4,7 @@
 
 mod args;
 mod certificate;
+mod live;
 
 use std::ffi::OsString;
 use std::fs::File;
@@ -125,6 +126,8 @@ fn local_report(options: &Options) -> Result<Report, String> {
 fn load(options: &Options) -> Result<Report, String> {
     if let Some(path) = &options.from_json {
         Report::from_json(&read_input(path, INPUT_BUDGET)?)
+    } else if options.cert.is_empty() {
+        live::report(options)
     } else {
         local_report(options)
     }
@@ -157,12 +160,7 @@ fn execute(options: &Options) -> io::Result<u8> {
     save(options, &report)?;
     if report.summary.interrupted {
         Ok(130)
-    } else if report.targets.is_empty()
-        || report.targets.iter().all(|t| {
-            t.results.is_empty()
-                && !matches!(t.status, TargetStatus::Completed | TargetStatus::Partial)
-        })
-    {
+    } else if report.targets.is_empty() {
         Ok(4)
     } else if report.summary.targets_failed > 0
         || report.targets.iter().any(|t| !t.errors.is_empty())

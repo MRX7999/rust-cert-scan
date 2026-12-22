@@ -6,9 +6,9 @@
 [![Rust 1.96+](https://img.shields.io/badge/Rust-1.96%2B-923d21?style=flat-square)](Cargo.toml)
 [![License: GPL-2.0-only](https://img.shields.io/badge/license-GPL--2.0--only-414754?style=flat-square)](LICENSE)
 
-Inspect a certificate before you deploy it. **certscan** reads a local PEM chain or DER file, checks its dates and optional DNS or IP identity, and produces JSON your existing [testssl.sh](https://github.com/testssl/testssl.sh/releases/tag/v3.2.5) readers can consume.
+Inspect a certificate before you deploy it. **certscan** reads a local PEM chain or DER file — or fetches the certificate a live endpoint presents — checks its dates and optional DNS or IP identity, and produces JSON your existing [testssl.sh](https://github.com/testssl/testssl.sh/releases/tag/v3.2.5) readers can consume.
 
-One Rust binary. No DNS requests, network connections, external OpenSSL process or terminal colors. Keep the native report to answer new questions about the same run without reopening the certificate.
+One Rust binary. Give it a target and it does the rest itself: resolves the name, opens the connection, completes the TLS handshake and reports the presented chain. No external OpenSSL process, no terminal colors. Keep the native report to answer new questions about the same run without reconnecting.
 
 [User guide](docs/README.md) · [JSON reference](docs/output.md) · [Sample reports](docs/samples/) · [Benchmarks](docs/BENCHMARKS.md) · [Releases](https://github.com/MRX7999/rust-cert-scan/releases)
 
@@ -18,23 +18,29 @@ This guide covers **0.2.0**. Build from a checkout containing these changes with
 
 ```sh
 cargo build --release --locked -p cli
+./target/release/certscan example.com --only cert_trust,cert_notAfter --pretty
+```
+
+The default output is a flat array. Give a domain, an IP, `host:port` or an `https://` URL; the port defaults to 443 and everything else — resolution, connection, TLS handshake, certificate extraction — happens by itself.
+
+```json
+[
+  {"id":"service","ip":"example.com/104.20.23.154","port":"443","severity":"INFO","finding":"https"},
+  {"id":"cert_trust","ip":"example.com/104.20.23.154","port":"443","severity":"OK","finding":"example.com matches SAN; chain not verified"},
+  {"id":"cert_notAfter","ip":"example.com/104.20.23.154","port":"443","severity":"OK","finding":"2027-02-22 23:53"},
+  {"id":"scanTime","ip":"example.com/104.20.23.154","port":"443","severity":"INFO","finding":"1"}
+]
+```
+
+The same catalog of certificate fields works for local files. The synthetic certificate included in this repository never needs a network connection:
+
+```sh
 ./target/release/certscan --cert tests/certs/leaf.pem \
   --check-name api.example.test --ip 192.0.2.27 --port 443 \
   --at 2026-12-22T00:00:00Z --only cert_trust,cert_notAfter --pretty
 ```
 
-The default output is a flat array. The example uses a synthetic certificate included in this repository. The address and port are report labels, not a destination.
-
-```json
-[
-  {"id":"service","ip":"api.example.test/192.0.2.27","port":"443","severity":"INFO","finding":"file"},
-  {"id":"cert_trust","ip":"api.example.test/192.0.2.27","port":"443","severity":"OK","finding":"api.example.test matches SAN; chain not verified"},
-  {"id":"cert_notAfter","ip":"api.example.test/192.0.2.27","port":"443","severity":"OK","finding":"2030-01-01 00:00"},
-  {"id":"scanTime","ip":"api.example.test/192.0.2.27","port":"443","severity":"INFO","finding":"1"}
-]
-```
-
-A matching name is not a trusted chain. This version does not establish a TLS session, build a path to a trusted root, verify signatures, or check revocation. It reports what is in your files, not what a live service presents.
+A matching name is not a trusted chain. This version captures the certificate the endpoint presents, but does not build a path to a trusted root, verify signatures, or check revocation. A live report shows what the service presented, including the risk that an active interceptor (MITM) substituted its own chain.
 
 ## Choose an output
 

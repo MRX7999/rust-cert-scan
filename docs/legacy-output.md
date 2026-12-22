@@ -172,7 +172,7 @@ The source files do not record a connection count, a reverse DNS name, or a STAR
 
 `raw` holds the structured leftover: protocol offered or not, accepted-suite counts, certificate dates, trust-store names, and the SSLyze uuid and file hash under `source` on the target. The full cipher name lists stay in the upstream JSON. They are configuration inventory, linked from [SOURCES.md](examples/SOURCES.md), and are not copied here.
 
-Exit codes are unchanged from the design record: 0 finished with nothing at or above `--fail-on`, 1 findings at or above that threshold, 2 bad arguments, 3 partial, 4 nothing reached, 5 output error, 130 interrupted. The 0.1.0 binary only implements the argument error: any host argument exits 2 and opens no connection.
+Exit codes are unchanged from the design record: 0 finished with nothing at or above `--fail-on`, 1 findings at or above that threshold, 2 bad arguments, 3 partial or failed targets (in 0.2.0 this includes unreachable or non-TLS live targets), 4 no targets in the document, 5 output error, 130 interrupted. The 0.1.0 binary only implements the argument error: any host argument exits 2 and opens no connection.
 
 </details>
 

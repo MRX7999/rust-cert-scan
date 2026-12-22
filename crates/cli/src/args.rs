@@ -1,4 +1,4 @@
-//! Принимаем только именованные локальные источники данных.
+//! Разбор аргументов: локальные файлы или живые цели.
 
 use std::ffi::OsString;
 use std::net::IpAddr;
@@ -8,26 +8,32 @@ use clap::{ArgGroup, Parser};
 use output::{Format, Severity};
 
 /// Аргументы одного отчёта. Метки цели сами по себе не являются источником.
-#[derive(Debug, Eq, PartialEq, Parser)]
+#[derive(Debug, Clone, Eq, PartialEq, Parser)]
 #[command(
     name = "certscan", version,
-    about = "Read local X.509 certificates and write testssl.sh-compatible JSON. No network access.",
-    override_usage = "certscan --cert FILE [--cert FILE ...] [OPTIONS]\n       certscan --from-json FILE [OPTIONS]\n       certscan --list-checks",
+    about = "Read local X.509 chains or fetch a live endpoint's presented chain; testssl.sh-compatible JSON.",
+    override_usage = "certscan TARGET [TARGET ...] [OPTIONS]\n       certscan --cert FILE [--cert FILE ...] [OPTIONS]\n       certscan --from-json FILE [OPTIONS]\n       certscan --list-checks",
     group = ArgGroup::new("layout").args(["format", "jsonfile", "jsonfile_pretty", "json", "json_pretty"]),
-    after_help = "Examples:\n  certscan --cert leaf.pem --check-name api.example.test\n  certscan --cert - --jsonfile-pretty report.json\n  certscan --from-json saved.json --format testssl-flat\n\nThe aliases -oj FILE and -oJ FILE select flat and grouped JSON. Existing files are never overwritten."
+    after_help = "Examples:\n  certscan example.com\n  certscan example.com:8443 192.0.2.1 --json-pretty\n  certscan https://example.com --timeout 20 --no-pem\n  certscan --cert leaf.pem --check-name api.example.test\n  certscan --cert - --jsonfile-pretty report.json\n  certscan --from-json saved.json --format testssl-flat\n\nThe aliases -oj FILE and -oJ FILE select flat and grouped JSON. Existing files are never overwritten."
 )]
 pub struct Options {
     #[arg(
+        value_name = "TARGET",
+        conflicts_with_all = ["cert", "from_json"],
+        help = "Live endpoint: domain, IP, host:port or https://URL; port 443 unless stated"
+    )]
+    pub(super) targets: Vec<String>,
+    #[arg(
         long,
         value_name = "FILE",
-        conflicts_with = "from_json",
+        conflicts_with_all = ["from_json", "targets"],
         help = "PEM chain (leaf first) or one DER certificate. Repeat for separate inputs; - reads stdin"
     )]
     pub(super) cert: Vec<PathBuf>,
     #[arg(
         long,
         value_name = "FILE",
-        conflicts_with_all = ["cert", "host", "ip", "port", "check_name", "at", "only", "no_pem"],
+        conflicts_with_all = ["cert", "targets", "host", "ip", "port", "check_name", "at", "only", "no_pem"],
         help = "Reformat a saved certscan 1.0 document; - reads stdin"
     )]
     pub(super) from_json: Option<PathBuf>,
@@ -39,37 +45,36 @@ pub struct Options {
     list_checks: bool,
     #[arg(
         long,
+        value_name = "SECONDS",
+        default_value_t = 10,
+        value_parser = clap::value_parser!(u64).range(1..=300),
+        requires = "targets",
+        help = "Connect and TLS handshake timeout per live target (1-300)"
+    )]
+    pub(super) timeout: u64,
+    #[arg(
+        long,
         value_name = "NAME",
-        requires = "cert",
-        help = "Check the leaf SAN against a DNS name or IP, not the chain of trust"
+        help = "Check the leaf SAN against a DNS name or IP, not the chain of trust; live targets default to their own host"
     )]
     pub(super) check_name: Option<String>,
-    #[arg(long, value_name = "RFC3339", requires = "cert", value_parser = output::parse_time,
+    #[arg(long, value_name = "RFC3339", value_parser = output::parse_time,
         help = "Evaluate validity at this instant instead of now")]
     pub(super) at: Option<i64>,
-    #[arg(
-        long,
-        requires = "cert",
-        help = "Report label only (default: checked name or file name)"
-    )]
+    #[arg(long, help = "Report label only (default: checked name or file name)")]
     pub(super) host: Option<String>,
-    #[arg(
-        long,
-        requires = "cert",
-        help = "Report IP label only (default: empty)"
-    )]
+    #[arg(long, help = "Report IP label only (default: empty)")]
     pub(super) ip: Option<IpAddr>,
-    #[arg(long, requires = "cert", help = "Report port label only (default: 0)")]
+    #[arg(long, help = "Report port label only (default: 0)")]
     pub(super) port: Option<u16>,
     #[arg(
         long,
         value_name = "ID,...",
-        requires = "cert",
         value_delimiter = ',',
         help = "Select certificate fields by native or testssl.sh ID"
     )]
     pub(super) only: Vec<String>,
-    #[arg(long, requires = "cert", help = "Omit the public PEM bodies")]
+    #[arg(long, help = "Omit the public PEM bodies")]
     pub(super) no_pem: bool,
     #[arg(
         long,
@@ -84,7 +89,8 @@ pub struct Options {
     )]
     format: Option<Format>,
     #[arg(short, long, value_name = "FILE", conflicts_with_all = ["jsonfile", "jsonfile_pretty"],
-        help = "Create a new file (default: stdout; - also means stdout)")]
+        help = "Create a new file (default: stdout; - also means stdout)"
+    )]
     output: Option<PathBuf>,
     #[arg(long, help = "Select the testssl.sh flat array")]
     json: bool,
@@ -129,15 +135,28 @@ impl Options {
     }
 
     fn validate(&self) -> Result<(), UsageError> {
-        if self.cert.is_empty() && self.from_json.is_none() {
+        if self.cert.is_empty() && self.from_json.is_none() && self.targets.is_empty() {
             return Err(UsageError(
-                "supply --cert FILE or --from-json FILE; see --help".into(),
+                "supply a TARGET, --cert FILE or --from-json FILE; see --help".into(),
             ));
         }
         if self.cert.len() > 256 || self.cert.iter().filter(|p| *p == Path::new("-")).count() > 1 {
             return Err(UsageError(
                 "use at most 256 --cert inputs and read stdin only once".into(),
             ));
+        }
+        // Метки файлов не действуют на живые цели и документы: там они
+        // выводятся из самого источника. Проверяем вручную: clap не
+        // вычисляет requires, если требуемый аргумент конфликтует с
+        // присутствующим (cert конфликтует с позиционными целями).
+        if (self.host.is_some() || self.ip.is_some() || self.port.is_some()) && self.cert.is_empty()
+        {
+            return Err(UsageError(
+                "--host, --ip and --port labels apply to --cert FILE inputs".into(),
+            ));
+        }
+        if !self.targets.is_empty() {
+            crate::live::parse_all(&self.targets).map_err(UsageError)?;
         }
         if self
             .host
@@ -210,11 +229,6 @@ where
         }
         return Ok(command);
     }
-    if !first.to_string_lossy().starts_with('-') {
-        return Err(UsageError(
-            "use --cert FILE; this build does not open connections".into(),
-        ));
-    }
     for arg in &mut args {
         if arg == "-oj" {
             *arg = "--jsonfile".into();
@@ -250,9 +264,27 @@ mod tests {
     }
 
     #[test]
-    fn rejects_ambiguous_invocations() {
+    fn accepts_live_targets() {
         for args in [
             vec!["example.com"],
+            vec!["example.com", "--json-pretty"],
+            vec!["example.com:8443", "192.0.2.1", "--no-pem"],
+            vec!["https://example.com/path?q=1"],
+            vec!["[2001:db8::1]:8443"],
+            vec!["example.com", "--timeout", "20"],
+        ] {
+            let command = classify(args.clone()).unwrap();
+            let Command::Report(options) = command else {
+                panic!("{args:?}");
+            };
+            assert!(options.cert.is_empty(), "{args:?}");
+            assert!(!options.targets.is_empty(), "{args:?}");
+        }
+    }
+
+    #[test]
+    fn rejects_ambiguous_invocations() {
+        for args in [
             vec!["--version", "1"],
             vec!["--help", "more"],
             vec!["--cert", "-", "--cert", "-"],
@@ -263,6 +295,17 @@ mod tests {
             vec!["--cert", "file", "--check-name", "invalid/name"],
             vec!["--cert", "file", "--at", "yesterday"],
             vec!["--cert", "file", "--only", "unknown"],
+            vec!["example.com", "--cert", "file"],
+            vec!["example.com", "--from-json", "report"],
+            vec!["example.com", "--host", "label"],
+            vec!["example.com", "--timeout", "0"],
+            vec!["example.com", "--timeout", "301"],
+            vec!["--timeout", "10"],
+            vec!["bad host"],
+            vec!["example.com:99999"],
+            vec!["http://example.com"],
+            vec!["10.0.0.0/8"],
+            vec!["пример.рф"],
         ] {
             assert!(classify(args.clone()).is_err(), "{args:?}");
         }

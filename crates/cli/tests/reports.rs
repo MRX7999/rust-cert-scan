@@ -388,7 +388,13 @@ fn rejected_inputs_never_leave_a_partial_report_or_print_their_contents() {
         assert!(!out.stderr.is_empty());
     }
     for args in [
-        vec!["example.test"],
+        vec!["bad host"],
+        vec!["example.com:99999"],
+        vec!["http://example.com"],
+        vec!["10.0.0.0/8"],
+        vec!["пример.рф"],
+        vec!["example.com", "--host", "label"],
+        vec!["example.com", "--timeout", "0"],
         vec!["--cert", LEAF, "--only", "cert.name"],
         vec!["--cert", LEAF, "--only", "cert.pem", "--no-pem"],
         vec!["--cert", LEAF, "--host", "bad/name"],
@@ -407,6 +413,125 @@ fn rejected_inputs_never_leave_a_partial_report_or_print_their_contents() {
     }
     let too_many = ["--cert", LEAF].repeat(257);
     invoke(&too_many, &[], 2);
+}
+
+#[test]
+fn unreachable_live_targets_report_status_and_exit_code() {
+    // Порт 1 на loopback: отказ в соединении без выхода в сеть.
+    let live = report(&["127.0.0.1:1", "--format", "json"], &[], 3);
+    let target = &live["targets"][0];
+    assert_eq!(target["status"], "unreachable");
+    assert_eq!(target["target"]["host"], "127.0.0.1");
+    assert_eq!(target["target"]["port"], 1);
+    assert_eq!(target["target"]["service"], "https");
+    assert_eq!(target["target"]["sni"], json!(null));
+    assert!(target["errors"].as_array().is_some_and(|e| !e.is_empty()));
+    assert_eq!(target["results"].as_array(), Some(&vec![]));
+    assert_eq!(live["summary"]["targets_failed"], 1);
+    let flat = report(&["127.0.0.1:1"], &[], 3);
+    let ids: Vec<&str> = flat
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|row| row["id"].as_str().unwrap())
+        .collect();
+    assert_eq!(ids, ["service", "scanTime"]);
+}
+
+#[test]
+#[ignore = "requires openssl on PATH; run with cargo test -- --ignored"]
+fn live_capture_reports_a_local_tls_server() {
+    let dir = tempfile::tempdir().unwrap();
+    let cert = dir.path().join("cert.pem");
+    let key = dir.path().join("key.pem");
+    let issued = Command::new("openssl")
+        .args([
+            "req",
+            "-x509",
+            "-newkey",
+            "ec",
+            "-pkeyopt",
+            "ec_paramgen_curve:prime256v1",
+            "-keyout",
+            key.to_str().unwrap(),
+            "-out",
+            cert.to_str().unwrap(),
+            "-days",
+            "2",
+            "-nodes",
+            "-subj",
+            "/CN=local.test",
+            "-addext",
+            "subjectAltName = IP:127.0.0.1",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        issued.status.success(),
+        "{}",
+        String::from_utf8_lossy(&issued.stderr)
+    );
+    let listener = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
+    let port = listener.local_addr().unwrap().port();
+    drop(listener);
+    // stdin остаётся открытым: s_server завершается по EOF на stdin.
+    let mut server = Command::new("openssl")
+        .args([
+            "s_server",
+            "-accept",
+            &port.to_string(),
+            "-cert",
+            cert.to_str().unwrap(),
+            "-key",
+            key.to_str().unwrap(),
+        ])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
+        .unwrap();
+    let mut ready = false;
+    for _ in 0..200 {
+        if std::net::TcpStream::connect(("127.0.0.1", port)).is_ok() {
+            ready = true;
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(25));
+    }
+    assert!(ready, "openssl s_server did not listen on {port}");
+    let live_target = format!("127.0.0.1:{port}");
+    let live = report(
+        &[
+            &live_target,
+            "--format",
+            "json",
+            "--pretty",
+            "--no-pem",
+            "--timeout",
+            "15",
+        ],
+        &[],
+        0,
+    );
+    server.kill().unwrap();
+    server.wait().unwrap();
+    let target = &live["targets"][0];
+    assert_eq!(target["status"], "completed");
+    assert_eq!(target["target"]["host"], "127.0.0.1");
+    assert_eq!(target["target"]["ip"], "127.0.0.1");
+    assert_eq!(target["target"]["port"], port);
+    assert_eq!(target["target"]["sni"], json!(null));
+    assert_eq!(target["target"]["service"], "https");
+    assert_eq!(target["target"]["input"], live_target);
+    assert_eq!(target["connections"], 1);
+    let trust = target["results"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|row| row["id"] == "cert.name")
+        .unwrap();
+    assert_eq!(trust["raw"]["matches"], true);
+    assert_eq!(trust["raw"]["name"], "127.0.0.1");
 }
 
 #[test]

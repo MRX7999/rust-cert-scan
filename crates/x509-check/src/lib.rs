@@ -70,6 +70,19 @@ pub fn parse(input: &[u8]) -> Result<Vec<CertFacts>, &'static str> {
     Ok(certs)
 }
 
+/// Разбирает цепочку DER-блоков, полученную с живого узла: лист первым,
+/// в том порядке, в котором её прислал сервер. Лимиты те же, что и для
+/// PEM, чтобы живой и файловый пути не расходились в строгости.
+pub fn parse_der_chain(blocks: &[Vec<u8>]) -> Result<Vec<CertFacts>, &'static str> {
+    if blocks.is_empty() {
+        return Err("empty certificate chain");
+    }
+    if blocks.len() > MAX_CERTIFICATES {
+        return Err("more than 32 certificates in one chain");
+    }
+    blocks.iter().map(|der| CertFacts::from_der(der)).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -147,6 +160,33 @@ mod tests {
             assert!(parse(&der[..end]).is_err());
         }
         assert!(parse(&[&der[..], b"trailing"].concat()).is_err());
+    }
+
+    #[test]
+    fn der_chains_keep_the_presented_order_and_limits() {
+        let der = |pem: &[u8]| -> Vec<u8> {
+            BASE64
+                .decode(
+                    std::str::from_utf8(pem)
+                        .unwrap()
+                        .lines()
+                        .filter(|s| !s.starts_with('-'))
+                        .collect::<String>()
+                        .as_bytes(),
+                )
+                .unwrap()
+        };
+        let leaf = der(LEAF);
+        let expired = der(EXPIRED);
+        let chain = parse_der_chain(&[leaf.clone(), expired.clone()]).unwrap();
+        assert_eq!(chain.len(), 2);
+        assert_eq!(chain[0].sha256, parse(LEAF).unwrap()[0].sha256);
+        assert_eq!(chain[1].key_algorithm, "Ed25519");
+        assert!(parse_der_chain(&[]).is_err());
+        let many = vec![leaf.clone(); MAX_CERTIFICATES];
+        assert_eq!(parse_der_chain(&many).unwrap().len(), MAX_CERTIFICATES);
+        assert!(parse_der_chain(&vec![leaf; MAX_CERTIFICATES + 1]).is_err());
+        assert!(parse_der_chain(&[vec![0x30; MAX_DER + 1]]).is_err());
     }
 
     #[test]

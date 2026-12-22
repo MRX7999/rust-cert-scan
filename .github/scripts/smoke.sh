@@ -47,8 +47,15 @@ expect_code() {
   fi
 }
 
-expect_code 2 example.test
+expect_code 2 "bad host"
 [[ ! -s "$tmp/stdout" && -s "$tmp/stderr" ]]
+expect_code 2 example.com:99999
+[[ ! -s "$tmp/stdout" && -s "$tmp/stderr" ]]
+# Порт 1 на loopback: отказ в соединении без выхода в сеть.
+expect_code 3 127.0.0.1:1 --format json
+jq -ce '.targets[0].status == "unreachable" and
+        (.targets[0].errors | length > 0) and
+        .summary.targets_failed == 1' "$tmp/stdout" >/dev/null
 args=(--cert "$root/tests/certs/leaf.pem" --host api.example.test
       --ip 192.0.2.27 --port 443
       --only cert_serialNumber,cert_fingerprintSHA1,cert_fingerprintSHA256)
@@ -73,4 +80,4 @@ expect_code 1 --cert "$root/tests/certs/expired.pem" --at 2026-12-22T00:00:00Z \
 jq -e '.schema_version == "1.0" and .summary.connections_total == 0 and
        .targets[0].results[0].finding == "expired" and
        .summary.by_severity.CRITICAL == 1' "$tmp/stdout" >/dev/null
-echo "smoke.sh: ${TARGET} ok (${out}, flat, grouped, expiry and no-clobber)"
+echo "smoke.sh: ${TARGET} ok (${out}, flat, grouped, expiry, live and no-clobber)"

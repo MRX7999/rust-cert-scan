@@ -61,6 +61,9 @@ pub(super) fn catalog() -> Value {
 }
 
 pub(super) fn validate_filter(options: &Options) -> Result<(), String> {
+    // cert_trust доступен при явном --check-name и у живых целей: там имя
+    // проверки по умолчанию — сама цель.
+    let name_available = options.check_name.is_some() || !options.targets.is_empty();
     for id in &options.only {
         let field = FIELDS
             .iter()
@@ -69,8 +72,8 @@ pub(super) fn validate_filter(options: &Options) -> Result<(), String> {
         if options.no_pem && [PEM.id, CHAIN_PEM.id].contains(&field.id) {
             return Err("cannot request PEM fields with --no-pem".to_owned());
         }
-        if options.check_name.is_none() && field.id == NAME.id {
-            return Err("cert_trust requires --check-name".to_owned());
+        if !name_available && field.id == NAME.id {
+            return Err("cert_trust requires --check-name or a live target".to_owned());
         }
     }
     Ok(())

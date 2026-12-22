@@ -1,12 +1,12 @@
 # Using certscan
 
-certscan 0.2.0 answers three questions about a local file: which certificate is this, when is it valid, and does a given DNS name or IP appear in its Subject Alternative Names (SAN)? It produces a report even when the answer is “expired” or “name mismatch”. Use the exit code to decide whether to proceed.
+certscan 0.2.0 answers three questions about a certificate — which certificate is this, when is it valid, and does a given DNS name or IP appear in its Subject Alternative Names (SAN)? The input can be a local PEM or DER file, or a live endpoint whose presented chain should be captured. It produces a report even when the answer is “expired” or “name mismatch”. Use the exit code to decide whether to proceed.
 
 [Quick start](../README.md#try-it) · [Output reference](output.md) · [Offline comparison](BENCHMARKS.md) · [Security](../SECURITY.md)
 
 ## Get a working binary
 
-From a checkout containing 0.2.0, use Rust 1.96 or newer. The lockfile pins the dependency versions. On the first build Cargo may need to download dependencies. The installed program does not need a network connection, OpenSSL, a CA bundle, Bash or Node.js.
+From a checkout containing 0.2.0, use Rust 1.96 or newer. The lockfile pins the dependency versions. On the first build Cargo may need to download dependencies. The installed program needs no OpenSSL, CA bundle, Bash or Node.js. File-only commands need no network connection; live targets connect to the endpoints you name.
 
 ```sh
 cargo build --release --locked -p cli
@@ -34,7 +34,7 @@ On Linux use `sha256sum -c ./*.sha256`. In PowerShell, compare `Get-FileHash -Al
 | `--cert first.pem --cert second.pem` | Two independent targets in argument order, even if a file is repeated |
 | `--from-json inventory.json` | Reformat a saved **native** certscan 1.0 report. Use `-` for stdin |
 
-Do not mix `--cert` and `--from-json`. Raw testssl.sh JSON, NDJSON, private keys, PKCS#12 files and bare hostnames are not supported inputs. A PEM file with a private key or stray text is rejected in full, not partially read.
+Do not mix `--cert`, `--from-json` and live targets. Raw testssl.sh JSON, NDJSON, private keys and PKCS#12 files are not supported inputs. A PEM file with a private key or stray text is rejected in full, not partially read.
 
 ```sh
 # Read from stdin, include the names but omit PEM bodies.
@@ -50,6 +50,40 @@ cat tests/certs/leaf.pem tests/certs/rsa.pem | \
 ```
 
 The program treats the first block as the leaf. Additional blocks stay in the order supplied and are numbered from 1. It does not reorder them, establish issuer relationships or retrieve missing certificates.
+
+## Scan a live endpoint
+
+Give certscan a target and it does the rest itself: it resolves the name, opens a TCP connection, completes the TLS handshake and reports the certificate chain the endpoint presented — leaf first, in the order received. No separate OpenSSL, no CA bundle.
+
+| Target | Interpretation |
+|---|---|
+| `example.com` | DNS name, port 443 |
+| `example.com:8443` | DNS name with an explicit port |
+| `192.0.2.1` or `192.0.2.1:8443` | IPv4 literal; no SNI is sent (RFC 6066) |
+| `[2001:db8::1]:8443` | IPv6 literal, bracketed when a port is given |
+| `https://example.com/path?q=1` | URL form; the scheme must be `https`, the path is ignored |
+
+```sh
+# One page of facts about the live chain.
+certscan example.com --json-pretty
+
+# Several targets in one report; the exit code reflects every target.
+certscan example.com github.com:443 93.184.216.34 --no-pem
+
+# Name the checked identity explicitly; otherwise it defaults to the target itself.
+certscan example.com --check-name www.example.com --only cert_trust
+
+# Slower networks or busy endpoints.
+certscan 192.0.2.1:9443 --timeout 30 --format json
+```
+
+Details worth knowing:
+
+- `--timeout SECONDS` (default 10, range 1-300) covers name resolution, each connect attempt and the whole TLS handshake per target.
+- A target that does not resolve or connect is reported as `unreachable`; one that connects but fails the TLS handshake is `not_tls`. Both set exit code 3, and the error text names the failure class (for example `connection refused`).
+- Up to 256 targets per invocation, scanned one at a time in argument order. Network ranges (`192.0.2.0/24`) are refused: give one host per argument.
+- The name check (`cert_trust`) defaults to the target's own host name or IP, so every live report includes it. `--check-name` overrides the default.
+- The presented chain is recorded as an observation. Signatures, chain of trust and revocation are not verified, and an active interceptor (MITM) can substitute a different chain.
 
 ## Choose the question
 

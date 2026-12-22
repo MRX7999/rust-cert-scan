@@ -14,7 +14,7 @@ The default report is a testssl.sh-style JSON array. Choose **native JSON** for 
 
 ## Flat JSON
 
-Each file starts with a `service` row. Findings follow in catalog order. One final `scanTime` row belongs to the last target. Every object has five required string fields. Here is a complete, shortened-by-selection run:
+Each file starts with a `service` row. Findings follow in catalog order. One final `scanTime` row belongs to the last target. Every object has five required string fields. The `ip` label is `host[/real-ip]` for live targets and `label[/label-ip]` for files. Here is a complete, shortened-by-selection run:
 
 ```sh
 certscan --cert tests/certs/expired.pem --at 2026-12-22T00:00:00Z \
@@ -62,7 +62,7 @@ The [JSON Schema](schema/certscan-1.0.schema.json) describes **serialized native
 | `schema_version` | String `"1.0"`, separate from the application version |
 | `scanner` | Producer name, version and optional build commit |
 | `scan` | UUID, real start and finish, elapsed milliseconds, optional `evaluated_at` and run metadata |
-| `targets[].target` | Basename or `stdin`, labels, optional IP family, numeric port and service |
+| `targets[].target` | File basename, `stdin` or the live target string; labels, optional IP family, numeric port and service (`file` or `https`) |
 | `targets[].status` | `completed`, `partial`, `unreachable`, `not_tls`, `blocked_or_down` or `error` |
 | `targets[].results[]` | Native and compatibility IDs, group, title, execution status, severity, finding, structured `raw` data and optional error |
 | `targets[].errors` | Target-level errors, distinct from observations |
@@ -70,7 +70,7 @@ The [JSON Schema](schema/certscan-1.0.schema.json) describes **serialized native
 
 `status` records whether a result was obtained: `ok`, `not_applicable`, `not_tested`, `skipped_budget` or `error`. An unassessed `severity` is present as JSON `null`. Non-`ok` results do not count towards thresholds or severity totals. A successfully evaluated, expired leaf has `status: "ok"` and `severity: "CRITICAL"`.
 
-Counts refer to **rows**, not distinct certificates. An expired leaf can contribute two critical rows, one for its validity and one for its end date. `service` and `scanTime` are synthetic compatibility records and do not affect totals. File inputs have zero connections. For historical imports without connection counts, the missing values stay unknown and no aggregate count is invented.
+Exit codes: **0** all targets completed with nothing at or above `--fail-on`; **1** a finding at or above `--fail-on`; **2** bad arguments; **3** at least one target failed or errored — a live target that does not resolve or connect (`unreachable`) or fails the TLS handshake (`not_tls`); **4** no targets in the document; **5** output error; **130** interrupted. Counts refer to **rows**, not distinct certificates. An expired leaf can contribute two critical rows, one for its validity and one for its end date. `service` and `scanTime` are synthetic compatibility records and do not affect totals. File inputs have zero connections; live inputs count one per target that completed the TLS handshake. For historical imports without connection counts, the missing values stay unknown and no aggregate count is invented.
 
 ## Certificate fields
 

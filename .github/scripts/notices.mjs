@@ -24,10 +24,12 @@ for (const pkg of metadata.packages) {
   const files = readdirSync(dir);
   const primary = files.find(f => /^license-mit$/i.test(f))
     ?? files.find(f => /^license(\.txt)?$/i.test(f));
-  if (!primary || !/\b(MIT|ISC)\b/.test(pkg.license ?? '')) {
+  if (!primary || !/\b(MIT|ISC|BSD-3-Clause)\b|Apache-2\.0/.test(pkg.license ?? '')) {
     throw new Error('review distribution terms for ' + key);
   }
-  const extra = files.filter(f => /^(copyright|notice|license-unicode)$/i.test(f));
+  // ring: LICENSE-BoringSSL и LICENSE-other-bits — части условий поставки.
+  const extra = files.filter(f =>
+    /^(copyright|notice|license-unicode|license-boringssl|license-other-bits)$/i.test(f));
   const bodies = [primary, ...extra].map(f => readFileSync(join(dir, f), 'utf8').trim());
   sections.push([key, 'https://crates.io/crates/' + pkg.name + '/' + pkg.version,
     '', ...bodies].join('\n'));
@@ -35,5 +37,5 @@ for (const pkg of metadata.packages) {
 if (selected.size || !sections.length) throw new Error('incomplete dependency metadata');
 console.log('certscan | Third-party notices | ' + target + '\n');
 console.log('Normal dependencies of the default binary. Where a choice is offered,');
-console.log('the MIT option is used. Build-only and procedural macro crates are excluded.');
+console.log('the permissive option is used. Build-only and procedural macro crates are excluded.');
 console.log('\n' + sections.sort().join('\n\n' + '='.repeat(72) + '\n\n'));

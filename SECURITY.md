@@ -1,14 +1,18 @@
 # Security and data handling
 
-## Offline boundary
+## Network behavior
 
-The 0.2.0 CLI reads local certificates and saved certscan reports. It does not resolve names, open connections, follow URLs from certificate extensions, or call an external OpenSSL executable. A name or IP is a comparison value or label, never a destination.
+The 0.2.0 CLI works in two modes with one parser and one report format:
 
-The certificate parser checks encoding and extracts fields. It does not validate the signature, issuer relationship, trusted roots, revocation status or use of a key in production. A matching SAN or a current date alone must not be used as a trust decision.
+- **Files:** `--cert` and `--from-json` never open a connection, resolve a name, follow URLs from certificate extensions, or call an external OpenSSL executable. A name or IP is a comparison value or label, never a destination.
+- **Live targets:** a positional target (domain, IP, `host:port`, `https://` URL) is an explicit instruction to connect. The program resolves the name through the system resolver, opens one TCP connection per target, completes a TLS 1.2 or 1.3 handshake and records the certificate chain the endpoint presented. Nothing else is fetched: no HTTP request, no OCSP, no CRL, no URLs from extensions.
+
+The live mode deliberately accepts any presented certificate — expired, self-signed or mismatched — so the chain is recorded as an **observation**, not a verdict. Because the handshake accepts the peer without validation, an active interceptor (MITM) positioned between certscan and the target can substitute its own chain, and the report cannot distinguish that from the endpoint's real chain. The parser does not validate signatures, issuer relationships, trusted roots or revocation. A matching SAN or a current date alone must not be used as a trust decision.
 
 ## Keep reports private
 
 - Supply certificate files only. The parser rejects mixed certificate and key PEMs. Do not send a private key, even to reproduce a parsing problem.
+- A live report names your scanning targets and their resolved addresses. Live scans are visible to the scanned network and its logging, exactly like any other TLS client connection from the same machine.
 - Public certificates can disclose internal DNS names, IP addresses, organizations and serial numbers. The default output includes public PEM bodies. Use `--no-pem` at collection time or `--only` with a narrow field list.
 - A native report stores file basenames rather than local paths. Diagnostics on stderr can contain the path. Saved reports may already contain other metadata, paths or raw data. `--from-json` is a converter, not a sanitizer.
 - Write to an access-controlled directory. File outputs are created without replacing an existing destination. Treat imported findings as untrusted text and escape them for the destination, especially HTML or shell contexts.
