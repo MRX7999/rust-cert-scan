@@ -2,10 +2,22 @@
 
 Integration-test infrastructure for certscan (`docs/PLAN.md`, P0-06; `docs/ARCHITECTURE.md`, section 9). Integration tests talk only to local stands. Contacting an external host is not allowed.
 
+## Offline CLI tests
+
+```sh
+cargo test --locked -p cli --test reports
+cargo test --locked -p output --test json_contract
+cargo test --locked -p x509-check
+```
+
+These tests use no external server or OpenSSL process. [Certificate fixtures](../crates/x509-check/README.md) are synthetic public certificates. The [compatibility guide](compat/README.md) explains the upstream JSON fixtures and the optional isolated comparison.
+
 ## Layout
 
 | Path | Role |
 |---|---|
+| `tests/certs/` | Synthetic public certificate inputs. No private keys |
+| `tests/compat/` | Golden reports, jq reader and reference driver |
 | `tests/docker-compose.yml` | stand definitions for docker compose |
 | `tests/stands/<name>/` | one stand: launch scripts, certificate generation, Dockerfile |
 | `tests/fixtures/` | shared byte fixtures. Format: [fixtures/README.md](fixtures/README.md) |
@@ -44,7 +56,7 @@ openssl s_client -connect 127.0.0.1:4433 -brief </dev/null
 
 ## Keys and certificates
 
-Test keys and certificates are not stored in the repository. `gen-cert.sh` creates them on every stand start: locally in `tests/stands/<name>/.tmp/` (gitignored), in the container in `/tmp/stand` on tmpfs. The certificate is valid for 30 days.
+Test stand keys and certificates are not stored in the repository. `gen-cert.sh` creates them on every stand start: locally in `tests/stands/<name>/.tmp/` (gitignored), in the container in `/tmp/stand` on tmpfs. The certificate is valid for 30 days. The offline public fixtures are separate from these stands.
 
 ## Rules for a new stand
 

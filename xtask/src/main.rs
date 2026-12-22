@@ -5,12 +5,12 @@
 //!
 //! Состояние: `ci`, `update-data` (P1-01, модуль `update_data`),
 //! `record-fixture` (P1-04 – P1-06, модуль `record_fixture`) и `fuzz-seeds`
-//! (P1-09, модуль `fuzz_seeds`) реализованы. `schema` объявлена по P0-05 и
-//! завершается с ненулевым кодом, пока не выполнена задача плана, от
-//! которой она зависит (P4-08).
+//! (P1-09, модуль `fuzz_seeds`) реализованы. `schema` генерирует и проверяет
+//! схему сериализованного документа certscan из типов крейта output.
 
 mod fuzz_seeds;
 mod record_fixture;
+mod schema;
 mod update_data;
 
 use std::env;
@@ -21,7 +21,7 @@ use std::process::{Command, ExitCode, ExitStatus};
 /// Код возврата при ошибке использования: неизвестная подкоманда, лишние аргументы.
 const EXIT_USAGE: u8 = 2;
 
-/// Код возврата при сбое шага или вызове ещё не реализованной подкоманды.
+/// Код возврата при сбое шага.
 const EXIT_FAILURE: u8 = 1;
 
 /// Текст справки.
@@ -36,7 +36,7 @@ const HELP: &str = "\
   record-fixture  запись пары фикстур с локального стенда, только loopback
                   (параметры: cargo xtask record-fixture --help)
   fuzz-seeds   начальный набор входов фаззинг-целей в fuzz/seeds из записанных фикстур
-  schema       генерация JSON Schema из типов output (не реализовано, задача P4-08)
+  schema       генерация JSON Schema из типов output (--check для проверки без записи)
   help         эта справка
 
 Параметры:
@@ -77,12 +77,7 @@ fn main() -> ExitCode {
         "update-data" => without_args("update-data", &rest, || update_data::run(&workspace_root())),
         "record-fixture" => record_fixture::run(&workspace_root(), &rest),
         "fuzz-seeds" => without_args("fuzz-seeds", &rest, || fuzz_seeds::run(&workspace_root())),
-        "schema" => without_args("schema", &rest, || {
-            not_implemented(
-                "schema",
-                "P4-08 (генерация JSON Schema, xtask/src/schema.rs)",
-            )
-        }),
+        "schema" => schema::run(&workspace_root(), &rest),
         other => {
             eprintln!("xtask: неизвестная подкоманда `{other}`");
             eprintln!("Подсказка: список подкоманд — `cargo xtask --help`");
@@ -102,13 +97,6 @@ fn without_args(name: &str, rest: &[String], run: impl FnOnce() -> ExitCode) -> 
         }
         None => run(),
     }
-}
-
-/// Сообщает, что подкоманда объявлена, но ещё не реализована.
-fn not_implemented(name: &str, task: &str) -> ExitCode {
-    eprintln!("xtask: подкоманда `{name}` не реализована");
-    eprintln!("Будет реализована в задаче {task}, см. docs/PLAN.md");
-    ExitCode::from(EXIT_FAILURE)
 }
 
 /// Последовательно выполняет шаги `CI_STEPS`; останавливается на первом

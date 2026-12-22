@@ -4,7 +4,7 @@
 #
 # Required: TARGET
 # Optional: REF_NAME (tag, or a 40-character commit sha which is shortened)
-# Writes dist/<archive> and dist/<archive>.sha256 in the current directory.
+# Writes dist/<archive> and dist/<archive>.sha256 at the repository root.
 set -euo pipefail
 
 if [[ -z "${TARGET:-}" ]]; then
@@ -35,7 +35,21 @@ if [[ ! -f "$src" ]]; then
   exit 1
 fi
 
-for required in LICENSE README.md SECURITY.md; do
+files=(
+  LICENSE README.md SECURITY.md CONTRIBUTING.md
+  crates/x509-check/README.md crates/tls-data/data/SOURCES.md
+  crates/tls-data/data/testssl/NOTICE.md
+  docs/README.md docs/output.md docs/BENCHMARKS.md
+  docs/schema/certscan-1.0.schema.json
+  docs/samples/certscan-1.0.json docs/samples/testssl-flat.json
+  docs/samples/testssl-pretty.json docs/samples/hosts.ndjson docs/samples/findings.ndjson
+  tests/certs/leaf.pem tests/certs/rsa.pem tests/certs/expired.pem
+  tests/compat/golden/flat.json tests/compat/golden/pretty.json
+  tests/compat/reader.jq tests/compat/README.md tests/compat/driver.bash
+  benches/certificate/compare.mjs
+  benches/certificate/results/2026-12-22-darwin-arm64.json
+)
+for required in "${files[@]}"; do
   if [[ ! -f "${root}/${required}" ]]; then
     echo "package.sh: missing ${required}" >&2
     exit 1
@@ -49,10 +63,14 @@ fi
 
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
-mkdir -p "${stage}/${name}" "dist"
+mkdir -p "${stage}/${name}" "${root}/dist"
 cp "$src" "${stage}/${name}/"
-cp "${root}/LICENSE" "${root}/README.md" "${root}/SECURITY.md" "${stage}/${name}/"
+for item in "${files[@]}"; do
+  mkdir -p "${stage}/${name}/$(dirname "$item")"
+  cp "${root}/$item" "${stage}/${name}/$item"
+done
 cp "$notice" "${stage}/${name}/NOTICE-testssl.md"
+node "$root/.github/scripts/notices.mjs" "$TARGET" > "$stage/$name/THIRD-PARTY-NOTICES.txt"
 
 (
   cd "$stage"
@@ -74,7 +92,7 @@ with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
 PY
     fi
   else
-    tar -czf "${root}/dist/${archive}" "$name"
+    COPYFILE_DISABLE=1 tar -czf "${root}/dist/${archive}" "$name"
   fi
 )
 

@@ -1,6 +1,6 @@
 [package]
 name = "x509-check"
-description = "X.509 parsing, chain building, trust stores, OCSP and CRL"
+description = "Offline X.509 inventory, subject names and validity windows"
 repository.workspace = true
 version.workspace = true
 edition.workspace = true
@@ -12,4 +12,9 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-tls-data.workspace = true
+data-encoding = "2"
+rustls-pki-types = "1"
+rustls-webpki = "0.103.17"
+sha1 = "0.10"
+sha2 = "0.10"
+x509-parser = "0.18.1"

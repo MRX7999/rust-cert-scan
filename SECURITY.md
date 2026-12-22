@@ -1,39 +1,24 @@
-# Security
+# Security and data handling
 
-## Authorized use
+## Offline boundary
 
-`certscan` is a TLS and certificate configuration scanner. It is for systems you own, or systems whose owner has given you explicit written permission.
+The 0.2.0 CLI reads local certificates and saved certscan reports. It does not resolve names, open connections, follow URLs from certificate extensions, or call an external OpenSSL executable. A name or IP is a comparison value or label, never a destination.
 
-Do not point it at hosts, networks or services you are not authorized to test. The current binary does not open connections. Later versions will open many connections and send non-standard TLS messages. Some planned vulnerability checks are active probes, not passive observation.
+The certificate parser checks encoding and extracts fields. It does not validate the signature, issuer relationship, trusted roots, revocation status or use of a key in production. A matching SAN or a current date alone must not be used as a trust decision.
 
-This repository does not document how to evade detection, bypass access controls, or scan third-party systems.
+## Keep reports private
 
-## What to report
+- Supply certificate files only. The parser rejects mixed certificate and key PEMs. Do not send a private key, even to reproduce a parsing problem.
+- Public certificates can disclose internal DNS names, IP addresses, organizations and serial numbers. The default output includes public PEM bodies. Use `--no-pem` at collection time or `--only` with a narrow field list.
+- A native report stores file basenames rather than local paths. Diagnostics on stderr can contain the path. Saved reports may already contain other metadata, paths or raw data. `--from-json` is a converter, not a sanitizer.
+- Write to an access-controlled directory. File outputs are created without replacing an existing destination. Treat imported findings as untrusted text and escape them for the destination, especially HTML or shell contexts.
 
-Report a defect in the parser, the connector, the limiters, or the build if it can crash, hang, mis-parse a local fixture, or open a connection it was not asked to open.
+The [input limits and exit codes](docs/README.md) are part of the CLI contract. A missing result is not an affirmative check. If a report was interrupted or a required input failed, inspect the process exit status before using the data.
 
-Do not open a public issue that includes:
+## Report a defect
 
-- a host name, IP address or URL you do not own;
-- credentials, private keys, session cookies or live certificates from a system that is not a local stand;
-- a request to scan, exploit or bypass a specific third-party service.
+Prefer a [private GitHub security advisory](https://github.com/MRX7999/rust-cert-scan/security/advisories/new) if available. If it is unavailable, open a [minimal issue](https://github.com/MRX7999/rust-cert-scan/issues/new/choose) asking for a private channel. Do not disclose sensitive inputs or operational details in public.
 
-A self-signed certificate from `tests/stands/` is fine. Those keys are generated at stand startup and are not secrets.
+Include the version or commit, platform, exact flags with paths and labels removed, expected behavior, actual exit code and a minimal synthetic example. The fixtures under `tests/certs/` contain public test certificates only. Do not attach real keys, credentials, live customer certificates or full production reports.
 
-## How to report
-
-Prefer a private report.
-
-1. Open a [GitHub security advisory](https://github.com/MRX7999/rust-cert-scan/security/advisories/new) if private vulnerability reporting is enabled.
-2. Otherwise open a [public issue](https://github.com/MRX7999/rust-cert-scan/issues/new/choose) with no target names and no captured traffic from a host you do not own. Say which commit, OS and Rust version you used, and attach a fixture or a minimized input.
-
-There is no bug-bounty program. A fix, if one is needed, lands in this repository. The project is early: the binary does not scan, so most reports at this stage will be about the codec, the engine limits, or CI.
-
-## Supported versions
-
-| Version | Supported |
-|---|---|
-| `main` | yes, best-effort |
-| tagged releases | only after the first `v*` tag exists |
-
-There is no stability promise on the crate APIs. They are `publish = false`.
+Maintenance is best-effort on the current code line. The early [v0.1.0 build](https://github.com/MRX7999/rust-cert-scan/releases/tag/v0.1.0) does not implement certificate reports. Crates are internal to the workspace and do not promise a stable Rust API.

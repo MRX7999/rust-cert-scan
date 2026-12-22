@@ -1,92 +1,148 @@
-# certscan documentation
+# Using certscan
 
-`certscan` is an authorized-use TLS and certificate scanner. Output will be JSON and NDJSON only. The binary in this tree does not scan.
+certscan 0.2.0 answers three questions about a local file: which certificate is this, when is it valid, and does a given DNS name or IP appear in its Subject Alternative Names (SAN)? It produces a report even when the answer is “expired” or “name mismatch”. Use the exit code to decide whether to proceed.
 
-This page is the English map. The design record, the task plan and the decision log are maintained in Russian. On conflict, [DECISIONS.md](DECISIONS.md) wins.
+[Quick start](../README.md#try-it) · [Output reference](output.md) · [Offline comparison](BENCHMARKS.md) · [Security](../SECURITY.md)
 
-## What runs today
+## Get a working binary
+
+From a checkout containing 0.2.0, use Rust 1.96 or newer. The lockfile pins the dependency versions. On the first build Cargo may need to download dependencies. The installed program does not need a network connection, OpenSSL, a CA bundle, Bash or Node.js.
 
 ```sh
-cargo run -p cli -- --version
-# certscan 0.1.0
+cargo build --release --locked -p cli
+./target/release/certscan --version
+./target/release/certscan --help
 ```
 
-No arguments, `-V`, `--version` and `version` print that line and exit 0. `-h`, `--help` and `help` print usage and exit 0. Any other argument, including a host name, exits 2 and opens no connection (decision D-22).
+Use `target\release\certscan.exe` on Windows. The remaining commands assume the binary is on your PATH. In a binary archive, use `./certscan` from the extracted directory or `.\certscan.exe` in PowerShell.
 
-`cargo xtask ci` runs fmt, clippy and the workspace tests. The xtask help text is Russian.
+When downloading from [GitHub Releases](https://github.com/MRX7999/rust-cert-scan/releases), choose **0.2.0 or newer** for these commands. If only [v0.1.0](https://github.com/MRX7999/rust-cert-scan/releases/tag/v0.1.0) is listed, build this checkout instead. Compare the archive with the published checksum before extracting it. For example, from a directory containing just a macOS archive and its matching sidecar:
 
-## What is implemented
+```sh
+shasum -a 256 -c ./*.sha256
+```
 
-| Crate | In the tree | Not yet |
-|---|---|---|
-| `tls-data` | IANA cipher, alert, group, signature-scheme and extension tables. testssl.sh `cipher-mapping.txt` (GPLv2, unchanged). Lookup by code and name. | ALPN registry, client-simulation data, DH primes |
-| `tls-probe` | Record layer, incremental decoder, ClientHello builder, ServerHello / HelloRetryRequest, Certificate (TLS 1.2 and earlier), ServerKeyExchange, SSLv2 CLIENT-HELLO and reply decoder | TLS 1.3 Certificate wire format |
-| `net` | TCP connect, system resolver, DNS cache, address-family filter, probe exchange, per-stage timeouts, connection counters | Proxy, STARTTLS |
-| `engine` | Host and global limits, GCRA rate limit, AIMD backoff, circuit breaker, target parser (name, IP, URL, CIDR, file) | Scheduler, per-target pipeline, checkpoint |
-| `checks` | Crate skeleton | Every check |
-| `output` | Crate skeleton | JSON and NDJSON writers |
-| `x509-check` | Crate skeleton | Parse, chain building, Mozilla trust store, OCSP, CRL |
-| `tls-session` | Crate skeleton. `openssl-fallback` feature is declared and empty | TLS 1.3 key schedule, TLS 1.0–1.2 handshake |
-| `cli` | Version, help, reject-by-default argv | Flags, TOML, `CERTSCAN_*`, engine wiring |
+On Linux use `sha256sum -c ./*.sha256`. In PowerShell, compare `Get-FileHash -Algorithm SHA256 .\*.zip` with the digest in the matching `.sha256`. A digest confirms file integrity, not the publisher's identity.
 
-Fuzz targets cover the parsers that exist. See [fuzz/README.md](../fuzz/README.md). Loopback stands and the fixture format are in [tests/README.md](../tests/README.md).
+## Read certificates
 
-## Defaults already decided
-
-These numbers are in code. They are preliminary and will be calibrated later. Details are D-04, D-17, D-18, D-19 and D-20 in [DECISIONS.md](DECISIONS.md).
-
-| Limit | Default |
+| Input | Interpretation |
 |---|---|
-| Connections per host | 2 (`gentle`: 1) |
-| Hosts in parallel | 16 |
-| Connections, global | 64 |
-| Global rate | 200 connections/s, burst 16 |
-| Per-host rate | 10 connections/s, burst 2 |
-| Connect timeout | 5 s per address |
-| Handshake timeout | 10 s to the first response byte |
-| Read / write timeout | 5 s |
-| Exchange deadline | 30 s |
-| DNS cache | 1024 entries, 300 s positive, 30 s negative |
+| `--cert leaf.pem` | One PEM certificate or several blocks in leaf-first order |
+| `--cert leaf.der` | One binary DER certificate, with no trailing data |
+| `--cert -` | Read the same formats from standard input, once |
+| `--cert first.pem --cert second.pem` | Two independent targets in argument order, even if a file is repeated |
+| `--from-json inventory.json` | Reformat a saved **native** certscan 1.0 report. Use `-` for stdin |
 
-The host limit key is the IP address actually connected to, not the name and not the port (D-18).
+Do not mix `--cert` and `--from-json`. Raw testssl.sh JSON, NDJSON, private keys, PKCS#12 files and bare hostnames are not supported inputs. A PEM file with a private key or stray text is rejected in full, not partially read.
 
-## CI artifacts
+```sh
+# Read from stdin, include the names but omit PEM bodies.
+certscan --cert - --no-pem --format json < tests/certs/leaf.pem
 
-Every push to `main` and every pull request that changes code builds five release binaries:
+# Preserve the order of files; emit one compact JSON object per file.
+certscan --cert tests/certs/leaf.pem --cert tests/certs/rsa.pem \
+  --only cert.serial,cert.sha256 --format ndjson-host
 
-| Archive triple | Runner |
+# Treat two PEM blocks as one input. This demonstrates ordering, not a trusted chain.
+cat tests/certs/leaf.pem tests/certs/rsa.pem | \
+  certscan --cert - --no-pem --json-pretty
+```
+
+The program treats the first block as the leaf. Additional blocks stay in the order supplied and are numbered from 1. It does not reorder them, establish issuer relationships or retrieve missing certificates.
+
+## Choose the question
+
+### Does the leaf cover this name?
+
+```sh
+certscan --cert tests/certs/leaf.pem --check-name worker.svc.example.test \
+  --only cert_trust,cert_subjectAltName --fail-on HIGH
+```
+
+`--check-name` uses WebPKI to match a DNS name or an IP address against the **leaf SAN**. Use ASCII or punycode for DNS names and an unbracketed literal for IPv6. For this fixture, `*.svc.example.test` matches `worker.svc.example.test` but not `a.b.svc.example.test`. A Common Name is displayed as data, not used as a fallback for identity.
+
+No name comparison occurs unless requested. A mismatch is `HIGH`. A match is `OK` for the name alone, and native `raw.chain_verified` remains `null`. The compatibility ID is `cert_trust` for the hostname row; it does not assert CA trust.
+
+### Is the certificate current at deployment time?
+
+```sh
+certscan --cert tests/certs/leaf.pem --at 2029-12-15T00:00:00Z \
+  --only cert.validity --fail-on HIGH
+```
+
+The fixture expires on 2030-01-01 at 00:00 UTC, so this run reports `HIGH` and exits 1. `--at` accepts an RFC 3339 timestamp with a time zone. It fixes the assessment time for every file in that invocation. It does not change the actual run timestamps or UUID.
+
+| Time window | Leaf assessment |
 |---|---|
-| `x86_64-unknown-linux-gnu` | `ubuntu-latest` |
-| `x86_64-unknown-linux-musl` | `ubuntu-latest`, static musl |
-| `aarch64-unknown-linux-gnu` | `ubuntu-24.04-arm` |
-| `aarch64-apple-darwin` | `macos-latest` |
-| `x86_64-pc-windows-msvc` | `windows-latest` |
+| Before `notBefore` | `HIGH`, not yet valid |
+| At or after `notAfter` | `CRITICAL`, expired |
+| Less than 30 days remaining | `HIGH` |
+| At least 30 but less than 60 days | `MEDIUM` |
+| At least 60 days remaining | `OK` |
 
-Each job uploads `certscan-<sha>-<target>.tar.gz` or `.zip`, and a matching `.sha256`. A following job checks those hashes and uploads `SHA256SUMS`. Artifacts are kept for 14 days.
+There are two exceptions for current leaves. For issuer organizations beginning with `Let's Encrypt`, the 30/60-day cutoffs are 15/30 days. For lifetimes up to ten days, only a remaining lifetime under 24 hours triggers `HIGH`, and only if the full lifetime exceeds 24 hours. These are display policies, not proof of issuer identity. Additional PEM blocks use separate 20/40-day thresholds. See [field semantics](output.md#certificate-fields).
 
-A tag matching `v*` runs [Release](../.github/workflows/release.yml). That workflow adds `x86_64-apple-darwin` (cross-compiled on the arm64 macOS runner, packaged, not executed) and, after `cargo deny check`, publishes a GitHub Release. A manual run of the same workflow builds the archives and does not publish.
+### Which fields should reach the report?
 
-Ignored paths: a change that only touches `docs/` or other Markdown does not start the matrix.
+Use `certscan --list-checks` to print the catalog as JSON. `--only` accepts a comma-separated list of native IDs, compatibility IDs, or both. The output keeps catalog order. Duplicate selections do not duplicate rows. Use the unnumbered ID for all additional certificates.
 
-Tests that need docker or `openssl s_server` are `#[ignore]` on every OS.
+```sh
+certscan --cert tests/certs/leaf.pem --only cert.serial,cert_fingerprintSHA256
+certscan --cert tests/certs/leaf.pem --no-pem --format json --pretty
+```
 
-## Data provenance
+`--no-pem` excludes public PEM bodies, not names, key metadata or fingerprints. Combining it with an explicit PEM selection is an error. If a filter selects nothing applicable to a file, the entire invocation fails. `--fail-on` tests **only returned assessments**. For an expiry gate, select `cert.validity`, not just the fingerprint.
 
-IANA snapshots and the testssl.sh cipher map are vendored. `build.rs` does not use the network. Refresh IANA with `cargo xtask update-data`. The cipher map is pinned to a commit and is not refreshed by that command.
+### How are labels assigned?
 
-The provenance table is [crates/tls-data/data/SOURCES.md](../crates/tls-data/data/SOURCES.md). The block between the `iana:begin` and `iana:end` markers is rewritten by xtask; do not edit it by hand. The narrative in that file is Russian because the rewriter emits Russian column headers.
+`--host`, `--ip` and `--port` apply to every input as display values. They do not open a socket, change the certificate, or trigger a name check. The host label defaults to the explicitly checked name, then to the file basename or `stdin`. The IP defaults to the empty string and the port to 0.
 
-## Where to read next
+## Write and replay
 
-| If you need | Read |
-|---|---|
-| How to build, and the license | [README.md](../README.md) |
-| What you may test, and how to report a defect | [SECURITY.md](../SECURITY.md) |
-| The review bar | [CONTRIBUTING.md](../CONTRIBUTING.md) |
-| Why a crate is shaped this way | [ARCHITECTURE.md](ARCHITECTURE.md) (Russian) |
-| The next task and its acceptance check | [PLAN.md](PLAN.md) (Russian) |
-| A number or a naming choice | [DECISIONS.md](DECISIONS.md) (Russian) |
-| The JSON and NDJSON shape, with real scan examples | [output.md](output.md) |
-| A parser invariant | [fuzz/README.md](../fuzz/README.md) |
-| A loopback server | [tests/stands/README.md](../tests/stands/README.md) |
-| How a `.hex` fixture is recorded | [tests/fixtures/README.md](../tests/fixtures/README.md) |
+```sh
+certscan --cert tests/certs/leaf.pem --format json --no-pem -o run.json
+certscan --from-json run.json --jsonfile flat.json
+certscan --from-json run.json --jsonfile-pretty grouped.json
+certscan --from-json run.json --format ndjson-finding
+```
+
+The first command stores the native record. The rest reformat the saved observations without reopening the certificate or recalculating its age. Import checks the schema version and required structure, preserves known provenance fields, normalizes unassessed severities and recomputes totals. It is not a lossless editor for unfamiliar extension fields. Certificate options including `--no-pem` and `--at` are rejected on replay.
+
+Without `-o` the report goes to stdout. An explicit output of `-` also means stdout. Diagnostics go to stderr. For a new file, certscan writes a temporary file in the destination directory, flushes it and publishes it without replacing an existing path. The destination directory must already exist.
+
+## Exit codes and limits
+
+| Code | Meaning |
+|---:|---|
+| 0 | Complete report, threshold not reached or disabled; also version, help and catalog |
+| 1 | At least one returned assessment met `--fail-on`; the report was written |
+| 2 | Invalid argument, incompatible options, unknown field, or positional host |
+| 3 | Saved report is partial, has target errors, or contains an error, untested or budget-skipped result |
+| 4 | Unreadable, malformed, oversized or inapplicable input; also a replay with no targets or only failed targets without results |
+| 5 | Output creation, write or flush failed, including an existing destination |
+| 130 | Replayed a report explicitly marked as interrupted |
+
+The threshold order is `OK < INFO < LOW < MEDIUM < HIGH < CRITICAL`. Comparison is inclusive, case-insensitive and off by default. An output failure takes priority over findings. On replay an interruption takes priority over incompleteness, which takes priority over the threshold.
+
+Limits: 256 certificate inputs per run, one stdin reference, 2 MiB per certificate file, 32 certificates per PEM and 32 KiB per decoded certificate. The combined input limit is 16 MiB, also the maximum size of a native document on replay. Outputs are not capped at the input size. Split large batches before saving them for replay.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["PEM or DER"] --> B["Parse X.509"]
+  B --> C["Extract fields and assess dates or SAN"]
+  C --> D["Native report"]
+  E["Saved JSON 1.0"] --> D
+  D --> F["Flat or grouped JSON"]
+  D --> G["Native JSON or NDJSON"]
+```
+
+The CLI validates all inputs before writing. It holds the bounded batch in memory and serializes to a buffered writer. NDJSON describes the framing, not a promise that an incomplete batch is recoverable. In this version the default CLI depends on `x509-check` and `output`, not on the workspace's connection engine.
+
+The source tree also includes the [parser notes](../crates/x509-check/README.md), [compatibility fixtures](../tests/compat/README.md), [development guide](../CONTRIBUTING.md) and the broader [architecture](ARCHITECTURE.md), [plan](PLAN.md) and [decision log](DECISIONS.md) in Russian. Design documents describe future work as well as what ships. The [JSON reference](output.md) describes the current binary.
+
+## Build targets
+
+The [CI workflow](../.github/workflows/ci.yml) defines native jobs for Linux x86-64 GNU and musl, Linux arm64 GNU, macOS arm64 and Windows x86-64 MSVC. The [release workflow](../.github/workflows/release.yml) adds an Intel macOS binary cross-built on arm64, without a native smoke test. Unix artifacts use `.tar.gz` and Windows artifacts use `.zip`. This is the build matrix, not a claim that every target was tested on the machine used for the benchmark.

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "service",
+    "ip": "leaf.pem/",
+    "port": "0",
+    "severity": "INFO",
+    "finding": "file"
+  },
+  {
+    "id": "cert_serialNumber",
+    "ip": "leaf.pem/",
+    "port": "0",
+    "severity": "INFO",
+    "finding": "80123456789ABCDE"
+  },
+  {
+    "id": "cert_fingerprintSHA256",
+    "ip": "leaf.pem/",
+    "port": "0",
+    "severity": "INFO",
+    "finding": "7B470C7EE3E61329D3C15F64B5DEE0D3BEEBA729ECDE2ECF51A33B37ABEB59F3"
+  },
+  {
+    "id": "cert_commonName",
+    "ip": "leaf.pem/",
+    "port": "0",
+    "severity": "OK",
+    "finding": "api.example.test"
+  },
+  {
+    "id": "cert_expirationStatus",
+    "ip": "leaf.pem/",
+    "port": "0",
+    "severity": "OK",
+    "finding": "1106 >= 60 days"
+  },
+  {
+    "id": "cert_notAfter",
+    "ip": "leaf.pem/",
+    "port": "0",
+    "severity": "OK",
+    "finding": "2030-01-01 00:00"
+  },
+  {
+    "id": "service",
+    "ip": "expired.pem/",
+    "port": "0",
+    "severity": "INFO",
+    "finding": "file"
+  },
+  {
+    "id": "cert_serialNumber",
+    "ip": "expired.pem/",
+    "port": "0",
+    "severity": "INFO",
+    "finding": "123456789ABCDF01"
+  },
+  {
+    "id": "cert_fingerprintSHA256",
+    "ip": "expired.pem/",
+    "port": "0",
+    "severity": "INFO",
+    "finding": "13D1EE229983EDF102894B61D607AA6F5278F73D5B9D2D0BFD5DF336447A7EA0"
+  },
+  {
+    "id": "cert_commonName",
+    "ip": "expired.pem/",
+    "port": "0",
+    "severity": "INFO",
+    "finding": "no CN field in subject"
+  },
+  {
+    "id": "cert_expirationStatus",
+    "ip": "expired.pem/",
+    "port": "0",
+    "severity": "CRITICAL",
+    "finding": "expired"
+  },
+  {
+    "id": "cert_notAfter",
+    "ip": "expired.pem/",
+    "port": "0",
+    "severity": "CRITICAL",
+    "finding": "2020-01-01 00:00"
+  },
+  {
+    "id": "scanTime",
+    "ip": "expired.pem/",
+    "port": "0",
+    "severity": "INFO",
+    "finding": "1"
+  }
+]
