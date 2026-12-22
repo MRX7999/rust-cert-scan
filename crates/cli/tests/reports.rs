@@ -29,15 +29,29 @@ const REFERENCE: &[&str] = &[
 ];
 
 fn invoke(args: &[&str], input: &[u8], exit: i32) -> Output {
+    // Файловая команда может завершиться до записи в канал. Открываем его
+    // только для сценариев с явным вводом через stdin.
+    let stdin = if input.is_empty() {
+        Stdio::null()
+    } else {
+        assert!(
+            args.windows(2)
+                .any(|pair| matches!(pair, ["--cert" | "--from-json", "-"])),
+            "unexpected stdin for {args:?}"
+        );
+        Stdio::piped()
+    };
     let mut child = Command::new(env!("CARGO_BIN_EXE_certscan"))
         .current_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."))
         .args(args)
-        .stdin(Stdio::piped())
+        .stdin(stdin)
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
         .unwrap();
-    child.stdin.take().unwrap().write_all(input).unwrap();
+    if let Some(mut pipe) = child.stdin.take() {
+        pipe.write_all(input).unwrap();
+    }
     let out = child.wait_with_output().unwrap();
     assert_eq!(out.status.code(), Some(exit), "{args:?}: {out:?}");
     if matches!(exit, 0 | 1 | 3 | 130) {
@@ -365,12 +379,11 @@ fn rejected_inputs_never_leave_a_partial_report_or_print_their_contents() {
     assert!(!dest.exists());
     assert!(out.stdout.is_empty());
     assert!(!String::from_utf8_lossy(&out.stderr).contains("dont-echo"));
-    for args in [
-        vec!["--cert", "missing-file-for-test.pem"],
-        vec!["--cert", LEAF, "--only", "cert.chain.names"],
-        vec!["--from-json", "-"],
+    for out in [
+        invoke(&["--cert", "missing-file-for-test.pem"], &[], 4),
+        invoke(&["--cert", LEAF, "--only", "cert.chain.names"], &[], 4),
+        invoke(&["--from-json", "-"], b"not-a-document", 4),
     ] {
-        let out = invoke(&args, b"not-a-document", 4);
         assert!(out.stdout.is_empty());
         assert!(!out.stderr.is_empty());
     }
