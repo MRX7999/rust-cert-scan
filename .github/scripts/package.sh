@@ -40,6 +40,9 @@ files=(
   crates/x509-check/README.md crates/tls-data/data/SOURCES.md
   crates/tls-data/data/testssl/NOTICE.md
   docs/README.md docs/output.md docs/BENCHMARKS.md
+  docs/visuals/banner.svg docs/visuals/workflow.svg docs/visuals/terminal.svg
+  docs/visuals/speed.svg docs/visuals/spread.svg docs/visuals/expiry.svg
+  docs/visuals/sizes.svg docs/visuals/architecture.svg
   docs/schema/certscan-1.0.schema.json
   docs/samples/certscan-1.0.json docs/samples/testssl-flat.json
   docs/samples/testssl-pretty.json docs/samples/hosts.ndjson docs/samples/findings.ndjson

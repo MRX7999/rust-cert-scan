@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="468" viewBox="0 0 1000 468" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Median local report time, certscan against testssl.sh functions with OpenSSL</title>
+<rect x="0" y="0" width="1000" height="468" rx="18" fill="#0f1014" />
+<text x="28" y="42" font-size="22" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">Local report time: lower is better</text>
+<rect x="28" y="62" width="16" height="12" rx="3" fill="#4fd1c5" />
+<text x="52" y="74" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">certscan</text>
+<rect x="148" y="62" width="16" height="12" rx="3" fill="#ff9f43" />
+<text x="172" y="74" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">testssl.sh functions + OpenSSL</text>
+<path d="M470 68L494 68" stroke="#f2f4f8" stroke-width="2" fill="none" />
+<path d="M494 62L494 74" stroke="#f2f4f8" stroke-width="2" fill="none" />
+<text x="504" y="74" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">whisker = p95</text>
+<path d="M190 94L190 398" stroke="#2b2d36" stroke-width="1" fill="none" />
+<text x="190" y="422" font-size="14" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">0</text>
+<path d="M342 94L342 398" stroke="#2b2d36" stroke-width="1" fill="none" />
+<text x="342" y="422" font-size="14" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">100</text>
+<path d="M494 94L494 398" stroke="#2b2d36" stroke-width="1" fill="none" />
+<text x="494" y="422" font-size="14" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">200</text>
+<path d="M646 94L646 398" stroke="#2b2d36" stroke-width="1" fill="none" />
+<text x="646" y="422" font-size="14" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">300</text>
+<path d="M798 94L798 398" stroke="#2b2d36" stroke-width="1" fill="none" />
+<text x="798" y="422" font-size="14" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">400</text>
+<path d="M950 94L950 398" stroke="#2b2d36" stroke-width="1" fill="none" />
+<text x="950" y="422" font-size="14" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">500</text>
+<text x="176" y="136" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">1 file · flat</text>
+<rect x="190" y="106" width="5.71" height="22" rx="2" fill="#4fd1c5" />
+<text x="205.71" y="123" font-size="15" fill="#4fd1c5" font-weight="700" text-anchor="start" xml:space="preserve">3.76 ms</text>
+<text x="295.71" y="123" font-size="15" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">20.7× faster</text>
+<rect x="190" y="133" width="118.26" height="22" rx="2" fill="#ff9f43" />
+<path d="M308.26 144L314.19 144" stroke="#f2f4f8" stroke-width="2" fill="none" />
+<path d="M314.19 138L314.19 150" stroke="#f2f4f8" stroke-width="2" fill="none" />
+<text x="324.19" y="150" font-size="15" fill="#ff9f43" font-weight="700" text-anchor="start" xml:space="preserve">77.80 ms</text>
+<text x="176" y="210" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">1 file · grouped</text>
+<rect x="190" y="180" width="6.13" height="22" rx="2" fill="#4fd1c5" />
+<text x="206.13" y="197" font-size="15" fill="#4fd1c5" font-weight="700" text-anchor="start" xml:space="preserve">4.04 ms</text>
+<text x="296.13" y="197" font-size="15" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">28.7× faster</text>
+<rect x="190" y="207" width="175.93" height="22" rx="2" fill="#ff9f43" />
+<path d="M365.93 218L422.77 218" stroke="#f2f4f8" stroke-width="2" fill="none" />
+<path d="M422.77 212L422.77 224" stroke="#f2f4f8" stroke-width="2" fill="none" />
+<text x="432.77" y="224" font-size="15" fill="#ff9f43" font-weight="700" text-anchor="start" xml:space="preserve">115.74 ms</text>
+<text x="176" y="284" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">3 files · flat</text>
+<rect x="190" y="254" width="5.89" height="22" rx="2" fill="#4fd1c5" />
+<text x="205.89" y="271" font-size="15" fill="#4fd1c5" font-weight="700" text-anchor="start" xml:space="preserve">3.88 ms</text>
+<text x="295.89" y="271" font-size="15" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">52.4× faster</text>
+<rect x="190" y="281" width="308.76" height="22" rx="2" fill="#ff9f43" />
+<path d="M498.76 292L562.69 292" stroke="#f2f4f8" stroke-width="2" fill="none" />
+<path d="M562.69 286L562.69 298" stroke="#f2f4f8" stroke-width="2" fill="none" />
+<text x="572.69" y="298" font-size="15" fill="#ff9f43" font-weight="700" text-anchor="start" xml:space="preserve">203.13 ms</text>
+<text x="176" y="358" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">3 files · grouped</text>
+<rect x="190" y="328" width="6.28" height="22" rx="2" fill="#4fd1c5" />
+<text x="206.28" y="345" font-size="15" fill="#4fd1c5" font-weight="700" text-anchor="start" xml:space="preserve">4.13 ms</text>
+<text x="296.28" y="345" font-size="15" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">76.6× faster</text>
+<rect x="190" y="355" width="481.41" height="22" rx="2" fill="#ff9f43" />
+<path d="M671.41 366L881.64 366" stroke="#f2f4f8" stroke-width="2" fill="none" />
+<path d="M881.64 360L881.64 372" stroke="#f2f4f8" stroke-width="2" fill="none" />
+<text x="891.64" y="372" font-size="15" fill="#ff9f43" font-weight="700" text-anchor="start" xml:space="preserve">316.72 ms</text>
+<text x="570" y="448" font-size="15" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">Median of 21 process launches, ms · Apple M3 Pro · no network or TLS</text>
+</svg>

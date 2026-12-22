@@ -2,7 +2,7 @@
 
 certscan 0.2.0 answers three questions about a certificate — which certificate is this, when is it valid, and does a given DNS name or IP appear in its Subject Alternative Names (SAN)? The input can be a local PEM or DER file, or a live endpoint whose presented chain should be captured. It produces a report even when the answer is “expired” or “name mismatch”. Use the exit code to decide whether to proceed.
 
-[Quick start](../README.md#try-it) · [Output reference](output.md) · [Offline comparison](BENCHMARKS.md) · [Security](../SECURITY.md)
+[Quick start](../README.md#quick-start) · [Output reference](output.md) · [Offline comparison](BENCHMARKS.md) · [Security](../SECURITY.md)
 
 ## Get a working binary
 
@@ -16,7 +16,7 @@ cargo build --release --locked -p cli
 
 Use `target\release\certscan.exe` on Windows. The remaining commands assume the binary is on your PATH. In a binary archive, use `./certscan` from the extracted directory or `.\certscan.exe` in PowerShell.
 
-When downloading from [GitHub Releases](https://github.com/MRX7999/rust-cert-scan/releases), choose **0.2.0 or newer** for these commands. If only [v0.1.0](https://github.com/MRX7999/rust-cert-scan/releases/tag/v0.1.0) is listed, build this checkout instead. Compare the archive with the published checksum before extracting it. For example, from a directory containing just a macOS archive and its matching sidecar:
+When downloading from [GitHub Releases](https://github.com/MRX7999/rust-cert-scan/releases), choose **0.2.0 or newer** for these commands. The older v0.1.0 archives only print help and version information. Compare the archive with the published checksum before extracting it. For example, from a directory containing just a macOS archive and its matching sidecar:
 
 ```sh
 shasum -a 256 -c ./*.sha256

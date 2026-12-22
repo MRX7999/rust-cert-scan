@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>certscan: certificate in, JSON out</title>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1020"/><stop offset="1" stop-color="#0c2027"/></linearGradient></defs>
+<rect x="0" y="0" width="1200" height="380" rx="18" fill="url(#bg)" />
+<path d="M40 0L40 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M80 0L80 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M120 0L120 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M160 0L160 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M200 0L200 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M240 0L240 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M280 0L280 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M320 0L320 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M360 0L360 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M400 0L400 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M440 0L440 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M480 0L480 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M520 0L520 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M560 0L560 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M600 0L600 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M640 0L640 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M680 0L680 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M720 0L720 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M760 0L760 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M800 0L800 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M840 0L840 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M880 0L880 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M920 0L920 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M960 0L960 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M1000 0L1000 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M1040 0L1040 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M1080 0L1080 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M1120 0L1120 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M1160 0L1160 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M0 40L1200 40" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M0 80L1200 80" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M0 120L1200 120" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M0 160L1200 160" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M0 200L1200 200" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M0 240L1200 240" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M0 280L1200 280" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M0 320L1200 320" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<path d="M0 360L1200 360" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
+<rect x="56" y="58" width="38" height="4" rx="2" fill="#4fd1c5" />
+<text x="56" y="96" font-size="19" fill="#a9afbd" font-weight="600" text-anchor="start" xml:space="preserve">CERTSCAN</text>
+<text x="54" y="168" font-size="58" fill="#f2f4f8" font-weight="800" text-anchor="start" xml:space="preserve">Certificate in.</text>
+<text x="54" y="234" font-size="58" fill="#4fd1c5" font-weight="800" text-anchor="start" xml:space="preserve">JSON out.</text>
+<text x="56" y="282" font-size="21" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">Name a host or open a file. One Rust binary.</text>
+<text x="56" y="326" font-size="18" fill="#7f8696" font-weight="400" text-anchor="start" xml:space="preserve">testssl.sh-compatible reports</text>
+<path d="M786 108C820 108 820 188 856 188" stroke="#ff9f43" stroke-width="2" fill="none"/>
+<rect x="606" y="82" width="180" height="52" rx="12" fill="#17181d" stroke="#ff9f43" stroke-width="2"/>
+<text x="696" y="114" font-size="17" fill="#f2f4f8" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">example.com</text>
+<path d="M786 188C820 188 820 188 856 188" stroke="#f472b6" stroke-width="2" fill="none"/>
+<rect x="606" y="162" width="180" height="52" rx="12" fill="#17181d" stroke="#f472b6" stroke-width="2"/>
+<text x="696" y="194" font-size="17" fill="#f2f4f8" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">192.0.2.1:8443</text>
+<path d="M786 268C820 268 820 188 856 188" stroke="#8ab4ff" stroke-width="2" fill="none"/>
+<rect x="606" y="242" width="180" height="52" rx="12" fill="#17181d" stroke="#8ab4ff" stroke-width="2"/>
+<text x="696" y="274" font-size="17" fill="#f2f4f8" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">leaf.pem</text>
+<path d="M916 108L978 130V190C978 232 950 258 916 272C882 258 854 232 854 190V130Z" fill="#12333a" stroke="#4fd1c5" stroke-width="3"/>
+<text x="916" y="204" font-size="44" fill="#f2f4f8" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">{ }</text>
+<path d="M982 188L1015 188" stroke="#4fd1c5" stroke-width="2" fill="none" /><path d="M1013 183L1022 188L1013 193Z" fill="#4fd1c5"/>
+<rect x="1022" y="108" width="130" height="160" rx="12" fill="#17181d" stroke="#4fd1c5" stroke-width="2"/>
+<text x="1087" y="142" font-size="15" fill="#f2f4f8" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">report.json</text>
+<circle cx="1044" cy="168" r="4" fill="#4ade80"/>
+<rect x="1056" y="165" width="74" height="6" rx="3" fill="#3a3d49" />
+<circle cx="1044" cy="191" r="4" fill="#4ade80"/>
+<rect x="1056" y="188" width="58" height="6" rx="3" fill="#3a3d49" />
+<circle cx="1044" cy="214" r="4" fill="#facc15"/>
+<rect x="1056" y="211" width="80" height="6" rx="3" fill="#3a3d49" />
+<circle cx="1044" cy="237" r="4" fill="#4ade80"/>
+<rect x="1056" y="234" width="48" height="6" rx="3" fill="#3a3d49" />
+</svg>
