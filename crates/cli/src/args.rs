@@ -4,6 +4,7 @@ use std::ffi::OsString;
 use std::net::IpAddr;
 use std::path::{Path, PathBuf};
 
+use checks::Preset;
 use clap::{ArgGroup, Parser};
 use output::{Format, Severity};
 
@@ -13,7 +14,7 @@ use output::{Format, Severity};
     name = "certscan", version,
     about = "Read local X.509 chains or fetch a live endpoint's presented chain; testssl.sh-compatible JSON.",
     override_usage = "certscan TARGET [TARGET ...] [OPTIONS]\n       certscan --cert FILE [--cert FILE ...] [OPTIONS]\n       certscan --from-json FILE [OPTIONS]\n       certscan --list-checks",
-    group = ArgGroup::new("layout").args(["format", "jsonfile", "jsonfile_pretty", "json", "json_pretty"]),
+    group = ArgGroup::new("layout").args(["format", "jsonfile", "jsonfile_pretty", "json", "json_pretty", "csv", "html"]),
     after_help = "Examples:\n  certscan example.com\n  certscan example.com:8443 192.0.2.1 --json-pretty\n  certscan https://example.com --timeout 20 --no-pem\n  certscan --cert leaf.pem --check-name api.example.test\n  certscan --cert - --jsonfile-pretty report.json\n  certscan --from-json saved.json --format testssl-flat\n\nThe aliases -oj FILE and -oJ FILE select flat and grouped JSON. Existing files are never overwritten."
 )]
 pub struct Options {
@@ -54,6 +55,22 @@ pub struct Options {
     pub(super) timeout: u64,
     #[arg(
         long,
+        value_name = "PROTO",
+        requires = "targets",
+        value_parser = net::Starttls::parse,
+        help = "Speak this protocol before TLS: smtp, lmtp, pop3, imap, ftp, xmpp, xmpp-server, telnet, ldap, irc, nntp, sieve, postgres or mysql"
+    )]
+    pub(super) starttls: Option<net::Starttls>,
+    #[arg(
+        long,
+        value_name = "PRESET",
+        default_value = "default",
+        value_parser = parse_preset,
+        help = "fast, default or full; each-cipher and client simulation run only with full"
+    )]
+    pub(super) preset: Preset,
+    #[arg(
+        long,
         value_name = "NAME",
         help = "Check the leaf SAN against a DNS name or IP, not the chain of trust; live targets default to their own host"
     )]
@@ -85,7 +102,7 @@ pub struct Options {
     #[arg(
         long,
         value_name = "FORMAT",
-        help = "testssl-flat (default), testssl-pretty, json (native), ndjson-host or ndjson-finding"
+        help = "testssl-flat (default), testssl-pretty, json, ndjson-host, ndjson-finding, csv or html"
     )]
     format: Option<Format>,
     #[arg(short, long, value_name = "FILE", conflicts_with_all = ["jsonfile", "jsonfile_pretty"],
@@ -108,6 +125,13 @@ pub struct Options {
         help = "Write grouped testssl.sh JSON (-oJ FILE)"
     )]
     jsonfile_pretty: Option<PathBuf>,
+    #[arg(long, help = "Write CSV with the testssl.sh columns and no hints")]
+    csv: bool,
+    #[arg(
+        long,
+        help = "Write an HTML table; this is not the testssl.sh HTML template"
+    )]
+    html: bool,
     #[arg(
         long,
         conflicts_with = "compact",
@@ -118,9 +142,22 @@ pub struct Options {
     compact: bool,
 }
 
+fn parse_preset(value: &str) -> Result<Preset, &'static str> {
+    match value {
+        "fast" => Ok(Preset::Fast),
+        "default" => Ok(Preset::Default),
+        "full" => Ok(Preset::Full),
+        _ => Err("expected fast, default or full"),
+    }
+}
+
 impl Options {
     pub(super) fn destination(&self) -> (Format, bool, Option<&Path>) {
-        let format = if self.jsonfile_pretty.is_some() || self.json_pretty {
+        let format = if self.csv {
+            Format::Csv
+        } else if self.html {
+            Format::Html
+        } else if self.jsonfile_pretty.is_some() || self.json_pretty {
             Format::TestsslPretty
         } else {
             self.format.unwrap_or_default()
@@ -272,6 +309,15 @@ mod tests {
             vec!["https://example.com/path?q=1"],
             vec!["[2001:db8::1]:8443"],
             vec!["example.com", "--timeout", "20"],
+            vec![
+                "example.com",
+                "--starttls",
+                "smtp",
+                "--preset",
+                "full",
+                "--format",
+                "csv",
+            ],
         ] {
             let command = classify(args.clone()).unwrap();
             let Command::Report(options) = command else {
@@ -306,6 +352,8 @@ mod tests {
             vec!["http://example.com"],
             vec!["10.0.0.0/8"],
             vec!["пример.рф"],
+            vec!["example.com", "--starttls", "acap"],
+            vec!["example.com", "--preset", "slow"],
         ] {
             assert!(classify(args.clone()).is_err(), "{args:?}");
         }

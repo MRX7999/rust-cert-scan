@@ -129,4 +129,34 @@ certscan --from-json run.json --format ndjson-host -o hosts.ndjson
 certscan --from-json run.json --format ndjson-finding -o findings.ndjson
 ```
 
-The workspace tests re-render all five [samples](samples/) and compare their contents. The [historical SSLyze examples](legacy-output.md) in the source tree were created before this CLI and are **not** certscan measurements. Their native document is retained as a backwards-compatibility fixture.
+The workspace tests re-render all five [samples](samples/) and compare their contents. The full-scan file below is a separate recorded run and is not part of that comparison. The [historical SSLyze examples](legacy-output.md) in the source tree were created before this CLI and are **not** certscan measurements. Their native document is retained as a backwards-compatibility fixture.
+
+## Full live scan
+
+The five samples above are an offline certificate reading. `--preset full` is a live scan: it also probes each cipher, capped at 48, and eight client profiles.
+
+[full-scan-local.json](samples/full-scan-local.json) is one run of certscan 0.2.0 on 2026-12-23 against a local TLS listener at `127.0.0.1:49425`. It is not a measurement of a public host. The scan id, timestamps and the ephemeral port belong to that run. DNS checks are `not_applicable` because the target is an IP literal. QUIC says `not offered`: the probe is version negotiation, and that listener had no UDP service. `rating.local.grade` is certscan's own table, not an SSL Labs grade.
+
+The listener was a local OpenSSL 4.1.1 server with a two-day test certificate (`CN=local.test`, SAN `IP:127.0.0.1` and `DNS:local.test`). The command was:
+
+```sh
+certscan 127.0.0.1:49425 --preset full --format json --pretty --no-pem --timeout 8
+```
+
+Repeating it needs such a listener. The bundled file is that recorded run: 82 findings, 88 connections, 2197 ms. The scan object is:
+
+```json
+{
+  "id": "20cc2be0-20a4-4df4-9641-114f9d3c2fbb",
+  "started_at": "2026-12-23T19:16:14Z",
+  "finished_at": "2026-12-23T19:16:16Z",
+  "duration_ms": 2197,
+  "evaluated_at": "2026-12-23T19:16:14Z",
+  "args": [],
+  "preset": "full",
+  "profile": null,
+  "config_hash": null
+}
+```
+
+The file is the scanner's own output, not a cleaned example. In this run `cipher.survey.cbc` says CBC was not offered, while `vuln.derived.LUCKY13` says a CBC suite was offered, and the negotiated order lists `ECDHE-ECDSA-AES256-SHA384` and `ECDHE-ECDSA-AES128-SHA256`.

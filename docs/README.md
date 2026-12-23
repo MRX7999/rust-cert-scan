@@ -77,6 +77,8 @@ certscan example.com --check-name www.example.com --only cert_trust
 certscan 192.0.2.1:9443 --timeout 30 --format json
 ```
 
+A recorded `--preset full` document, taken from a local listener rather than a public host, is in the [JSON reference](output.md#full-live-scan).
+
 Details worth knowing:
 
 - `--timeout SECONDS` (default 10, range 1-300) covers name resolution, each connect attempt and the whole TLS handshake per target.

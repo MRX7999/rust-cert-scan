@@ -4,7 +4,9 @@
 #![forbid(unsafe_code)]
 
 mod facts;
+mod revocation;
 pub use facts::CertFacts;
+pub use revocation::{LeafHints, count_scts, leaf_hints};
 
 use data_encoding::BASE64;
 

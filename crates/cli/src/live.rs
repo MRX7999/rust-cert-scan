@@ -1,10 +1,10 @@
-//! Живые отчёты: приложение подключается к цели и разбирает присланный
-//! сертификат.
+//! Живые отчёты: приложение подключается к цели, выполняет проверки реестра
+//! и разбирает присланный сертификат.
 //!
 //! Путь цели: разбор записи → TCP-соединение через [`net::Connector`] →
-//! рукопожатие TLS и захват цепочки через [`tls_session::capture`] → тот же
-//! каталог полей, что и у файлового режима. Подпись и доверие не
-//! проверяются: отчёт фиксирует наблюдение.
+//! проверки `checks::registry` → рукопожатие TLS и захват цепочки через
+//! [`tls_session::capture`] → тот же каталог полей, что и у файлового режима.
+//! Подпись и доверие не проверяются: отчёт фиксирует наблюдение.
 //!
 //! Порядок целей — порядок аргументов, соединения открываются по одному:
 //! живой режим 0.2.0 — это отчёт, а не сканер, и параллелизм ему не нужен.
@@ -14,18 +14,22 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use checks::registry;
+use engine::pipeline::{PipelineConfig, run_target};
+use engine::run::Cancel;
+use engine::selection::{SelectionRequest, select};
 use engine::targets::{DEFAULT_PORT, ScanTarget, TargetErrorKind, TargetSpec, parse_target};
 use net::{
     ConnStats, ConnectError, ConnectErrorClass, Connector, ConnectorConfig, DnsCache, Timeouts,
 };
-use output::{
-    Report, SCHEMA_VERSION, ScanMeta, Scanner, Summary, Target, TargetResult, TargetStatus,
-};
+use output::{CheckResult, Target, TargetResult, TargetStatus};
 use serde_json::Value;
 use tls_session::capture::{CaptureError, presented_chain};
-use uuid::Uuid;
 
-use crate::{Options, VERSION, elapsed_ms};
+use crate::{Emit, Failure, Options, elapsed_ms};
+
+/// Как часто текущая цель опрашивает токен отмены.
+const CANCEL_POLL: Duration = Duration::from_millis(20);
 
 /// Предел числа живых целей одного отчёта.
 pub(super) const MAX_LIVE_TARGETS: usize = 256;
@@ -107,29 +111,32 @@ fn capture_message(error: &CaptureError) -> String {
         CaptureError::Closed => "connection closed during TLS handshake".to_owned(),
         CaptureError::Tls(message) => format!("TLS handshake failed: {message}"),
         CaptureError::Timeout => "TLS handshake timed out".to_owned(),
+        CaptureError::Http(message) => format!("HTTP response was not readable: {message}"),
     }
 }
 
-/// Строит отчёт по живым целям. Синхронная точка входа: асинхронная работа
-/// умещается в однопоточном рантайме.
+/// Завершается, когда выставлен токен отмены.
+async fn cancelled(cancel: &Cancel) {
+    while !cancel.is_cancelled() {
+        tokio::time::sleep(CANCEL_POLL).await;
+    }
+}
+
+/// Обрабатывает живые цели по порядку и отдаёт каждую готовую в `emit`.
+/// После отмены новые цели не начинаются, а незавершённая текущая цель
+/// в отчёт не попадает.
 ///
 /// # Errors
 ///
-/// Строковое сообщение для кода 4: не удалось создать рантайм или
-/// определить время.
-pub(super) fn report(options: &Options) -> Result<Report, String> {
-    let targets = parse_all(&options.targets)?;
-    let runtime = tokio::runtime::Builder::new_current_thread()
-        .enable_all()
-        .build()
-        .map_err(|error| format!("cannot start the async runtime: {error}"))?;
-    runtime.block_on(scan(options, targets))
-}
-
-async fn scan(options: &Options, targets: Vec<ScanTarget>) -> Result<Report, String> {
-    let clock = Instant::now();
-    let started = output::now();
-    let evaluation = options.at.unwrap_or(started);
+/// `Failure::Input` для кода 4 (запись цели, время), `Failure::Output` —
+/// ошибка записи из `emit`.
+pub(super) async fn targets(
+    options: &Options,
+    evaluation: i64,
+    cancel: &Cancel,
+    emit: &mut Emit<'_>,
+) -> Result<(), Failure> {
+    let targets = parse_all(&options.targets).map_err(Failure::Input)?;
     let timeout = Duration::from_secs(options.timeout);
     let connector = Connector::new(
         Arc::new(DnsCache::system()),
@@ -144,49 +151,80 @@ async fn scan(options: &Options, targets: Vec<ScanTarget>) -> Result<Report, Str
             ..ConnectorConfig::default()
         },
     );
-    let mut results = Vec::with_capacity(targets.len());
     for (input, target) in options.targets.iter().zip(targets) {
+        if cancel.is_cancelled() {
+            break;
+        }
         let target_clock = Instant::now();
-        let started_at = output::timestamp(output::now())?;
-        results.push(
-            probe(
-                options,
-                &connector,
-                input,
-                &target,
-                evaluation,
-                started_at,
-                target_clock,
-            )
-            .await,
+        let started_at =
+            output::timestamp(output::now()).map_err(|e| Failure::Input(e.to_owned()))?;
+        let work = probe(
+            options,
+            &connector,
+            input,
+            &target,
+            evaluation,
+            started_at,
+            target_clock,
+            cancel,
         );
+        let finished = tokio::select! {
+            result = work => Some(result),
+            () = cancelled(cancel) => None,
+        };
+        let Some(result) = finished else {
+            break;
+        };
+        emit(result)?;
     }
-    let summary = Summary::from_targets(&results, false);
-    Ok(Report {
-        schema_version: SCHEMA_VERSION.to_owned(),
-        example_note: None,
-        scanner: Scanner {
-            name: "certscan".to_owned(),
-            version: VERSION.to_owned(),
-            commit: None,
-        },
-        scan: ScanMeta {
-            id: Uuid::new_v4().to_string(),
-            started_at: output::timestamp(started)?,
-            finished_at: output::timestamp(output::now())?,
-            duration_ms: elapsed_ms(clock),
-            evaluated_at: Some(output::timestamp(evaluation)?),
-            args: vec![],
-            preset: Some("certificate".to_owned()),
-            profile: None,
-            config_hash: None,
-        },
-        targets: results,
-        summary,
-    })
+    Ok(())
 }
 
 /// Обрабатывает одну цель: соединение, рукопожатие, разбор, каталог полей.
+fn protocol_offered(results: &[CheckResult]) -> bool {
+    const IDS: &[&str] = &["SSLv2", "SSLv3", "TLS1", "TLS1_1", "TLS1_2", "TLS1_3"];
+    results.iter().any(|row| {
+        row.testssl_id
+            .as_deref()
+            .is_some_and(|id| IDS.contains(&id))
+            && row.finding.0.starts_with("offered")
+    })
+}
+
+async fn scan_checks(
+    options: &Options,
+    connector: &Connector,
+    target: &ScanTarget,
+    cancel: &Cancel,
+) -> Result<(Vec<CheckResult>, u64), String> {
+    let plan = select(
+        registry(),
+        &SelectionRequest {
+            preset: options.preset,
+            only: Vec::new(),
+            skip: Vec::new(),
+        },
+    )
+    .map_err(|error| error.to_string())?;
+    let target_ref = checks::TargetRef {
+        host: target.host.to_string(),
+        port: target.port,
+        starttls: options.starttls,
+    };
+    let run = run_target(
+        &plan,
+        &target_ref,
+        Some(connector),
+        cancel,
+        PipelineConfig {
+            max_connections: None,
+        },
+    )
+    .await;
+    Ok((run.results, run.connections))
+}
+
+#[allow(clippy::too_many_arguments)]
 async fn probe(
     options: &Options,
     connector: &Connector,
@@ -195,6 +233,7 @@ async fn probe(
     evaluation: i64,
     started_at: String,
     target_clock: Instant,
+    cancel: &Cancel,
 ) -> TargetResult {
     let scope = connector.stats().child();
     let net_target = target.to_net();
@@ -205,12 +244,17 @@ async fn probe(
         ip_version: None,
         port: target.port,
         sni: target.server_name().map(str::to_owned),
-        starttls: None,
+        starttls: options
+            .starttls
+            .map(|protocol| protocol.as_str().to_owned()),
         proxy: None,
         rdns: None,
-        service: "https".to_owned(),
+        service: options
+            .starttls
+            .map(|protocol| protocol.as_str().to_owned())
+            .unwrap_or_else(|| "https".to_owned()),
     };
-    let mut conn = match connector.connect(&net_target, &scope).await {
+    let conn = match connector.connect(&net_target, &scope).await {
         Ok(conn) => conn,
         Err(error) => {
             return failure(
@@ -226,62 +270,96 @@ async fn probe(
     let peer = conn.peer_addr();
     label.ip = peer.ip().to_string();
     label.ip_version = Some(if peer.is_ipv6() { 6 } else { 4 });
+    drop(conn);
+    let (mut results, check_connections) =
+        match scan_checks(options, connector, target, cancel).await {
+            Ok(pair) => pair,
+            Err(error) => {
+                return failure(
+                    label,
+                    TargetStatus::Error,
+                    error,
+                    started_at,
+                    target_clock,
+                    &scope,
+                );
+            }
+        };
     let host = target.host.to_string();
     let handshake = connector.config().timeouts.handshake;
-    let chain = match presented_chain(conn.stream_mut(), &host, handshake).await {
-        Ok(chain) => chain,
-        Err(error) => {
-            return failure(
-                label,
-                TargetStatus::NotTls,
-                capture_message(&error),
-                started_at,
-                target_clock,
-                &scope,
-            );
+    let mut errors = Vec::new();
+    let chain = if cancel.is_cancelled() {
+        None
+    } else {
+        match connector.connect(&net_target, &scope).await {
+            Ok(mut conn) => {
+                let upgraded = if let Some(protocol) = options.starttls {
+                    net::upgrade(conn.stream_mut(), protocol, &host, handshake)
+                        .await
+                        .map_err(|error| format!("STARTTLS {}: {error}", protocol.as_str()))
+                } else {
+                    Ok(())
+                };
+                match upgraded {
+                    Ok(()) => match presented_chain(conn.stream_mut(), &host, handshake).await {
+                        Ok(chain) => Some(chain),
+                        Err(error) => {
+                            errors.push(Value::String(capture_message(&error)));
+                            None
+                        }
+                    },
+                    Err(error) => {
+                        errors.push(Value::String(error));
+                        None
+                    }
+                }
+            }
+            Err(error) => {
+                errors.push(Value::String(connect_message(&error)));
+                None
+            }
         }
     };
-    let certs = match x509_check::parse_der_chain(&chain) {
-        Ok(certs) => certs,
-        Err(error) => {
-            return failure(
-                label,
-                TargetStatus::Error,
-                format!("failed to parse the presented chain: {error}"),
-                started_at,
-                target_clock,
-                &scope,
-            );
+    if let Some(chain) = chain {
+        match x509_check::parse_der_chain(&chain) {
+            Ok(certs) => {
+                let mut per_target = options.clone();
+                if per_target.check_name.is_none() {
+                    per_target.check_name = Some(host);
+                }
+                match crate::certificate::results(&certs, evaluation, &per_target) {
+                    Ok(rows) => results.extend(rows),
+                    Err(error) => errors.push(Value::String(format!(
+                        "failed to analyze the presented chain: {error}"
+                    ))),
+                }
+            }
+            Err(error) => errors.push(Value::String(format!(
+                "failed to parse the presented chain: {error}"
+            ))),
         }
-    };
-    // Имя для cert_trust: явное --check-name, иначе сама цель.
-    let mut per_target = options.clone();
-    if per_target.check_name.is_none() {
-        per_target.check_name = Some(host);
     }
-    let rows = match crate::certificate::results(&certs, evaluation, &per_target) {
-        Ok(rows) => rows,
-        Err(error) => {
-            return failure(
-                label,
-                TargetStatus::Error,
-                format!("failed to analyze the presented chain: {error}"),
-                started_at,
-                target_clock,
-                &scope,
-            );
-        }
+    let status = if errors.is_empty() {
+        TargetStatus::Completed
+    } else if protocol_offered(&results) {
+        TargetStatus::Partial
+    } else {
+        TargetStatus::NotTls
     };
+    let connections = scope
+        .snapshot()
+        .connections
+        .saturating_add(check_connections);
     TargetResult {
         target: label,
         source: None,
         certificate: None,
-        status: TargetStatus::Completed,
+        status,
         started_at,
         duration_ms: elapsed_ms(target_clock),
-        connections: Some(scope.snapshot().connections),
-        results: rows,
-        errors: vec![],
+        connections: Some(connections),
+        results,
+        errors,
     }
 }
 
