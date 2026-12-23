@@ -265,31 +265,43 @@ pub struct Summary {
 }
 
 impl Summary {
-    /// Считает только результаты, а не служебные строки service и scanTime.
-    pub fn from_targets(targets: &[TargetResult], interrupted: bool) -> Self {
-        let mut by_severity = Severity::ALL
-            .into_iter()
-            .map(|s| (s, 0))
-            .collect::<BTreeMap<_, _>>();
-        let mut targets_completed = 0;
-        let mut connections_total = Some(0_u64);
-        for t in targets {
-            targets_completed += usize::from(t.status == TargetStatus::Completed);
-            connections_total = connections_total
-                .zip(t.connections)
-                .and_then(|(sum, count)| sum.checked_add(count));
-            for severity in t.results.iter().filter_map(CheckResult::assessed) {
-                *by_severity.entry(severity).or_default() += 1;
-            }
-        }
+    /// Сводка без объектов: все уровни с нулём, сумма соединений равна нулю.
+    #[must_use]
+    pub fn empty(interrupted: bool) -> Self {
         Self {
-            targets_total: targets.len(),
-            targets_completed,
-            targets_failed: targets.len() - targets_completed,
-            connections_total,
-            by_severity,
+            targets_total: 0,
+            targets_completed: 0,
+            targets_failed: 0,
+            connections_total: Some(0),
+            by_severity: Severity::ALL.into_iter().map(|s| (s, 0)).collect(),
             interrupted,
         }
+    }
+
+    /// Учитывает один объект; результат совпадает с `from_targets` для того же порядка.
+    pub fn add(&mut self, t: &TargetResult) {
+        self.targets_total += 1;
+        if t.status == TargetStatus::Completed {
+            self.targets_completed += 1;
+        } else {
+            self.targets_failed += 1;
+        }
+        self.connections_total = self
+            .connections_total
+            .zip(t.connections)
+            .and_then(|(sum, count)| sum.checked_add(count));
+        for severity in t.results.iter().filter_map(CheckResult::assessed) {
+            *self.by_severity.entry(severity).or_default() += 1;
+        }
+    }
+
+    /// Считает только результаты, а не служебные строки service и scanTime.
+    pub fn from_targets(targets: &[TargetResult], interrupted: bool) -> Self {
+        let mut summary = Self::empty(interrupted);
+        for t in targets {
+            summary.add(t);
+        }
+        summary
     }
 }
 

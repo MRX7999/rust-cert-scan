@@ -14,8 +14,10 @@ use std::time::Instant;
 
 pub use args::{Command, Options, UsageError, classify};
 use clap::CommandFactory;
+use engine::run::{Cancel, cancel_on_ctrl_c};
 use output::{
-    Report, SCHEMA_VERSION, ScanMeta, Scanner, Summary, Target, TargetResult, TargetStatus,
+    CheckResult, Format, Report, SCHEMA_VERSION, ScanEnd, ScanStart, Scanner, Severity,
+    StreamHeader, StreamWriter, Summary, Target, TargetResult, TargetStatus,
 };
 use uuid::Uuid;
 
@@ -46,91 +48,230 @@ fn elapsed_ms(start: Instant) -> u64 {
     u64::try_from(start.elapsed().as_millis()).unwrap_or(u64::MAX)
 }
 
-fn local_report(options: &Options) -> Result<Report, String> {
+/// Остановка обработки целей: ошибка входа (код 4) или записи (код 5).
+pub(crate) enum Failure {
+    Input(String),
+    Output(io::Error),
+}
+
+impl From<io::Error> for Failure {
+    fn from(error: io::Error) -> Self {
+        Self::Output(error)
+    }
+}
+
+/// Приёмник каждой готовой цели в порядке входа.
+pub(crate) type Emit<'a> = dyn FnMut(TargetResult) -> io::Result<()> + 'a;
+
+fn scanner() -> Scanner {
+    Scanner {
+        name: "certscan".to_owned(),
+        version: VERSION.to_owned(),
+        commit: None,
+    }
+}
+
+/// Данные запуска, известные до первой цели.
+struct Started {
+    start: ScanStart,
+    clock: Instant,
+    evaluation: i64,
+}
+
+fn begin(options: &Options) -> Result<Started, String> {
     let clock = Instant::now();
     let started = output::now();
     let evaluation = options.at.unwrap_or(started);
-    let mut targets = Vec::with_capacity(options.cert.len());
-    let mut remaining = INPUT_BUDGET;
-    for path in &options.cert {
-        let target_clock = Instant::now();
-        let started_at = output::timestamp(output::now())?;
-        let data = read_input(path, remaining.min(x509_check::MAX_INPUT))?;
-        remaining -= data.len();
-        let certs = x509_check::parse(&data).map_err(|e| format!("{path:?}: {e}"))?;
-        let results = certificate::results(&certs, evaluation, options)
-            .map_err(|e| format!("{path:?}: {e}"))?;
-        let input = if path == Path::new("-") {
-            "stdin".to_owned()
-        } else {
-            path.file_name()
-                .unwrap_or_default()
-                .to_string_lossy()
-                .into_owned()
-        };
-        let host = options
-            .host
-            .as_ref()
-            .or(options.check_name.as_ref())
-            .unwrap_or(&input)
-            .clone();
-        let target = Target {
-            input,
-            host,
-            ip: options.ip.map(|ip| ip.to_string()).unwrap_or_default(),
-            ip_version: options.ip.map(|ip| if ip.is_ipv4() { 4 } else { 6 }),
-            port: options.port.unwrap_or(0),
-            sni: None,
-            starttls: None,
-            proxy: None,
-            rdns: None,
-            service: "file".to_owned(),
-        };
-        targets.push(TargetResult {
-            target,
-            source: None,
-            certificate: None,
-            status: TargetStatus::Completed,
-            started_at,
-            duration_ms: elapsed_ms(target_clock),
-            connections: Some(0),
-            results,
-            errors: vec![],
-        });
-    }
-    let summary = Summary::from_targets(&targets, false);
-    Ok(Report {
-        schema_version: SCHEMA_VERSION.to_owned(),
-        example_note: None,
-        scanner: Scanner {
-            name: "certscan".to_owned(),
-            version: VERSION.to_owned(),
-            commit: None,
-        },
-        scan: ScanMeta {
+    Ok(Started {
+        start: ScanStart {
             id: Uuid::new_v4().to_string(),
             started_at: output::timestamp(started)?,
-            finished_at: output::timestamp(output::now())?,
-            duration_ms: elapsed_ms(clock),
             evaluated_at: Some(output::timestamp(evaluation)?),
             args: vec![],
             preset: Some("certificate".to_owned()),
             profile: None,
             config_hash: None,
         },
+        clock,
+        evaluation,
+    })
+}
+
+fn end(clock: Instant, interrupted: bool) -> Result<ScanEnd, String> {
+    Ok(ScanEnd {
+        finished_at: output::timestamp(output::now())?,
+        duration_ms: elapsed_ms(clock),
+        interrupted,
+    })
+}
+
+fn local_target(
+    path: &Path,
+    options: &Options,
+    evaluation: i64,
+    remaining: &mut usize,
+) -> Result<TargetResult, String> {
+    let target_clock = Instant::now();
+    let started_at = output::timestamp(output::now())?;
+    let data = read_input(path, (*remaining).min(x509_check::MAX_INPUT))?;
+    *remaining -= data.len();
+    let certs = x509_check::parse(&data).map_err(|e| format!("{path:?}: {e}"))?;
+    let results =
+        certificate::results(&certs, evaluation, options).map_err(|e| format!("{path:?}: {e}"))?;
+    let input = if path == Path::new("-") {
+        "stdin".to_owned()
+    } else {
+        path.file_name()
+            .unwrap_or_default()
+            .to_string_lossy()
+            .into_owned()
+    };
+    let host = options
+        .host
+        .as_ref()
+        .or(options.check_name.as_ref())
+        .unwrap_or(&input)
+        .clone();
+    let target = Target {
+        input,
+        host,
+        ip: options.ip.map(|ip| ip.to_string()).unwrap_or_default(),
+        ip_version: options.ip.map(|ip| if ip.is_ipv4() { 4 } else { 6 }),
+        port: options.port.unwrap_or(0),
+        sni: None,
+        starttls: None,
+        proxy: None,
+        rdns: None,
+        service: "file".to_owned(),
+    };
+    Ok(TargetResult {
+        target,
+        source: None,
+        certificate: None,
+        status: TargetStatus::Completed,
+        started_at,
+        duration_ms: elapsed_ms(target_clock),
+        connections: Some(0),
+        results,
+        errors: vec![],
+    })
+}
+
+fn local_targets(
+    options: &Options,
+    evaluation: i64,
+    cancel: &Cancel,
+    emit: &mut Emit<'_>,
+) -> Result<(), Failure> {
+    let mut remaining = INPUT_BUDGET;
+    for path in &options.cert {
+        if cancel.is_cancelled() {
+            break;
+        }
+        let target =
+            local_target(path, options, evaluation, &mut remaining).map_err(Failure::Input)?;
+        emit(target)?;
+    }
+    Ok(())
+}
+
+/// Обрабатывает цели по порядку и отдаёт каждую в `emit`, не накапливая их.
+/// SIGINT выставляет `Cancel`: новые цели не начинаются, текущая живая
+/// цель бросается. Возвращает признак прерывания.
+fn drive(options: &Options, evaluation: i64, emit: &mut Emit<'_>) -> Result<bool, Failure> {
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .map_err(|error| Failure::Input(format!("cannot start the async runtime: {error}")))?;
+    runtime.block_on(async {
+        let cancel = Cancel::new();
+        let handler = cancel_on_ctrl_c(cancel.clone());
+        // Обработчик регистрируется при первом опросе задачи: до первой цели.
+        tokio::task::yield_now().await;
+        let result = if options.cert.is_empty() {
+            live::targets(options, evaluation, &cancel, emit).await
+        } else {
+            local_targets(options, evaluation, &cancel, emit)
+        };
+        handler.abort();
+        result.map(|()| cancel.is_cancelled())
+    })
+}
+
+/// Признаки для кода выхода, собранные по мере записи целей.
+#[derive(Default)]
+struct Verdict {
+    problem: bool,
+    reached: bool,
+}
+
+impl Verdict {
+    fn add(&mut self, t: &TargetResult, fail_on: Option<Severity>) {
+        self.problem |= !t.errors.is_empty()
+            || t.results.iter().any(|r| {
+                matches!(
+                    r.status,
+                    output::Status::NotTested
+                        | output::Status::SkippedBudget
+                        | output::Status::Error
+                )
+            });
+        if let Some(level) = fail_on {
+            self.reached |= t
+                .results
+                .iter()
+                .filter_map(CheckResult::assessed)
+                .any(|s| s >= level);
+        }
+    }
+
+    fn code(&self, summary: &Summary) -> u8 {
+        if summary.interrupted {
+            130
+        } else if summary.targets_total == 0 {
+            4
+        } else if summary.targets_failed > 0 || self.problem {
+            3
+        } else if self.reached {
+            1
+        } else {
+            0
+        }
+    }
+}
+
+fn load(options: &Options) -> Result<Report, String> {
+    if let Some(path) = &options.from_json {
+        return Report::from_json(&read_input(path, INPUT_BUDGET)?);
+    }
+    let started = begin(options)?;
+    let mut targets = Vec::new();
+    let interrupted = drive(options, started.evaluation, &mut |t| {
+        targets.push(t);
+        Ok(())
+    })
+    .map_err(|failure| match failure {
+        Failure::Input(message) => message,
+        Failure::Output(error) => error.to_string(),
+    })?;
+    let end = end(started.clock, interrupted)?;
+    let summary = Summary::from_targets(&targets, interrupted);
+    Ok(Report {
+        schema_version: SCHEMA_VERSION.to_owned(),
+        example_note: None,
+        scanner: scanner(),
+        scan: started.start.into_meta(&end),
         targets,
         summary,
     })
 }
 
-fn load(options: &Options) -> Result<Report, String> {
-    if let Some(path) = &options.from_json {
-        Report::from_json(&read_input(path, INPUT_BUDGET)?)
-    } else if options.cert.is_empty() {
-        live::report(options)
-    } else {
-        local_report(options)
-    }
+fn temp_for(dest: &Path) -> io::Result<tempfile::NamedTempFile> {
+    let parent = dest
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    tempfile::NamedTempFile::new_in(parent)
 }
 
 fn save(options: &Options, report: &Report) -> io::Result<()> {
@@ -139,17 +280,13 @@ fn save(options: &Options, report: &Report) -> io::Result<()> {
         return report.write(BufWriter::new(io::stdout().lock()), format, pretty);
     };
     // Не обнуляем существующий файл и не публикуем незавершённый документ.
-    let parent = dest
-        .parent()
-        .filter(|p| !p.as_os_str().is_empty())
-        .unwrap_or(Path::new("."));
-    let mut tmp = tempfile::NamedTempFile::new_in(parent)?;
+    let mut tmp = temp_for(dest)?;
     report.write(BufWriter::new(tmp.as_file_mut()), format, pretty)?;
     tmp.persist_noclobber(dest).map_err(|e| e.error)?;
     Ok(())
 }
 
-fn execute(options: &Options) -> io::Result<u8> {
+fn batch(options: &Options) -> io::Result<u8> {
     let report = match load(options) {
         Ok(report) => report,
         Err(message) => {
@@ -158,25 +295,143 @@ fn execute(options: &Options) -> io::Result<u8> {
         }
     };
     save(options, &report)?;
-    if report.summary.interrupted {
-        Ok(130)
-    } else if report.targets.is_empty() {
-        Ok(4)
-    } else if report.summary.targets_failed > 0
-        || report.targets.iter().any(|t| !t.errors.is_empty())
-        || report.targets.iter().flat_map(|t| &t.results).any(|r| {
-            matches!(
-                r.status,
-                output::Status::NotTested | output::Status::SkippedBudget | output::Status::Error
-            )
-        })
-    {
-        Ok(3)
-    } else if options.fail_on.is_some_and(|s| report.reaches(s)) {
-        Ok(1)
-    } else {
-        Ok(0)
+    let mut verdict = Verdict::default();
+    for t in &report.targets {
+        verdict.add(t, options.fail_on);
     }
+    Ok(verdict.code(&report.summary))
+}
+
+/// Писатель открывается при первой готовой цели: ошибка первого входа,
+/// как и в пакетном пути, оставляет stdout пустым.
+enum Lazy<W: Write> {
+    Pending(W, ScanStart),
+    Open(StreamWriter<W>),
+    Failed,
+}
+
+impl<W: Write> Lazy<W> {
+    fn open(
+        &mut self,
+        format: Format,
+        pretty: bool,
+        header: &StreamHeader<'_>,
+    ) -> io::Result<&mut StreamWriter<W>> {
+        if let Self::Pending(..) = self {
+            let Self::Pending(out, start) = std::mem::replace(self, Self::Failed) else {
+                unreachable!()
+            };
+            *self = Self::Open(StreamWriter::open(out, format, pretty, header, start)?);
+        }
+        match self {
+            Self::Open(writer) => Ok(writer),
+            _ => Err(io::Error::other("stream writer failed to open")),
+        }
+    }
+}
+
+/// Потоковый отчёт: каждая цель пишется и сбрасывается сразу после
+/// обработки, в памяти остаётся только сводка.
+fn stream<W: Write>(
+    out: W,
+    format: Format,
+    pretty: bool,
+    options: &Options,
+    started: Started,
+) -> Result<(W, Summary, Verdict), Failure> {
+    let scanner = scanner();
+    let header = StreamHeader {
+        schema_version: SCHEMA_VERSION,
+        example_note: None,
+        scanner: &scanner,
+    };
+    let Started {
+        start,
+        clock,
+        evaluation,
+    } = started;
+    let mut lazy = Lazy::Pending(out, start);
+    let mut verdict = Verdict::default();
+    let interrupted = drive(options, evaluation, &mut |t| {
+        verdict.add(&t, options.fail_on);
+        lazy.open(format, pretty, &header)?.target(&t)
+    })?;
+    lazy.open(format, pretty, &header)?;
+    let Lazy::Open(writer) = lazy else {
+        return Err(Failure::Output(io::Error::other(
+            "stream writer failed to open",
+        )));
+    };
+    let end = end(clock, interrupted).map_err(Failure::Input)?;
+    let (out, _, summary) = writer.finish_with(end)?;
+    Ok((out, summary, verdict))
+}
+
+fn streamed(
+    options: &Options,
+    format: Format,
+    pretty: bool,
+    dest: Option<&Path>,
+) -> io::Result<u8> {
+    let started = match begin(options) {
+        Ok(started) => started,
+        Err(message) => {
+            eprintln!("certscan: {message}");
+            return Ok(4);
+        }
+    };
+    let result = match dest.filter(|p| *p != Path::new("-")) {
+        None => stream(
+            BufWriter::new(io::stdout().lock()),
+            format,
+            pretty,
+            options,
+            started,
+        )
+        .map(|(_, summary, verdict)| (summary, verdict)),
+        Some(dest) => {
+            // Публикуем только закрытый и сброшенный документ, без перезаписи.
+            let mut tmp = temp_for(dest)?;
+            let written = stream(
+                BufWriter::new(tmp.as_file_mut()),
+                format,
+                pretty,
+                options,
+                started,
+            )
+            .and_then(|(out, summary, verdict)| {
+                out.into_inner().map_err(io::IntoInnerError::into_error)?;
+                Ok((summary, verdict))
+            });
+            match written {
+                Ok(done) => {
+                    tmp.persist_noclobber(dest).map_err(|e| e.error)?;
+                    Ok(done)
+                }
+                Err(failure) => Err(failure),
+            }
+        }
+    };
+    match result {
+        Ok((summary, verdict)) => Ok(verdict.code(&summary)),
+        Err(Failure::Input(message)) => {
+            eprintln!("certscan: {message}");
+            Ok(4)
+        }
+        Err(Failure::Output(error)) => Err(error),
+    }
+}
+
+fn execute(options: &Options) -> io::Result<u8> {
+    let (format, pretty, dest) = options.destination();
+    let streamable = matches!(
+        format,
+        Format::Json | Format::NdjsonHost | Format::NdjsonFinding
+    );
+    if options.from_json.is_some() || !streamable {
+        return batch(options);
+    }
+    streamed(options, format, pretty, dest)
 }
 
 /// Исполнение команды после разбора аргументов. Ошибки записи не маскируются кодом 0.

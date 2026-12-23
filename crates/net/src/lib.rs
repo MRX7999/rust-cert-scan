@@ -15,7 +15,9 @@
 
 pub mod connector;
 pub mod dns;
+pub mod dnssec;
 pub mod probe_io;
+pub mod starttls;
 pub mod stats;
 pub mod timeouts;
 
@@ -27,10 +29,12 @@ pub use dns::{
     AddressFamily, DnsCache, DnsCacheConfig, DnsError, DnsMode, ResolveFuture, ResolveOptions,
     Resolver, SystemResolver, parse_ip_literal,
 };
+pub use dnssec::{DnsReply, QueryError, Record, RecordData, RrType, query};
 pub use probe_io::{
     EofKind, OwnedHandshake, OwnedRecord, OwnedSslv2ServerHello, ProbeSession, ProbeTranscript,
     READ_BUFFER_LEN, StopReason, TranscriptItem, Until, WriteFailure, send_and_collect,
 };
+pub use starttls::{Protocol as Starttls, upgrade};
 pub use stats::{ConnStats, ConnStatsSnapshot};
 pub use timeouts::{Deadline, Timeouts};
 

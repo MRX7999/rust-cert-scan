@@ -10,9 +10,15 @@
 //!
 //! Состояние: выполнены P1-12 и P1-13 — лимиты соединений и скорости,
 //! адаптивный backoff, circuit breaker ([`limits`]); P1-14 — разбор и поток
-//! целей ([`targets`]). Планировщик и конвейер цели — P1-17.
+//! целей ([`targets`]); P1-17 — выбор проверок и волны ([`selection`]),
+//! конвейер одной цели с бюджетом и отменой ([`pipeline`]), ранний выход
+//! `unreachable`/`not_tls`/`blocked_or_down`, передача результатов через
+//! ограниченный канал и SIGINT ([`run`]).
 
 pub mod limits;
+pub mod pipeline;
+pub mod run;
+pub mod selection;
 pub mod targets;
 
 #[cfg(test)]

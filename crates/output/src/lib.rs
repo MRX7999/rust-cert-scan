@@ -5,10 +5,11 @@
 
 mod compat;
 mod model;
+mod render;
 mod writer;
 
 pub use model::*;
-pub use writer::Format;
+pub use writer::{Format, ScanEnd, ScanStart, StreamHeader, StreamWriter};
 
 use time::{OffsetDateTime, UtcOffset, format_description::well_known::Rfc3339};
 

@@ -52,6 +52,8 @@ pub enum CaptureError {
     Tls(String),
     /// Рукопожатие не уложилось в отведённое время.
     Timeout,
+    /// Ответ не разобран как HTTP/1.x.
+    Http(String),
 }
 
 impl std::fmt::Display for CaptureError {
@@ -62,6 +64,7 @@ impl std::fmt::Display for CaptureError {
             Self::Closed => f.write_str("соединение закрыто до конца рукопожатия"),
             Self::Tls(message) => write!(f, "TLS: {message}"),
             Self::Timeout => f.write_str("рукопожатие не уложилось в таймаут"),
+            Self::Http(message) => write!(f, "HTTP: {message}"),
         }
     }
 }
@@ -89,6 +92,8 @@ struct ReportOnlyVerifier {
     /// Наборы подписей, заявленные провайдером: rustls вызывает метод при
     /// согласовании подписей рукопожатия даже с «пустым» верификатором.
     supported_schemes: Vec<SignatureScheme>,
+    /// Скреплённый OCSP, если сервер его прислал. Пустой вектор — не присылал.
+    ocsp: Arc<std::sync::Mutex<Vec<u8>>>,
 }
 
 impl ServerCertVerifier for ReportOnlyVerifier {
@@ -97,9 +102,15 @@ impl ServerCertVerifier for ReportOnlyVerifier {
         _end_entity: &CertificateDer<'_>,
         _intermediates: &[CertificateDer<'_>],
         _server_name: &ServerName<'_>,
-        _ocsp_response: &[u8],
+        ocsp_response: &[u8],
         _now: UnixTime,
     ) -> Result<ServerCertVerified, TlsError> {
+        if !ocsp_response.is_empty()
+            && let Ok(mut slot) = self.ocsp.lock()
+        {
+            slot.clear();
+            slot.extend_from_slice(ocsp_response);
+        }
         Ok(ServerCertVerified::assertion())
     }
 
@@ -126,6 +137,94 @@ impl ServerCertVerifier for ReportOnlyVerifier {
     }
 }
 
+/// Слот, куда верификатор кладёт скреплённый OCSP.
+type OcspSlot = Arc<std::sync::Mutex<Vec<u8>>>;
+
+/// Клиент rustls, который принимает любой сертификат и не объявляет ALPN.
+pub(crate) fn client_connection(host: &str) -> Result<(ClientConnection, OcspSlot), CaptureError> {
+    let server_name =
+        ServerName::try_from(host.to_owned()).map_err(|_| CaptureError::InvalidServerName)?;
+    let provider = Arc::new(ring_provider());
+    let ocsp = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let verifier = ReportOnlyVerifier {
+        supported_schemes: provider
+            .signature_verification_algorithms
+            .supported_schemes(),
+        ocsp: Arc::clone(&ocsp),
+    };
+    let config = ClientConfig::builder_with_provider(provider)
+        .with_safe_default_protocol_versions()
+        .map_err(|error| CaptureError::Tls(error.to_string()))?
+        .dangerous()
+        .with_custom_certificate_verifier(Arc::new(verifier))
+        .with_no_client_auth();
+    let connection = ClientConnection::new(Arc::new(config), server_name)
+        .map_err(|error| CaptureError::Tls(error.to_string()))?;
+    Ok((connection, ocsp))
+}
+
+/// Цепочка и скреплённый OCSP, если сервер его прислал.
+pub struct Presented {
+    /// DER, лист первым.
+    pub chain: Vec<Vec<u8>>,
+    /// Сырой OCSP response. Пусто, если скрепления не было.
+    pub ocsp: Vec<u8>,
+}
+
+/// Выгружает готовый к отправке TLS в транспорт.
+pub(crate) async fn flush_tls<S>(
+    stream: &mut S,
+    conn: &mut ClientConnection,
+) -> Result<(), CaptureError>
+where
+    S: AsyncWrite + Unpin,
+{
+    while conn.wants_write() {
+        let mut flight = Vec::new();
+        conn.write_tls(&mut flight)
+            .map_err(|error| CaptureError::Io(error.to_string()))?;
+        if flight.is_empty() {
+            break;
+        }
+        stream
+            .write_all(&flight)
+            .await
+            .map_err(|error| CaptureError::Io(error.to_string()))?;
+    }
+    Ok(())
+}
+
+/// Доводит рукопожатие до конца. Данные приложения не читает.
+pub(crate) async fn drive_handshake<S>(
+    stream: &mut S,
+    conn: &mut ClientConnection,
+) -> Result<(), CaptureError>
+where
+    S: AsyncRead + AsyncWrite + Unpin,
+{
+    let mut wire = vec![0_u8; READ_CHUNK];
+    loop {
+        flush_tls(stream, conn).await?;
+        if !conn.is_handshaking() {
+            return Ok(());
+        }
+        let read = stream
+            .read(&mut wire)
+            .await
+            .map_err(|error| CaptureError::Io(error.to_string()))?;
+        if read == 0 {
+            return Err(CaptureError::Closed);
+        }
+        let mut chunk: &[u8] = wire
+            .get(..read)
+            .ok_or_else(|| CaptureError::Io("read beyond buffer".to_owned()))?;
+        conn.read_tls(&mut chunk)
+            .map_err(|error| CaptureError::Io(error.to_string()))?;
+        conn.process_new_packets()
+            .map_err(|error| CaptureError::Tls(error.to_string()))?;
+    }
+}
+
 /// Проводит рукопожатие TLS над готовым транспортом и возвращает
 /// присланную сервером цепочку сертификатов (DER, лист первым).
 ///
@@ -145,61 +244,33 @@ pub async fn presented_chain<S>(
 where
     S: AsyncRead + AsyncWrite + Unpin,
 {
-    let server_name =
-        ServerName::try_from(host.to_owned()).map_err(|_| CaptureError::InvalidServerName)?;
-    let provider = Arc::new(ring_provider());
-    let verifier = ReportOnlyVerifier {
-        supported_schemes: provider
-            .signature_verification_algorithms
-            .supported_schemes(),
-    };
-    let config = ClientConfig::builder_with_provider(Arc::clone(&provider))
-        .with_safe_default_protocol_versions()
-        .map_err(|error| CaptureError::Tls(error.to_string()))?
-        .dangerous()
-        .with_custom_certificate_verifier(Arc::new(verifier))
-        .with_no_client_auth();
-    let mut conn = ClientConnection::new(Arc::new(config), server_name)
-        .map_err(|error| CaptureError::Tls(error.to_string()))?;
+    presented_material(stream, host, timeout)
+        .await
+        .map(|presented| presented.chain)
+}
+
+/// То же, что [`presented_chain`], плюс скреплённый OCSP.
+pub async fn presented_material<S>(
+    stream: &mut S,
+    host: &str,
+    timeout: Duration,
+) -> Result<Presented, CaptureError>
+where
+    S: AsyncRead + AsyncWrite + Unpin,
+{
+    let (mut conn, ocsp) = client_connection(host)?;
     let handshake = async {
-        let mut wire = vec![0_u8; READ_CHUNK];
-        loop {
-            while conn.wants_write() {
-                let mut flight = Vec::new();
-                conn.write_tls(&mut flight)
-                    .map_err(|error| CaptureError::Io(error.to_string()))?;
-                if flight.is_empty() {
-                    break;
-                }
-                stream
-                    .write_all(&flight)
-                    .await
-                    .map_err(|error| CaptureError::Io(error.to_string()))?;
-            }
-            if !conn.is_handshaking() {
-                break;
-            }
-            let read = stream
-                .read(&mut wire)
-                .await
-                .map_err(|error| CaptureError::Io(error.to_string()))?;
-            if read == 0 {
-                return Err(CaptureError::Closed);
-            }
-            let mut chunk: &[u8] = wire
-                .get(..read)
-                .ok_or_else(|| CaptureError::Io("read beyond buffer".to_owned()))?;
-            conn.read_tls(&mut chunk)
-                .map_err(|error| CaptureError::Io(error.to_string()))?;
-            conn.process_new_packets()
-                .map_err(|error| CaptureError::Tls(error.to_string()))?;
-        }
+        drive_handshake(stream, &mut conn).await?;
         let Some(chain) = conn.peer_certificates() else {
             return Err(CaptureError::Tls(
                 "the server presented no certificate".to_owned(),
             ));
         };
-        Ok(chain.iter().map(|cert| cert.to_vec()).collect())
+        let staple = ocsp.lock().map(|slot| slot.clone()).unwrap_or_default();
+        Ok(Presented {
+            chain: chain.iter().map(|cert| cert.to_vec()).collect(),
+            ocsp: staple,
+        })
     };
     tokio::time::timeout(timeout, handshake)
         .await
