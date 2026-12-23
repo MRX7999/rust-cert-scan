@@ -195,9 +195,11 @@ fn sslv2_codes(transcript: &ProbeTranscript) -> Vec<u32> {
     };
     hello
         .cipher_specs
-        .chunks_exact(3)
-        .filter_map(|chunk| chunk.try_into().ok())
-        .map(|bytes: [u8; 3]| tls_data::Sslv2CipherKind::from_bytes(bytes).0)
+        .as_chunks::<3>()
+        .0
+        .iter()
+        .copied()
+        .map(|bytes| tls_data::Sslv2CipherKind::from_bytes(bytes).0)
         .collect()
 }
 

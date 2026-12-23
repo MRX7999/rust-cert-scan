@@ -78,6 +78,19 @@ struct Started {
     evaluation: i64,
 }
 
+/// Файловый разбор остаётся `certificate`, чтобы не путать его с живым пресетом.
+fn preset_label(options: &Options) -> String {
+    if options.targets.is_empty() {
+        return "certificate".to_owned();
+    }
+    match options.preset {
+        checks::Preset::Fast => "fast",
+        checks::Preset::Default => "default",
+        checks::Preset::Full => "full",
+    }
+    .to_owned()
+}
+
 fn begin(options: &Options) -> Result<Started, String> {
     let clock = Instant::now();
     let started = output::now();
@@ -88,7 +101,7 @@ fn begin(options: &Options) -> Result<Started, String> {
             started_at: output::timestamp(started)?,
             evaluated_at: Some(output::timestamp(evaluation)?),
             args: vec![],
-            preset: Some("certificate".to_owned()),
+            preset: Some(preset_label(options)),
             profile: None,
             config_hash: None,
         },

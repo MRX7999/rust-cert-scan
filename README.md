@@ -103,8 +103,11 @@ This compares reading local PEM files, extracting the serial number and two fing
 | Full record you can convert later | `--format json` | [native](docs/samples/certscan-1.0.json) · [schema](docs/schema/certscan-1.0.schema.json) |
 | One line per target | `--format ndjson-host` | [hosts](docs/samples/hosts.ndjson) |
 | One line per event | `--format ndjson-finding` | [events](docs/samples/findings.ndjson) |
+| Full live scan | `--preset full --format json` | [local fixture](docs/samples/full-scan-local.json) |
 
 The JSON structure matches testssl.sh. The wording of some findings can differ: see [what was compared](tests/compat/README.md).
+
+The full-scan sample is one local run on 2026-12-23 against `127.0.0.1`, not a public host. See [the JSON reference](docs/output.md#full-live-scan).
 
 Scan once, then convert without reconnecting:
 
