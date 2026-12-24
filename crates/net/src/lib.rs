@@ -34,7 +34,7 @@ pub use probe_io::{
     EofKind, OwnedHandshake, OwnedRecord, OwnedSslv2ServerHello, ProbeSession, ProbeTranscript,
     READ_BUFFER_LEN, StopReason, TranscriptItem, Until, WriteFailure, send_and_collect,
 };
-pub use starttls::{Protocol as Starttls, upgrade};
+pub use starttls::{Protocol as Starttls, upgrade, upgrade_with};
 pub use stats::{ConnStats, ConnStatsSnapshot};
 pub use timeouts::{Deadline, Timeouts};
 

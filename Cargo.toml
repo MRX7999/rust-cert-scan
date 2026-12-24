@@ -9,6 +9,7 @@ members = [
     "crates/checks",
     "crates/engine",
     "crates/output",
+    "crates/parity",
     "crates/cli",
     "xtask",
 ]
@@ -34,6 +35,7 @@ x509-check = { path = "crates/x509-check" }
 checks = { path = "crates/checks" }
 engine = { path = "crates/engine" }
 output = { path = "crates/output" }
+parity = { path = "crates/parity" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

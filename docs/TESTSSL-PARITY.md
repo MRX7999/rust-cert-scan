@@ -1,5 +1,17 @@
 # Rust-Cert-Scan: путь к паритету с testssl.sh
 
+## Current status, 2026-12-24
+
+This note was not produced by re-running the 2026-12-22 audit below.
+
+On branch `feat/testssl-parity-engine`, a host without `--active` runs the analyzer. `--active` is the certificate report, not the four exploit probes. Heartbleed, CCS, Ticketbleed and ROBOT are not sent in either mode.
+
+The analyzer writes the testssl.sh 3.2.5 section names and file layouts (flat JSON, pretty JSON, CSV, HTML header and footer, log header). It does not claim byte-identical findings. Known differences, including UTC times, no OpenSSL, a 1-second floor so a finished scan is not labeled interrupted, refused `--mx` / `--ip=proxy` / `--mtls`, and an exit code that is not the sum of section codes, are listed in the [README](../README.md#what-it-checks).
+
+The published v0.3.0 release archive is the certificate scanner only.
+
+## Audit of 2026-12-22
+
 > Дополнение к [PLAN.md](PLAN.md) и [ARCHITECTURE.md](ARCHITECTURE.md). Идентификаторы `P0`–`P4` взяты из PLAN.md, задачи `P5-*` введены здесь. Решения из [DECISIONS.md](DECISIONS.md) сохраняют приоритет.
 
 Дата аудита: 2026-12-22, версия 0.2.0. Аудит выполнен чтением исходников и документов. Сборка, тесты и линты при аудите не запускались, синхронность локальной копии с GitHub не проверялась.

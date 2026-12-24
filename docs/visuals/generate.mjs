@@ -17,14 +17,14 @@ const archives = [
   ["Linux · x86-64 glibc", 1284003], ["Linux · x86-64 musl", 1350631],
 ];
 
-// Вывод v0.2.0 для example.com, 22.12.2026.
+// Образец раскладки анализатора, не замер живого хоста.
 const terminal = [
-  ["INFO", "cert_signatureAlgorithm", "ecdsa-with-SHA256"],
-  ["INFO", "cert_keySize", "EC 256 bits"],
-  ["OK", "cert_commonName", "example.com"],
-  ["OK", "cert_trust", "example.com matches SAN; chain not verified"],
-  ["OK", "cert_expirationStatus", "62 >= 60 days"],
-  ["OK", "cert_notAfter", "2027-02-22 23:53"],
+  ["INFO", "TLS1_3", "offered"],
+  ["OK", "cipher_order", "TLS_AES_128_GCM_SHA256"],
+  ["OK", "FS", "offered"],
+  ["LOW", "BREACH", "potentially vulnerable"],
+  ["INFO", "heartbleed", "not sent"],
+  ["INFO", "rating", "grade plus a rating_note"],
 ];
 
 const C = {
@@ -57,10 +57,10 @@ function banner() {
   for (let x = 40; x < 1200; x += 40) b.push(L(x, 0, x, 380, "#ffffff", 1, 'opacity="0.025"'));
   for (let y = 40; y < 380; y += 40) b.push(L(0, y, 1200, y, "#ffffff", 1, 'opacity="0.025"'));
   b.push(R(56, 58, 38, 4, C.teal, 2), T(56, 96, "CERTSCAN", { size: 19, fill: C.mute, weight: 600 }));
-  b.push(T(54, 168, "Certificate in.", { size: 58, weight: 800, fill: C.text }));
-  b.push(T(54, 234, "JSON out.", { size: 58, weight: 800, fill: C.teal }));
-  b.push(T(56, 282, "Name a host or open a file. One Rust binary.", { size: 21 }));
-  b.push(T(56, 326, "testssl.sh-compatible reports", { size: 18, fill: C.dim }));
+  b.push(T(54, 168, "Host in.", { size: 58, weight: 800, fill: C.text }));
+  b.push(T(54, 234, "Report out.", { size: 58, weight: 800, fill: C.teal }));
+  b.push(T(56, 282, "testssl.sh 3.2.5 layout. No exploit probes.", { size: 21 }));
+  b.push(T(56, 326, "Certificate reports stay behind --active", { size: 18, fill: C.mute }));
   const inputs = [["example.com", C.orange], ["192.0.2.1:8443", C.pink], ["leaf.pem", C.blue]];
   inputs.forEach(([s, c], i) => {
     const y = 82 + i * 80;
@@ -73,35 +73,35 @@ function banner() {
   b.push(T(1087, 142, "report.json", { size: 15, fill: C.text, anchor: "middle", mono: true }));
   [[C.green, 74], [C.green, 58], [C.yellow, 80], [C.green, 48]].forEach(([c, w], i) =>
     b.push(`<circle cx="1044" cy="${168 + i * 23}" r="4" fill="${c}"/>`, R(1056, 165 + i * 23, w, 6, "#3a3d49", 3)));
-  return svg(1200, 380, "certscan: certificate in, JSON out", b, defs);
+  return svg(1200, 380, "certscan: a host in, a testssl.sh-layout report out", b, defs);
 }
 
 function workflow() {
   const steps = [
-    [C.orange, "1  Target", ["domain or IP", "host:port", "https:// URL"]],
-    [C.pink, "2  Connect", ["system DNS", "one connection", "timeout: 10 s"]],
-    [C.yellow, "3  Handshake", ["TLS 1.2 / 1.3", "rustls", "captures chain"]],
-    [C.teal, "4  Inspect", ["dates, SAN, keys", "serial number", "fingerprints"]],
-    [C.green, "5  Report", ["flat or grouped", "native, NDJSON", "exit code"]],
+    [C.orange, "1  URI", ["name, IP, URL", "host:port", "--file list"]],
+    [C.pink, "2  Resolve", ["system DNS", "--ip or all", "getent reverse"]],
+    [C.yellow, "3  Probe", ["protocols", "ciphers, FS", "headers"]],
+    [C.teal, "4  Assess", ["14 vuln checks", "clients, GREASE", "rating"]],
+    [C.green, "5  Write", ["JSON, CSV", "HTML, log", "UTC banner"]],
   ];
   const b = steps.map(([c, t, l], i) => card(20 + i * 236, 20, 208, 148, c, t, l));
   for (let i = 0; i < 4; i++) b.push(arrow(231 + i * 236, 253 + i * 236, 94));
-  b.push(L(596, 220, 832, 220, C.blue, 2, 'stroke-dasharray="5 5"'), `<path d="M827 184L832 174L837 184Z" fill="${C.blue}"/>`, L(832, 220, 832, 182, C.blue, 2, 'stroke-dasharray="5 5"'));
-  b.push(T(582, 225, "Local PEM or DER files skip the network and start here", { size: 16, fill: C.blue, anchor: "end" }));
-  return svg(1200, 246, "How certscan works: target, connect, handshake, inspect, report", b);
+  b.push(T(600, 214, "--cert and --active never enter this path", { size: 16, fill: C.teal, anchor: "middle" }));
+  return svg(1200, 246, "Analyzer path: URI, resolve, probe, assess, write", b);
 }
 
 function term() {
   const b = [R(1, 1, 998, 338, "#101218", 16, `stroke="${C.line}" stroke-width="2"`)];
   [C.red, C.yellow, C.green].forEach((c, i) => b.push(`<circle cx="${28 + i * 22}" cy="27" r="6.5" fill="${c}"/>`));
-  b.push(T(500, 33, "certscan 0.2.0 · selected findings", { size: 15, fill: C.dim, anchor: "middle" }), L(1, 52, 999, 52, C.line));
-  b.push(T(28, 90, "$", { size: 17, fill: C.teal, mono: true }), T(50, 90, "certscan example.com | jq -r '.[] | [.severity, .id, .finding] | @tsv'", { size: 17, fill: C.text, mono: true }));
+  b.push(T(500, 33, "layout sample, not a captured scan", { size: 15, fill: C.dim, anchor: "middle" }), L(1, 52, 999, 52, C.line));
+  b.push(T(28, 90, "$", { size: 17, fill: C.teal, mono: true }), T(50, 90, "certscan example.com", { size: 17, fill: C.text, mono: true }));
   terminal.forEach(([sev, id, text], i) => {
-    const y = 130 + i * 33, c = sev === "OK" ? C.green : C.blue;
+    const y = 130 + i * 33;
+    const c = sev === "OK" ? C.green : sev === "LOW" ? C.yellow : sev === "INFO" && text === "not sent" ? C.red : C.blue;
     b.push(R(28, y - 18, 58, 25, c, 6, 'opacity="0.16"'), T(57, y, sev, { size: 14, fill: c, weight: 700, anchor: "middle", mono: true }));
     b.push(T(106, y, id, { size: 16, mono: true }), T(400, y, text, { size: 16, fill: C.text, mono: true }));
   });
-  return svg(1000, 340, "Selected findings from a certscan report for example.com", b);
+  return svg(1000, 340, "Layout sample of analyzer findings. Not a captured scan of a public host.", b);
 }
 
 const label = (c) => `${c.files} ${c.files === 1 ? "file" : "files"} · ${c.format === "flat" ? "flat" : "grouped"}`;
@@ -171,22 +171,42 @@ function sizes() {
 
 function architecture() {
   const b = [
-    card(20, 90, 230, 150, C.orange, "cli", ["arguments, exit codes", "file input", "certificate findings"]),
-    card(350, 20, 270, 128, C.pink, "engine + net", ["target parsing", "DNS and TCP connection"]),
-    card(350, 182, 270, 128, C.yellow, "tls-session", ["TLS handshake", "presented chain in DER"]),
-    card(720, 90, 210, 150, C.teal, "x509-check", ["PEM / DER parsing", "dates, SAN, keys", "fingerprints"]),
-    card(980, 90, 200, 150, C.green, "output", ["testssl.sh JSON", "native 1.0", "NDJSON"]),
-    `<path d="M250 140C300 140 300 84 341 84" stroke="${C.pink}" stroke-width="2" fill="none"/>`, `<path d="M341 79L350 84L341 89Z" fill="${C.pink}"/>`,
-    L(485, 148, 485, 173, C.yellow, 2), `<path d="M480 173L485 182L490 173Z" fill="${C.yellow}"/>`,
-    `<path d="M620 246C670 246 670 190 711 190" stroke="${C.teal}" stroke-width="2" fill="none"/>`, `<path d="M711 185L720 190L711 195Z" fill="${C.teal}"/>`,
-    arrow(930, 980, 165, C.green),
-    `<path d="M135 240V340H825V249" stroke="${C.blue}" stroke-width="2" fill="none" stroke-dasharray="5 5"/>`, `<path d="M820 249L825 240L830 249Z" fill="${C.blue}"/>`,
-    T(480, 365, "local files: no network code runs", { size: 16, fill: C.blue, anchor: "middle" }),
+    card(20, 108, 250, 150, C.orange, "cli", ["host without --active", "--active keeps today", "--cert stays local"]),
+    card(370, 20, 270, 150, C.teal, "parity", ["testssl.sh sections", "builtin TLS", "no exploit probes"]),
+    card(370, 206, 270, 150, C.yellow, "engine", ["certificate report", "native JSON, NDJSON", "--fail-on, --preset"]),
+    card(760, 20, 400, 150, C.green, "files", ["flat and pretty JSON", "CSV, HTML, log"]),
+    card(760, 206, 400, 150, C.pink, "output", ["schema 1.0", "flat certificate JSON", "NDJSON"]),
+    `<path d="M270 150C320 150 320 95 361 95" stroke="${C.teal}" stroke-width="2" fill="none"/>`, `<path d="M361 90L370 95L361 100Z" fill="${C.teal}"/>`,
+    `<path d="M270 216C320 216 320 281 361 281" stroke="${C.yellow}" stroke-width="2" fill="none"/>`, `<path d="M361 276L370 281L361 286Z" fill="${C.yellow}"/>`,
+    arrow(640, 760, 95, C.green),
+    arrow(640, 760, 281, C.pink),
   ];
-  return svg(1200, 386, "Data flow through the workspace crates used by certscan", b);
+  return svg(1200, 386, "Two paths: the analyzer, or the certificate report behind --active", b);
 }
 
-const files = { banner, workflow, terminal: term, speed, spread, expiry, sizes, architecture };
+function coverage() {
+  const rows = [
+    ["protocols, ciphers, preferences", "included", C.green],
+    ["forward secrecy, server defaults", "included", C.green],
+    ["HTTP headers", "included", C.green],
+    ["vulnerabilities", "14 checks, probes not sent", C.yellow],
+    ["cipher tests, clients, GREASE", "included", C.green],
+    ["rating", "included; some caps differ", C.yellow],
+    ["Heartbleed, CCS, Ticketbleed, ROBOT", "not sent", C.red],
+  ];
+  const b = [T(28, 42, "What the analyzer writes", { size: 22, weight: 700, fill: C.text })];
+  b.push(T(28, 68, "Same section names as testssl.sh 3.2.5. Not a byte-identical scan.", { size: 15 }));
+  rows.forEach(([name, status, color], i) => {
+    const y = 88 + i * 42;
+    b.push(R(28, y, 944, 34, C.card, 8));
+    b.push(R(28, y, 8, 34, color, 3));
+    b.push(T(52, y + 23, name, { size: 16, fill: C.text }));
+    b.push(T(952, y + 23, status, { size: 15, fill: color, weight: 700, anchor: "end" }));
+  });
+  return svg(1000, 400, "Analyzer coverage against testssl.sh 3.2.5 sections. Four exploit probes are not sent.", b);
+}
+
+const files = { banner, workflow, terminal: term, speed, spread, expiry, sizes, architecture, coverage };
 let stale = 0;
 for (const [name, draw] of Object.entries(files)) {
   const path = join(here, `${name}.svg`), next = draw();

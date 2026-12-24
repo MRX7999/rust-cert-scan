@@ -12,10 +12,10 @@ use output::{Format, Severity};
 #[derive(Debug, Clone, Eq, PartialEq, Parser)]
 #[command(
     name = "certscan", version,
-    about = "Read local X.509 chains or fetch a live endpoint's presented chain; testssl.sh-compatible JSON.",
+    about = "Certificate report (--active, --cert). A host without --active is the testssl.sh analyzer.",
     override_usage = "certscan TARGET [TARGET ...] [OPTIONS]\n       certscan --cert FILE [--cert FILE ...] [OPTIONS]\n       certscan --from-json FILE [OPTIONS]\n       certscan --list-checks",
     group = ArgGroup::new("layout").args(["format", "jsonfile", "jsonfile_pretty", "json", "json_pretty", "csv", "html"]),
-    after_help = "Examples:\n  certscan example.com\n  certscan example.com:8443 192.0.2.1 --json-pretty\n  certscan https://example.com --timeout 20 --no-pem\n  certscan --cert leaf.pem --check-name api.example.test\n  certscan --cert - --jsonfile-pretty report.json\n  certscan --from-json saved.json --format testssl-flat\n\nThe aliases -oj FILE and -oJ FILE select flat and grouped JSON. Existing files are never overwritten."
+    after_help = "Examples:\n  certscan --active example.com\n  certscan --active example.com:8443 --json-pretty\n  certscan --active https://example.com --timeout 20 --no-pem\n  certscan --cert leaf.pem --check-name api.example.test\n  certscan --cert - --jsonfile-pretty report.json\n  certscan --from-json saved.json --format testssl-flat\n\nWithout --active, certscan HOST runs the testssl.sh analyzer. --cert, --from-json and --list-checks do not need --active. The aliases -oj FILE and -oJ FILE select flat and grouped JSON. Existing files are never overwritten."
 )]
 pub struct Options {
     #[arg(

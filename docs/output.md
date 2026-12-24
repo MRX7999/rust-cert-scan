@@ -1,6 +1,8 @@
 # JSON and NDJSON reference
 
-The default report is a testssl.sh-style JSON array. Choose **native JSON** for storage, **flat or grouped JSON** for compatibility, and **NDJSON** for line-oriented processing. All five examples on this page come from one recorded offline run of certscan 0.2.0.
+This page is the certificate report (`--active`, `--cert`, `--from-json`). A host without those flags writes the analyzer's testssl.sh fileout instead. See the [README](../README.md#output).
+
+The default certificate report is a testssl.sh-style JSON array. Choose **native JSON** for storage, **flat or grouped JSON** for compatibility, and **NDJSON** for line-oriented processing. All five examples on this page come from one recorded offline run of certscan 0.2.0.
 
 | `--format` | Top level | File shortcut | Example |
 |---|---|---|---|

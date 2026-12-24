@@ -47,12 +47,12 @@ expect_code() {
   fi
 }
 
-expect_code 2 "bad host"
+expect_code 2 --active "bad host"
 [[ ! -s "$tmp/stdout" && -s "$tmp/stderr" ]]
-expect_code 2 example.com:99999
+expect_code 2 --active example.com:99999
 [[ ! -s "$tmp/stdout" && -s "$tmp/stderr" ]]
-# Порт 1 на loopback: отказ в соединении без выхода в сеть.
-expect_code 3 127.0.0.1:1 --format json
+# Порт 1 на loopback: отказ в соединении без выхода в сеть. --active — прежний отчёт.
+expect_code 3 --active 127.0.0.1:1 --format json
 jq -ce '.targets[0].status == "unreachable" and
         (.targets[0].errors | length > 0) and
         .summary.targets_failed == 1' "$tmp/stdout" >/dev/null

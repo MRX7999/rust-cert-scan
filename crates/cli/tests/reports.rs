@@ -388,11 +388,11 @@ fn rejected_inputs_never_leave_a_partial_report_or_print_their_contents() {
         assert!(!out.stderr.is_empty());
     }
     for args in [
-        vec!["bad host"],
-        vec!["example.com:99999"],
-        vec!["http://example.com"],
-        vec!["10.0.0.0/8"],
-        vec!["пример.рф"],
+        vec!["--active", "bad host"],
+        vec!["--active", "example.com:99999"],
+        vec!["--active", "http://example.com"],
+        vec!["--active", "10.0.0.0/8"],
+        vec!["--active", "пример.рф"],
         vec!["example.com", "--host", "label"],
         vec!["example.com", "--timeout", "0"],
         vec!["--cert", LEAF, "--only", "cert.name"],
@@ -418,7 +418,7 @@ fn rejected_inputs_never_leave_a_partial_report_or_print_their_contents() {
 #[test]
 fn unreachable_live_targets_report_status_and_exit_code() {
     // Порт 1 на loopback: отказ в соединении без выхода в сеть.
-    let live = report(&["127.0.0.1:1", "--format", "json"], &[], 3);
+    let live = report(&["--active", "127.0.0.1:1", "--format", "json"], &[], 3);
     let target = &live["targets"][0];
     assert_eq!(target["status"], "unreachable");
     assert_eq!(target["target"]["host"], "127.0.0.1");
@@ -428,7 +428,7 @@ fn unreachable_live_targets_report_status_and_exit_code() {
     assert!(target["errors"].as_array().is_some_and(|e| !e.is_empty()));
     assert_eq!(target["results"].as_array(), Some(&vec![]));
     assert_eq!(live["summary"]["targets_failed"], 1);
-    let flat = report(&["127.0.0.1:1"], &[], 3);
+    let flat = report(&["--active", "127.0.0.1:1"], &[], 3);
     let ids: Vec<&str> = flat
         .as_array()
         .unwrap()
@@ -502,6 +502,7 @@ fn live_capture_reports_a_local_tls_server() {
     let live_target = format!("127.0.0.1:{port}");
     let live = report(
         &[
+            "--active",
             &live_target,
             "--format",
             "json",
@@ -593,4 +594,21 @@ fn legacy_native_report_retains_provenance_and_unknown_connection_count() {
             assert_eq!(items.last().unwrap()["summary"], native["summary"]);
         }
     }
+}
+
+#[test]
+fn host_without_active_is_the_analyzer_and_legacy_flags_stay_put() {
+    let help = invoke(&["--help"], &[], 0);
+    let text = String::from_utf8(help.stdout).unwrap();
+    assert!(text.contains("testssl.sh"), "{text}");
+    assert!(text.contains("--active"), "{text}");
+
+    let missing = invoke(&["-p"], &[], 254);
+    let err = String::from_utf8(missing.stderr).unwrap();
+    assert!(err.contains("URI"), "{err}");
+    assert!(missing.stdout.is_empty());
+
+    let legacy = invoke(&["example.com", "--format", "json"], &[], 2);
+    let note = String::from_utf8(legacy.stderr).unwrap();
+    assert!(note.contains("--active"), "{note}");
 }
