@@ -725,9 +725,28 @@ struct Curve {
     n: &'static str,
 }
 
-/// Простые кривые, которых нет в ring. Параметры выданы
+/// Простые кривые. Обмен ключами на P-256 и P-384 делает ring, здесь они
+/// нужны для проверки подписей. Параметры выданы
 /// `openssl ecparam -param_enc explicit`.
-const CURVES: [Curve; 7] = [
+const CURVES: [Curve; 9] = [
+    Curve {
+        group: 0x17,
+        len: 32,
+        p: "ffffffff00000001000000000000000000000000ffffffffffffffffffffffff",
+        a: "ffffffff00000001000000000000000000000000fffffffffffffffffffffffc",
+        gx: "6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+        gy: "4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+        n: "ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551",
+    },
+    Curve {
+        group: 0x18,
+        len: 48,
+        p: "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff",
+        a: "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffc",
+        gx: "aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+        gy: "3617de4a96262c6f5d9e98bf9292dc29f8f41dbd289a147ce9da3113b5f0b8c00a60b1ce1d7e819d7a431d7c90ea0e5f",
+        n: "ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52973",
+    },
     Curve {
         group: 0x13,
         len: 24,
@@ -898,6 +917,55 @@ impl Field {
             &acc.y * (&inv2 * &inv % &self.p) % &self.p,
         ))
     }
+}
+
+/// Проверяет подпись ECDSA. `None` означает неподдерживаемую кривую или
+/// запись точки.
+#[must_use]
+pub fn ecdsa(group: u16, public: &[u8], digest: &[u8], r: &[u8], s: &[u8]) -> Option<bool> {
+    let curve = CURVES.iter().find(|c| c.group == group)?;
+    if public.len() != 2 * curve.len + 1 || public.first() != Some(&4) {
+        return None;
+    }
+    let field = Field {
+        p: big(curve.p),
+        a: big(curve.a),
+    };
+    let n = big(curve.n);
+    let (r, s) = (BigUint::from_bytes_be(r), BigUint::from_bytes_be(s));
+    if [&r, &s].iter().any(|v| **v == BigUint::ZERO || **v >= n) {
+        return Some(false);
+    }
+    let extra = (8 * u64::try_from(digest.len()).ok()?).saturating_sub(n.bits());
+    let z = BigUint::from_bytes_be(digest) >> extra;
+    let w = s.modinv(&n)?;
+    let x = BigUint::from_bytes_be(&public[1..=curve.len]);
+    let y = BigUint::from_bytes_be(&public[curve.len + 1..]);
+    let left = field.mul(&(z * &w % &n), &big(curve.gx), &big(curve.gy));
+    let Some((x2, y2)) = field.mul(&(&r * w % &n), &x, &y) else {
+        return Some(false);
+    };
+    let sum = match left {
+        Some((x, y)) => field.add_affine(
+            &Point {
+                x,
+                y,
+                z: 1u8.into(),
+            },
+            &x2,
+            &y2,
+        ),
+        None => Point {
+            x: x2,
+            y: y2,
+            z: 1u8.into(),
+        },
+    };
+    if sum.z == BigUint::ZERO {
+        return Some(false);
+    }
+    let inv = sum.z.modinv(&field.p)?;
+    Some(sum.x * (&inv * &inv % &field.p) % &field.p % &n == r)
 }
 
 /// X448 (RFC 7748) на лестнице Монтгомери.

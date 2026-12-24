@@ -7,8 +7,10 @@
 pub mod ctx;
 pub mod data;
 pub mod opts;
+pub mod phone;
 pub mod report;
 pub mod scan;
 pub mod sections;
 pub mod tls;
+pub mod trust;
 pub mod x509;

@@ -7,7 +7,7 @@ use crate::tls::hello::{self, ext};
 use crate::tls::sslv2::Ssl2;
 
 /// Протоколы ALPN в порядке testssl.sh.
-const ALPN: [&str; 13] = [
+pub const ALPN: [&str; 13] = [
     "h2",
     "spdy/3.1",
     "http/1.1",

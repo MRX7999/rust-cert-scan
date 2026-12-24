@@ -6,7 +6,7 @@ use std::pin::Pin;
 use crate::ctx::{Ctx, join_all, size_limit};
 use crate::opts::Check;
 use crate::report::{Report, Section};
-use crate::sections::{ciphers, fs, protocols};
+use crate::sections::{ciphers, defaults, fs, protocols};
 
 type Part<'a> = Pin<Box<dyn Future<Output = Report> + Send + 'a>>;
 
@@ -39,6 +39,9 @@ pub async fn sections(ctx: &Ctx) -> Report {
         }
         if on(Check::Fs) {
             parts.push((Section::Fs, Box::pin(fs::run(ctx))));
+        }
+        if on(Check::ServerDefaults) {
+            parts.push((Section::ServerDefaults, Box::pin(defaults::run(ctx))));
         }
         parts.push((Section::Vulnerabilities, Box::pin(async { blank() })));
         if on(Check::AllCiphers) {
