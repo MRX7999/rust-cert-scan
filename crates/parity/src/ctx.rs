@@ -9,12 +9,14 @@ use std::sync::Mutex;
 use std::task::Poll;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use tokio::sync::OnceCell;
+use tokio::sync::{OnceCell, SetOnce};
 use tokio::time::{Instant, timeout_at};
 
 use crate::data;
 use crate::opts::{Check, Options};
 use crate::report::{Report, Sev};
+use crate::sections::defaults::Survey;
+use crate::sections::fs::DhGroup;
 use crate::tls::client::{self, Attempt, Client, Depth, Identity, Refused, Reply, attempt};
 use crate::tls::crypto::{self, Kx, Suite};
 use crate::tls::hello::Hello;
@@ -139,7 +141,15 @@ impl Facts {
         }
     }
 
-    /// Предлагает только TLS 1.3 (`TLS13_ONLY`).
+    /// Ответ на ClientHello этой версии, если сервер её предлагает.
+    #[must_use]
+    pub fn reply(&self, proto: Proto) -> Option<&Reply> {
+        let at = (proto as usize).checked_sub(1)?;
+        let attempt = self.attempts.get(at)?;
+        attempt.reply.as_ref().filter(|_| attempt.code == 0)
+    }
+
+    /// Предлагает эту версию и никакую другую (`TLS13_ONLY`).
     #[must_use]
     pub fn only(&self, proto: Proto) -> bool {
         Proto::ALL
@@ -324,10 +334,15 @@ pub struct Ctx {
     /// Сертификат клиента.
     pub identity: Option<Identity>,
     http: OnceCell<Option<Http>>,
+    pub(crate) survey: OnceCell<Survey>,
     cache: Mutex<HashMap<(u16, Vec<u16>), Cached>>,
     found: [OnceCell<Vec<Found>>; 6],
+    ordered: [OnceCell<Vec<Found>>; 6],
     /// Кривые из раздела о прямой секретности (`CURVES_OFFERED`).
-    pub curves: OnceCell<Vec<&'static str>>,
+    pub(crate) curves: SetOnce<Vec<&'static str>>,
+    /// Группа DH, которую этот раздел нашёл в TLS 1.2 и старше
+    /// (`DH_GROUP_OFFERED`).
+    pub(crate) dh: SetOnce<Option<DhGroup>>,
 }
 
 impl Ctx {
@@ -361,9 +376,12 @@ impl Ctx {
             service: String::new(),
             identity,
             http: OnceCell::new(),
+            survey: OnceCell::new(),
             cache: Mutex::default(),
             found: Default::default(),
-            curves: OnceCell::new(),
+            ordered: Default::default(),
+            curves: SetOnce::new(),
+            dh: SetOnce::new(),
         };
         ctx.client_auth().await;
         ctx
@@ -427,6 +445,22 @@ impl Ctx {
                 .collect();
         }
         self.search(proto, fits).await
+    }
+
+    /// Те же наборы в порядке, в котором их выбирает сервер. ChaCha20 идёт
+    /// последним, чтобы не сработало правило «первым предложил клиент» у
+    /// серверов с `PRIORITIZE_CHACHA`.
+    pub async fn ordered(&self, proto: Proto) -> &[Found] {
+        let Some(cell) = self.ordered.get(proto as usize) else {
+            return &[];
+        };
+        cell.get_or_init(|| async {
+            let found = self.found(proto).await;
+            let (chacha, other): (Vec<_>, Vec<_>) =
+                found.iter().map(|f| f.cipher).partition(|c| c.is_chacha());
+            self.drain(proto, [other, chacha].concat()).await
+        })
+        .await
     }
 
     /// Перебирает наборы частями параллельно.
@@ -541,9 +575,9 @@ impl Ctx {
         client::connect(&self.ep, &self.session_hello(proto), self.identity.as_ref()).await
     }
 
-    /// Запрос `GET` с дополнительными заголовками.
+    /// Запрос `GET`. В `extra` идут готовые строки заголовков, каждая с `\r\n`.
     #[must_use]
-    pub fn request(&self, encoding: &str) -> String {
+    pub fn request(&self, encoding: &str, extra: &str) -> String {
         const STANDARD: &str = "TLS tester from https://testssl.sh/";
         const SNEAKY: &str =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:144.0) Gecko/20100101 Firefox/144.0";
@@ -562,7 +596,9 @@ impl Ctx {
         for header in &self.opts.headers {
             head += &format!("{header}\r\n");
         }
-        head += &format!("Accept-Encoding: {encoding}\r\nAccept: */*\r\nConnection: Close\r\n\r\n");
+        head += &format!(
+            "{extra}Accept-Encoding: {encoding}\r\nAccept: */*\r\nConnection: Close\r\n\r\n"
+        );
         head
     }
 
@@ -579,7 +615,7 @@ impl Ctx {
     /// Ответ на основной запрос, один на все проверки.
     pub async fn http(&self) -> Option<&Http> {
         self.http
-            .get_or_init(|| async { self.fetch(&self.request("identity")).await })
+            .get_or_init(|| async { self.fetch(&self.request("identity", "")).await })
             .await
             .as_ref()
     }
@@ -602,7 +638,7 @@ impl Ctx {
         };
         // В TLS 1.3 отказ приходит уже после рукопожатия.
         let refused = if proto == Proto::Tls13 {
-            let _ = client.send(self.request("identity").as_bytes()).await;
+            let _ = client.send(self.request("identity", "").as_bytes()).await;
             matches!(
                 client.recv().await,
                 Err(Event::Alert(_, 40..=49 | 80 | 116) | Event::Garbage)
@@ -619,13 +655,15 @@ impl Ctx {
 
 async fn read(client: &mut Client) -> Http {
     let deadline = Instant::now() + Duration::from_secs(5);
-    let mut http = Http {
-        raw: Vec::new(),
-        at: now(),
-    };
+    let mut http = Http::default();
     loop {
         match timeout_at(deadline, client.recv()).await {
-            Ok(Ok(bytes)) => http.raw.extend(bytes),
+            Ok(Ok(bytes)) => {
+                if http.raw.is_empty() {
+                    http.at = now();
+                }
+                http.raw.extend(bytes);
+            }
             _ => return http,
         }
         if http.complete() || http.raw.len() > 1 << 20 {

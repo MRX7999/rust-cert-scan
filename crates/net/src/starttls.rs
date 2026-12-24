@@ -116,13 +116,34 @@ pub async fn upgrade<S>(
 where
     S: AsyncRead + AsyncWrite + Unpin,
 {
+    upgrade_with(stream, protocol, host, timeout, "").await
+}
+
+/// То же, что [`upgrade`], но в одном пакете с командой STARTTLS уходит ещё
+/// `extra`. Сервер обязан отбросить эти байты: если он выполнит их уже внутри
+/// TLS, команды можно подмешать извне (CVE-2011-0411). Учитывается только для
+/// SMTP, LMTP, POP3 и IMAP.
+///
+/// # Errors
+///
+/// Те же, что у [`upgrade`].
+pub async fn upgrade_with<S>(
+    stream: &mut S,
+    protocol: Protocol,
+    host: &str,
+    timeout: Duration,
+    extra: &str,
+) -> Result<(), String>
+where
+    S: AsyncRead + AsyncWrite + Unpin,
+{
     let deadline = tokio::time::Instant::now() + timeout;
     match protocol {
-        Protocol::Smtp => text_smtp(stream, deadline, "EHLO certscan\r\n").await,
-        Protocol::Lmtp => text_smtp(stream, deadline, "LHLO certscan\r\n").await,
+        Protocol::Smtp => text_smtp(stream, deadline, "EHLO certscan\r\n", extra).await,
+        Protocol::Lmtp => text_smtp(stream, deadline, "LHLO certscan\r\n", extra).await,
         Protocol::Pop3 => {
             read_until(stream, deadline, |text| line_has(text, "+OK")).await?;
-            send(stream, b"STLS\r\n").await?;
+            send(stream, format!("STLS\r\n{extra}").as_bytes()).await?;
             read_until(stream, deadline, |text| line_has(text, "+OK")).await?;
             Ok(())
         }
@@ -133,7 +154,7 @@ where
             if !caps.contains("STARTTLS") {
                 return Err("IMAP capabilities do not advertise STARTTLS".to_owned());
             }
-            send(stream, b"a002 STARTTLS\r\n").await?;
+            send(stream, format!("a002 STARTTLS\r\n{extra}").as_bytes()).await?;
             read_until(stream, deadline, |text| ends_code(text, "a002 OK ")).await?;
             Ok(())
         }
@@ -253,6 +274,7 @@ async fn text_smtp<S>(
     stream: &mut S,
     deadline: tokio::time::Instant,
     hello: &str,
+    extra: &str,
 ) -> Result<(), String>
 where
     S: AsyncRead + AsyncWrite + Unpin,
@@ -269,7 +291,7 @@ where
     }) {
         return Err("SMTP capabilities do not advertise STARTTLS".to_owned());
     }
-    send(stream, b"STARTTLS\r\n").await?;
+    send(stream, format!("STARTTLS\r\n{extra}").as_bytes()).await?;
     read_until(stream, deadline, |text| final_code(text, "220")).await?;
     Ok(())
 }

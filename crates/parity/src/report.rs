@@ -79,6 +79,10 @@ pub enum Style {
     Headline,
     Url,
     BoldUrl,
+    /// Цифра в баннере.
+    Digit,
+    /// Приметное слово в баннере.
+    Token,
 }
 
 impl Style {
@@ -173,6 +177,8 @@ impl Style {
             }
             Self::Low if rich => "1;33",
             Self::Medium if rich => "0;33",
+            Self::Digit if rich => "33",
+            Self::Token if rich => "33;1",
             Self::High if rich => "0;31",
             Self::Critical if rich => "1;31",
             Self::High | Self::Critical | Self::Bold | Self::BoldUrl => "1",
@@ -187,7 +193,9 @@ impl Style {
             | Self::Good
             | Self::Best
             | Self::Low
-            | Self::Medium => return None,
+            | Self::Medium
+            | Self::Digit
+            | Self::Token => return None,
         })
     }
 
@@ -223,6 +231,8 @@ impl Style {
                     "color:#008817;font-weight:bold;"
                 }
             }
+            Self::Digit if rich => "color:#8a7237;",
+            Self::Token if rich => "color:#8a7237;font-weight:bold;",
             Self::Low if rich => "color:#a86437;",
             Self::Medium if rich => "color:#c05600;",
             Self::High if rich => "color:#e52207;",

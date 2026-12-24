@@ -103,9 +103,9 @@ struct Hit {
 }
 
 /// Сертификат сервера и всё, что с ним пришло.
-struct Host {
-    cert: Cert,
-    chain: Vec<Cert>,
+pub(crate) struct Host {
+    pub(crate) cert: Cert,
+    pub(crate) chain: Vec<Cert>,
     /// Место издателя в `chain`.
     issuer: Option<usize>,
     disordered: bool,
@@ -116,7 +116,6 @@ struct Host {
     version: u16,
     ask: Vec<Kind>,
     tls13: bool,
-    transparency: &'static str,
 }
 
 /// Расширение status_request с пустым запросом.
@@ -255,7 +254,6 @@ impl Host {
             version: hit.reply.version,
             ask: hit.ask.clone(),
             tls13: hit.tls13,
-            transparency: "",
             cert,
         })
     }
@@ -418,24 +416,36 @@ fn extension_name(kind: u16) -> &'static str {
     }
 }
 
-/// Всё, что собрано до печати раздела.
+/// Сертификаты сервера, один сбор на все разделы.
 #[derive(Default)]
-struct Survey {
-    hosts: Vec<Host>,
+pub(crate) struct Survey {
+    pub(crate) hosts: Vec<Host>,
     /// Первый сертификат, полученный без SNI.
     bare: Option<Cert>,
     extensions: Vec<u16>,
     session_id: bool,
 }
 
+/// Дополняет упорядоченный список расширений.
+fn merge(extensions: &mut Vec<u16>, reply: &Reply) {
+    for (kind, _) in &reply.extensions {
+        if !extensions.contains(kind) {
+            extensions.push(*kind);
+        }
+    }
+    extensions.sort_unstable();
+}
+
+impl Ctx {
+    /// Сертификаты сервера по всем типам ключей.
+    pub(crate) async fn survey(&self) -> &Survey {
+        self.survey.get_or_init(|| survey(self)).await
+    }
+}
+
 impl Survey {
     fn note(&mut self, reply: &Reply) {
-        for (kind, _) in &reply.extensions {
-            if !self.extensions.contains(kind) {
-                self.extensions.push(*kind);
-            }
-        }
-        self.extensions.sort_unstable();
+        merge(&mut self.extensions, reply);
         self.session_id |= reply.version <= 0x0303 && !reply.session_id.is_empty();
     }
 
@@ -624,7 +634,7 @@ async fn session(ctx: &Ctx, proto: Proto, by_id: bool) -> Result<Option<Ticket>,
         .await
         .map_err(|_| ())?;
     if proto == Proto::Tls13 && client.tickets.is_empty() {
-        let _ = client.send(ctx.request("identity").as_bytes()).await;
+        let _ = client.send(ctx.request("identity", "").as_bytes()).await;
         while client.tickets.is_empty() {
             match timeout(Duration::from_secs(2), client.recv()).await {
                 Ok(Ok(_)) => {}
@@ -703,8 +713,8 @@ pub async fn run(ctx: &Ctx) -> Report {
     let legacy = ctx.facts.offered().find(|proto| *proto != Proto::Tls13);
     let proto = legacy.or_else(|| ctx.facts.best());
     let tls13 = ctx.facts.offers(Proto::Tls13);
-    let (mut found, rare, compression, hint, skew) = tokio::join!(
-        survey(ctx),
+    let (found, rare, compression, hint, skew) = tokio::join!(
+        ctx.survey(),
         rare_extensions(ctx),
         async {
             if tls13 {
@@ -721,12 +731,15 @@ pub async fn run(ctx: &Ctx) -> Report {
         },
         clock(ctx),
     );
+    let mut extensions = found.extensions.clone();
+    let mut session_id = found.session_id;
     for reply in rare.iter().chain(&compression.1) {
-        found.note(reply);
+        merge(&mut extensions, reply);
+        session_id |= reply.version <= 0x0303 && !reply.session_id.is_empty();
     }
     let lifetime = hint.as_ref().map(|t| t.lifetime).filter(|n| *n > 0);
     // OpenSSL показывает идентификатор и у сессии, полученной по билету.
-    found.session_id |= hint
+    session_id |= hint
         .as_ref()
         .is_some_and(|t| !t.ticket.is_empty() || !t.session_id.is_empty());
     let (by_ticket, by_id) = tokio::join!(
@@ -738,22 +751,18 @@ pub async fn run(ctx: &Ctx) -> Report {
         },
         async {
             match proto {
-                Some(proto) if found.session_id => resumption(ctx, proto, true).await,
+                Some(proto) if session_id => resumption(ctx, proto, true).await,
                 _ => Resumption::No,
             }
         },
     );
     let count = found.hosts.len();
-    for host in &mut found.hosts {
-        let (source, reply) = transparency(ctx, host, count, &found.extensions).await;
-        host.transparency = source;
+    let mut sources = Vec::new();
+    for host in &found.hosts {
+        let (source, reply) = transparency(ctx, host, count, &extensions).await;
+        sources.push(source);
         if let Some(reply) = reply {
-            for (kind, _) in reply.extensions {
-                if !found.extensions.contains(&kind) {
-                    found.extensions.push(kind);
-                }
-            }
-            found.extensions.sort_unstable();
+            merge(&mut extensions, &reply);
         }
     }
 
@@ -761,8 +770,8 @@ pub async fn run(ctx: &Ctx) -> Report {
     r.out("\n");
     r.headline(" Testing server defaults (Server Hello) ");
     r.out("\n\n");
-    print_extensions(&mut r, &found.extensions);
-    print_sessions(&mut r, lifetime, found.session_id, by_ticket, by_id);
+    print_extensions(&mut r, &extensions);
+    print_sessions(&mut r, lifetime, session_id, by_ticket, by_id);
     print_clock(&mut r, skew);
     if tls13 {
         r.bold(" Certificate Compression      ");
@@ -781,10 +790,11 @@ pub async fn run(ctx: &Ctx) -> Report {
         r.out("\n");
     }
     r.fileout("cert_numbers", Sev::Info, count.to_string());
-    for (index, host) in found.hosts.iter().enumerate() {
+    for (index, (host, transparency)) in found.hosts.iter().zip(sources).enumerate() {
         let mut card = Card {
             ctx,
             host,
+            transparency,
             bare: found.bare.as_ref(),
             number: index + 1,
             total: count,
@@ -1033,6 +1043,7 @@ fn print_client_auth(r: &mut Report, ctx: &Ctx) {
 struct Card<'a> {
     ctx: &'a Ctx,
     host: &'a Host,
+    transparency: &'static str,
     bare: Option<&'a Cert>,
     number: usize,
     total: usize,
@@ -2199,7 +2210,7 @@ impl Card<'_> {
         self.r.out("\n");
         self.label(" Certificate Transparency     ");
         let id = "certificate_transparency";
-        let source = self.host.transparency;
+        let source = self.transparency;
         if source.contains("extension") {
             self.r.pr(Style::Good, "yes");
             self.r.outln(format!(" ({source})"));

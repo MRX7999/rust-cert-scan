@@ -122,7 +122,7 @@ pub fn text(tag: u8, body: &[u8]) -> String {
 }
 
 /// Число секунд с начала эпохи по дате григорианского календаря.
-fn epoch(year: i64, month: i64, day: i64, seconds: i64) -> i64 {
+pub(crate) fn epoch(year: i64, month: i64, day: i64, seconds: i64) -> i64 {
     let (y, m) = if month > 2 {
         (year, month - 3)
     } else {

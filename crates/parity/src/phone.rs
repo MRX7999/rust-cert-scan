@@ -1,6 +1,8 @@
 //! Запросы к сторонним серверам для `--phone-out`: списки отзыва, OCSP и
-//! pwnedkeys.com. Сертификат сервера HTTPS проверяется по хранилищу Mozilla.
+//! pwnedkeys.com. Сертификат сервера HTTPS проверяется по хранилищу Mozilla и
+//! системным корням: без них запрос не пройдёт через корпоративный прокси.
 
+use std::sync::LazyLock;
 use std::time::Duration;
 
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -8,6 +10,7 @@ use tokio::time::{Instant, timeout_at};
 
 use crate::ctx::{Ctx, now};
 use crate::data;
+use crate::opts::pem_blocks;
 use crate::sections::defaults::name_match;
 use crate::tls::client;
 use crate::tls::crypto::{self, Suite};
@@ -15,6 +18,25 @@ use crate::tls::hello::Hello;
 use crate::tls::wire::Endpoint;
 use crate::trust::{self, Purpose, Store};
 use crate::x509::Cert;
+
+/// Корни операционной системы.
+static SYSTEM: LazyLock<Vec<Cert>> = LazyLock::new(|| {
+    const BUNDLES: [&str; 4] = [
+        "/etc/ssl/certs/ca-certificates.crt",
+        "/etc/pki/tls/certs/ca-bundle.crt",
+        "/etc/ssl/ca-bundle.pem",
+        "/etc/ssl/cert.pem",
+    ];
+    std::env::var("SSL_CERT_FILE")
+        .into_iter()
+        .chain(BUNDLES.map(str::to_owned))
+        .find_map(|path| std::fs::read_to_string(path).ok())
+        .map(|text| pem_blocks(&text, "CERTIFICATE"))
+        .unwrap_or_default()
+        .iter()
+        .filter_map(|der| Cert::parse(der))
+        .collect()
+});
 
 /// Ответ сервера.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -106,7 +128,7 @@ async fn secure(endpoint: &Endpoint, request: &[u8], deadline: Instant) -> Optio
     let (leaf, pool) = certs.split_first()?;
     let store = Store {
         index: 4,
-        extra: &[],
+        extra: &SYSTEM,
     };
     trust::verify(leaf, pool, store, Purpose::Server, now()).ok()?;
     if name_match(&endpoint.host, None, leaf).0 & 3 == 0 {

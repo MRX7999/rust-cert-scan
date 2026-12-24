@@ -14,6 +14,9 @@ use tokio::time::{Instant, timeout_at};
 use super::crypto::Protector;
 use super::hello::{Reader, record};
 
+/// Предел одновременных соединений с одной целью.
+const PARALLEL: u32 = 8;
+
 /// Почему сервер не дал пригодного ответа.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Fail {
@@ -44,6 +47,8 @@ pub struct Endpoint {
     pub sni: Option<String>,
     /// Протокол STARTTLS.
     pub starttls: Option<net::Starttls>,
+    /// Что отправить в одном пакете с командой STARTTLS.
+    pub inject: &'static str,
     /// Домен для XMPP.
     pub xmpp_host: Option<String>,
     /// HTTP-прокси с методом CONNECT.
@@ -71,14 +76,25 @@ impl Endpoint {
             port: addr.port(),
             sni: named.then(|| host.to_owned()),
             starttls: None,
+            inject: "",
             xmpp_host: None,
             proxy: None,
             connect_timeout: Duration::from_secs(5),
             read_timeout: Duration::from_secs(5),
-            permits: Arc::new(Semaphore::new(8)),
+            permits: Arc::new(Semaphore::new(PARALLEL as usize)),
             connects: Arc::default(),
             failures: Arc::default(),
         }
+    }
+
+    /// Та же цель, пока все остальные соединения с ней ждут. Нужна проверкам,
+    /// которые держат соединение подолгу: однопоточный сервер в это время
+    /// больше никому не отвечает, и соседние проверки приняли бы это за отказ.
+    pub async fn alone(&self) -> (Self, Option<OwnedSemaphorePermit>) {
+        let quiet = self.permits.clone().acquire_many_owned(PARALLEL).await.ok();
+        let mut ep = self.clone();
+        ep.permits = Arc::new(Semaphore::new(1));
+        (ep, quiet)
     }
 
     /// Имя, которое уходит в SNI.
@@ -143,7 +159,7 @@ impl Endpoint {
         if let Some(protocol) = self.starttls {
             let host = self.xmpp_host.as_deref().unwrap_or(&self.host);
             let wait = self.read_timeout.max(Duration::from_secs(10));
-            net::upgrade(&mut stream, protocol, host, wait)
+            net::upgrade_with(&mut stream, protocol, host, wait, self.inject)
                 .await
                 .map_err(|_| Fail::StartTls)?;
         }

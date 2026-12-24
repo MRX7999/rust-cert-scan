@@ -23,6 +23,37 @@ def bash(script: str) -> str:
     return subprocess.run(["bash", "-c", script], check=True, capture_output=True, text=True).stdout
 
 
+# Списки шифров из самого testssl.sh: имя у нас, функция и переменная.
+FUNCTION_LISTS = [
+    ("CERT_RSA_SIGN", "get_server_certificate", "a_rsa"),
+    ("CERT_RSA_KEY", "get_server_certificate", "e_rsa"),
+    ("CERT_DSS", "get_server_certificate", "a_dss"),
+    ("CERT_DH", "get_server_certificate", "a_dh"),
+    ("CERT_ECDH", "get_server_certificate", "a_ecdh"),
+    ("CERT_ECDSA", "get_server_certificate", "a_ecdsa"),
+    ("CERT_GOST", "get_server_certificate", "a_gost"),
+    ("EXTENSIONS_CBC", "determine_tls_extensions", "cbc_cipher_list_hex"),
+    ("SWEET32", "run_sweet32", "sweet32_ciphers_hex"),
+    ("POODLE", "run_ssl_poodle", "cbc_ciphers_hex"),
+    ("LOGJAM_DH", "run_logjam", "all_dh_ciphers"),
+    ("LUCKY13_1", "run_lucky13", "cbc_ciphers_hex1"),
+    ("LUCKY13_2", "run_lucky13", "cbc_ciphers_hex2"),
+    ("WINSHOCK_ARIA", "run_winshock", "aria_ciphers"),
+    ("WINSHOCK_CAMELLIA", "run_winshock", "camellia_ciphers"),
+    ("WINSHOCK_CHACHA_CCM", "run_winshock", "chacha_ccm_ciphers"),
+]
+
+
+def function_lists(etc: pathlib.Path) -> str:
+    text = (etc.parent / "testssl.sh").read_text()
+    rows = ""
+    for name, function, variable in FUNCTION_LISTS:
+        body = re.search(rf"^{function}\(\) ?\{{$(.*?)^\}}", text, re.M | re.S).group(1)
+        value = re.search(rf"^ *local (?:-r )?{variable}=[\"']([^\"']+)[\"']", body, re.M).group(1)
+        rows += f"{name} " + " ".join(re.findall(r"[0-9a-f]{4}", re.sub(r"[, ]", "", value).lower())) + "\n"
+    return rows
+
+
 def ciphers(etc: pathlib.Path) -> str:
     rows = ["# hex\topenssl\trfc\tproto\tkx\tau\tenc\tmac\texport"]
     for line in (etc / "cipher-mapping.txt").read_text().splitlines():
@@ -102,7 +133,7 @@ def main() -> int:
     etc = source / "etc"
     files = {
         "ciphers.tsv": ciphers(etc),
-        "cipher-lists.txt": lists(etc),
+        "cipher-lists.txt": lists(etc) + function_lists(etc),
         "key-shares.txt": key_shares(etc),
         "clients.tsv": clients(etc),
         "common-primes.tsv": primes(etc),

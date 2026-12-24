@@ -204,12 +204,13 @@ pub async fn run(ctx: &Ctx) -> Report {
             "No ciphers supporting Forward Secrecy offered",
         );
         r.grade.cap('B', "Forward Secrecy (FS) is not supported");
+        let _ = (ctx.curves.set(Vec::new()), ctx.dh.set(None));
         return r;
     }
     r.pr(Style::Good, " FS is offered (OK) ");
     r.fileout("FS", Sev::Ok, "offered");
     list(ctx, &mut r, &found);
-    let (curves, groups, schemes) = tokio::join!(
+    let (curves, (group, weak), schemes) = tokio::join!(
         curves(ctx, &offered, tls13),
         dh_group(ctx, &offered, tls13),
         signatures(ctx, &offered, tls13, tls12)
@@ -222,7 +223,8 @@ pub async fn run(ctx: &Ctx) -> Report {
             .map(|c| c.name)
             .collect(),
     );
-    if let Some(group) = groups {
+    let _ = ctx.dh.set(weak);
+    if let Some(group) = group {
         group.print(&mut r);
     }
     if tls12 {
@@ -452,8 +454,13 @@ impl DhGroup {
     }
 }
 
-/// Группы ffdhe или параметры DH, заданные сервером.
-async fn dh_group(ctx: &Ctx, offered: &[&Cipher], tls13: bool) -> Option<DhGroup> {
+/// Группы ffdhe или параметры DH, заданные сервером: первая — для этого
+/// раздела, вторая, только из TLS 1.2 и старше, — для проверки LOGJAM.
+async fn dh_group(
+    ctx: &Ctx,
+    offered: &[&Cipher],
+    tls13: bool,
+) -> (Option<DhGroup>, Option<DhGroup>) {
     let dhe: Vec<_> = offered.iter().copied().filter(|c| is_dhe(c)).collect();
     let list = codes(offered.iter().copied().filter(|c| is_dhe(c) || is_13(c)));
     let all: Vec<u16> = FFDHE.iter().map(|(code, _)| *code).collect();
@@ -502,14 +509,24 @@ async fn dh_group(ctx: &Ctx, offered: &[&Cipher], tls13: bool) -> Option<DhGroup
         .map(|(_, name)| *name)
         .collect();
     if names.is_empty() {
-        return custom
+        let own = custom
             .filter(|key| !key.prime.is_empty())
             .map(|key| DhGroup::from_prime(&key.prime));
+        return (own.clone(), own);
     }
-    Some(DhGroup {
-        name: names.join(" "),
-        bits: 0,
-    })
+    let weak = old
+        .first()
+        .and_then(|first| FFDHE.iter().find(|(code, _)| code == first));
+    (
+        Some(DhGroup {
+            name: names.join(" "),
+            bits: 0,
+        }),
+        weak.map(|(_, name)| DhGroup {
+            name: format!("RFC7919/{name}"),
+            bits: name.trim_start_matches("ffdhe").parse().unwrap_or(0),
+        }),
+    )
 }
 
 /// Алгоритмы подписи TLS 1.2 и TLS 1.3 в порядке предпочтения сервера.

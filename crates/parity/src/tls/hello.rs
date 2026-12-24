@@ -282,9 +282,16 @@ impl Hello {
         } else {
             vec![1, 0]
         });
-        if self.version > 0x0300 {
+        // В SSLv3 расширений нет. Исключение — подтверждение прежнего
+        // рукопожатия при пересогласовании (RFC 5746, 3.5).
+        if self.version > 0x0300 || !self.extras.is_empty() {
+            let list = if self.version > 0x0300 {
+                self.extensions()
+            } else {
+                self.extras.clone()
+            };
             let mut extensions = Vec::new();
-            for (kind, value) in self.extensions() {
+            for (kind, value) in list {
                 extensions.extend(kind.to_be_bytes());
                 extensions.extend(vec16(&value));
             }

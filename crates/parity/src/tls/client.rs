@@ -472,6 +472,9 @@ impl Client {
                     self.reply.warnings.push(code);
                 }
                 Event::ChangeCipher if self.reply.version >= 0x0304 || self.reply.retried => {}
+                // При пересогласовании сервер может дослать свои данные:
+                // почтовые серверы сразу присылают приветствие.
+                Event::Data(_) if self.wire.read.is_some() && self.reply.version < 0x0304 => {}
                 Event::Heartbeat(_) => {}
                 other => return Err(other),
             }

@@ -49,6 +49,12 @@ impl Cipher {
         self.since == Since::Ssl2
     }
 
+    /// Шифр ChaCha20.
+    #[must_use]
+    pub fn is_chacha(&self) -> bool {
+        self.rfc.contains("CHACHA20") || self.openssl.contains("CHACHA20")
+    }
+
     /// Двухбайтовый код набора SSLv3 и новее.
     #[must_use]
     pub fn short(&self) -> u16 {

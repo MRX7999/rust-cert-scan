@@ -436,15 +436,9 @@ const fn order_level(rating: u8) -> (Style, Sev) {
 /// Наборы одной версии в порядке предпочтения сервера
 /// (`cipher_pref_check`).
 async fn by_preference(ctx: &Ctx, r: &mut Report, proto: Proto) {
-    let found = ctx.found(proto).await;
-    let is_chacha = |c: &Cipher| c.rfc.contains("CHACHA20") || c.openssl.contains("CHACHA20");
-    // ChaCha20 идёт последним, чтобы не сработало правило «первым предложил
-    // клиент» у серверов с PRIORITIZE_CHACHA.
-    let (chacha, other): (Vec<_>, Vec<_>) = found.iter().partition(|f| is_chacha(f.cipher));
-    let left: Vec<_> = other.into_iter().chain(chacha).map(|f| f.cipher).collect();
-    let order = ctx.drain(proto, left).await;
-    let first = order.iter().position(|f| !is_chacha(f.cipher));
-    let next = first.and_then(|at| order.iter().skip(at).find(|f| is_chacha(f.cipher)));
+    let order = ctx.ordered(proto).await;
+    let first = order.iter().position(|f| !f.cipher.is_chacha());
+    let next = first.and_then(|at| order.iter().skip(at).find(|f| f.cipher.is_chacha()));
     let mut prioritized = None;
     if let (Some(at), Some(chacha)) = (first, next)
         && let Some(first) = order.get(at)
@@ -473,7 +467,7 @@ async fn by_preference(ctx: &Ctx, r: &mut Report, proto: Proto) {
         r.outln(" (server order)");
         r.fileout(id, Sev::Ok, "server");
     }
-    for found in &order {
+    for found in order {
         let row = Row {
             cipher: found.cipher,
             kx: found.kx(),
