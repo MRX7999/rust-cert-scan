@@ -25,18 +25,18 @@
 On a Mac with Apple Silicon:
 
 ```sh
-curl -fsSL https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-aarch64-apple-darwin.tar.gz | tar xz
-cd certscan-v0.2.0-aarch64-apple-darwin
+curl -fsSL https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-aarch64-apple-darwin.tar.gz | tar xz
+cd certscan-v0.3.0-aarch64-apple-darwin
 ./certscan example.com
 ```
 
-| Platform | Download v0.2.0 |
+| Platform | Download v0.3.0 |
 |---|---|
-| macOS | [Apple Silicon](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-aarch64-apple-darwin.tar.gz) · [Intel](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-x86_64-apple-darwin.tar.gz) |
-| Linux | [x86-64 static (musl)](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-x86_64-unknown-linux-musl.tar.gz) · [x86-64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-x86_64-unknown-linux-gnu.tar.gz) · [arm64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-aarch64-unknown-linux-gnu.tar.gz) |
-| Windows | [x86-64](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/certscan-v0.2.0-x86_64-pc-windows-msvc.zip) |
+| macOS | [Apple Silicon](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-aarch64-apple-darwin.tar.gz) · [Intel](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-apple-darwin.tar.gz) |
+| Linux | [x86-64 static (musl)](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-unknown-linux-musl.tar.gz) · [x86-64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-unknown-linux-gnu.tar.gz) · [arm64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-aarch64-unknown-linux-gnu.tar.gz) |
+| Windows | [x86-64](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-pc-windows-msvc.zip) |
 
-Checksums are in [SHA256SUMS](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.2.0/SHA256SUMS). The commands below assume `certscan` is on your PATH.
+Checksums are in [SHA256SUMS](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/SHA256SUMS). The commands below assume `certscan` is on your PATH.
 
 ```sh
 certscan example.com                         # domain, port 443

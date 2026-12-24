@@ -2,10 +2,10 @@
 
 ## Network behavior
 
-The 0.2.0 CLI works in two modes with one parser and one report format:
+The 0.3.0 CLI works in two modes with one parser and one report format:
 
 - **Files:** `--cert` and `--from-json` never open a connection, resolve a name, follow URLs from certificate extensions, or call an external OpenSSL executable. A name or IP is a comparison value or label, never a destination.
-- **Live targets:** a positional target (domain, IP, `host:port`, `https://` URL) is an explicit instruction to connect. The program resolves the name through the system resolver, opens one TCP connection per target, completes a TLS 1.2 or 1.3 handshake and records the certificate chain the endpoint presented. Nothing else is fetched: no HTTP request, no OCSP, no CRL, no URLs from extensions.
+- **Live targets:** a positional target (domain, IP, `host:port`, `https://` URL) is an explicit instruction to connect. The program resolves the name through the system resolver, opens TCP connections, completes a TLS handshake and records the certificate chain the endpoint presented. A default live scan also sends one `GET /` on that session, queries DNS for CAA, MX and TLSA when the target is a name, and sends a UDP QUIC version-negotiation probe. It does not retrieve OCSP or CRL over the network and does not follow URLs from certificate extensions. `--preset full` adds one ClientHello per cipher, capped at 48, and eight client-profile handshakes. `--starttls` speaks the named protocol before TLS.
 
 The live mode deliberately accepts any presented certificate — expired, self-signed or mismatched — so the chain is recorded as an **observation**, not a verdict. Because the handshake accepts the peer without validation, an active interceptor (MITM) positioned between certscan and the target can substitute its own chain, and the report cannot distinguish that from the endpoint's real chain. The parser does not validate signatures, issuer relationships, trusted roots or revocation. A matching SAN or a current date alone must not be used as a trust decision.
 

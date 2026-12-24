@@ -2,7 +2,7 @@
 
 > English status and repository guide: [README.md](README.md). This design record is maintained in Russian.
 
-Статус: это проектная архитектура по [PLAN.md](PLAN.md), а не перечень доступных команд. Версия 0.2.0 реализует локальную обработку сертификатов и сохранённых отчётов. Границы зафиксированы в D-23 [DECISIONS.md](DECISIONS.md), рабочие примеры приведены в [руководстве](README.md). Живые цели идут через планировщик `engine` и реестр `checks`: протоколы, категории шифров, forward secrecy, выводы, HTTP-заголовки, DNS CAA/MX/TLSA, QUIC version negotiation, OCSP/CRL/CT без внешних запросов. Перебор каждого шифра и симуляция 8 из 173 клиентов — только `--preset full`. STARTTLS — преамбула `--starttls`. Захват цепочки остаётся в `tls_session::capture` (D-24). Атакующие пробы не подключены.
+Статус: это проектная архитектура по [PLAN.md](PLAN.md), а не перечень доступных команд. Версия 0.3.0 реализует локальную обработку сертификатов и сохранённых отчётов. Границы зафиксированы в D-23 [DECISIONS.md](DECISIONS.md), рабочие примеры приведены в [руководстве](README.md). Живые цели идут через планировщик `engine` и реестр `checks`: протоколы, категории шифров, forward secrecy, выводы, HTTP-заголовки, DNS CAA/MX/TLSA, QUIC version negotiation, OCSP/CRL/CT без внешних запросов. Перебор каждого шифра и симуляция 8 из 173 клиентов — только `--preset full`. STARTTLS — преамбула `--starttls`. Захват цепочки остаётся в `tls_session::capture` (D-24). Атакующие пробы не подключены.
 Имя бинарника: `certscan`, префикс переменных окружения — `CERTSCAN_*` (решение D-02 в [DECISIONS.md](DECISIONS.md)).
 
 ## 0. Источники и границы сверки
