@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/visuals/banner.svg" alt="certscan: a host or certificate file goes in, a JSON report comes out" width="100%">
+  <img src="docs/visuals/banner.svg" alt="certscan: a host in, a testssl.sh-layout report out" width="100%">
 </p>
 
 <p align="center">
@@ -12,44 +12,17 @@
 </p>
 
 <p align="center">
-  <b>Give it a domain, an IP with a port, or a certificate file. Get JSON your testssl.sh readers can parse.</b><br>
-  <a href="#quick-start">Quick start</a> · <a href="#speed">Speed</a> · <a href="docs/README.md">User guide</a> · <a href="docs/output.md">JSON reference</a> · <a href="docs/samples/">Sample reports</a>
+  <b>Name a host. Get a testssl.sh 3.2.5 report, without the exploit probes.</b><br>
+  <a href="#quick-start">Quick start</a> · <a href="#what-it-checks">What it checks</a> · <a href="#certificate-report">Certificate report</a> · <a href="docs/README.md">User guide</a>
 </p>
 
 <p align="center">
-  <img src="docs/visuals/terminal.svg" alt="Findings for example.com: signature algorithm, key size, common name, SAN match, days left and expiry date" width="100%">
+  <img src="docs/visuals/terminal.svg" alt="Layout sample of analyzer findings. Not a captured scan of a public host." width="100%">
 </p>
 
+The published [v0.3.0](https://github.com/MRX7999/rust-cert-scan/releases/tag/v0.3.0) archive is the certificate scanner only. `certscan example.com` from that tarball writes the old certificate report. The analyzer described below is this tree: build it from source. It is not in the v0.3.0 download.
+
 ## Quick start
-
-On a Mac with Apple Silicon:
-
-```sh
-curl -fsSL https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-aarch64-apple-darwin.tar.gz | tar xz
-cd certscan-v0.3.0-aarch64-apple-darwin
-./certscan example.com
-```
-
-| Platform | Download v0.3.0 |
-|---|---|
-| macOS | [Apple Silicon](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-aarch64-apple-darwin.tar.gz) · [Intel](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-apple-darwin.tar.gz) |
-| Linux | [x86-64 static (musl)](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-unknown-linux-musl.tar.gz) · [x86-64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-unknown-linux-gnu.tar.gz) · [arm64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-aarch64-unknown-linux-gnu.tar.gz) |
-| Windows | [x86-64](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-pc-windows-msvc.zip) |
-
-Checksums are in [SHA256SUMS](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/SHA256SUMS). The commands below assume `certscan` is on your PATH.
-
-```sh
-certscan example.com                         # domain, port 443
-certscan 192.0.2.1:8443                      # IP and port
-certscan https://example.com --json-pretty   # URL, grouped JSON
-certscan example.com github.com --no-pem     # several targets in one report
-certscan --cert leaf.pem                     # local file, no network
-```
-
-<details>
-<summary><b>Build from source</b></summary>
-
-You need Rust 1.96 or newer.
 
 ```sh
 git clone https://github.com/MRX7999/rust-cert-scan.git
@@ -58,70 +31,108 @@ cargo build --release --locked -p cli
 ./target/release/certscan example.com
 ```
 
+| You want | Command |
+|---|---|
+| Analyzer, default sections | `certscan example.com` |
+| One section | `certscan -p example.com` |
+| testssl.sh JSON file | `certscan --jsonfile report.json example.com` |
+| Pretty JSON, CSV, HTML, log | `--jsonfile-pretty`, `--csvfile`, `--htmlfile`, `--logfile` |
+| Yesterday's certificate report | `certscan --active example.com` |
+| Local file, no socket | `certscan --cert leaf.pem` |
+
+`--cert`, `--from-json` and `--list-checks` stay on the certificate report even without `--active`. Heartbleed, CCS, Ticketbleed and ROBOT are not sent in either mode.
+
+<details>
+<summary><b>v0.3.0 downloads are the certificate scanner</b></summary>
+
+Those archives do not contain the analyzer. On that binary, `certscan example.com` is the certificate report, and `--active` does not exist.
+
+| Platform | Download v0.3.0 |
+|---|---|
+| macOS | [Apple Silicon](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-aarch64-apple-darwin.tar.gz) · [Intel](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-apple-darwin.tar.gz) |
+| Linux | [x86-64 static (musl)](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-unknown-linux-musl.tar.gz) · [x86-64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-unknown-linux-gnu.tar.gz) · [arm64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-aarch64-unknown-linux-gnu.tar.gz) |
+| Windows | [x86-64](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-pc-windows-msvc.zip) |
+
+Checksums are in [SHA256SUMS](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/SHA256SUMS). Download badges count release files, including checksums, not unique users.
+
 </details>
 
 ## How it works
 
-<p align="center"><img src="docs/visuals/workflow.svg" alt="Target, connect, handshake, inspect, report. Local files start at the inspect step." width="100%"></p>
+<p align="center"><img src="docs/visuals/workflow.svg" alt="Analyzer path: URI, resolve, probe, assess, write. --cert and --active never enter this path." width="100%"></p>
 
-certscan handles DNS, TCP and TLS itself. It does not start OpenSSL or need a CA bundle. An unreachable host is recorded in the report, and the other targets are still scanned.
+A host without `--active` is resolved, probed with the builtin TLS stack, and written in the testssl.sh file layout. There is no OpenSSL process. `--active` keeps the previous certificate scanner: DNS, one handshake, the presented chain, and the certscan JSON schema.
 
 ## What it checks
 
-| certscan reports | certscan does not do |
+<p align="center"><img src="docs/visuals/coverage.svg" alt="Analyzer coverage against testssl.sh 3.2.5 sections. Four exploit probes are not sent." width="100%"></p>
+
+The section names match testssl.sh 3.2.5. The findings do not. This is not a byte-identical scan, and a full network comparison against testssl.sh was not run for this page.
+
+| In the analyzer | Not in either mode |
 |---|---|
-| Expiry and start dates | Verify signatures or the chain of trust |
-| DNS name or IP match against the SAN | Check revocation |
-| Key type and size, signature algorithm, key usage | Audit ciphers and protocol versions |
-| Serial number, SHA-1 and SHA-256 fingerprints | Test for vulnerabilities |
-| Dates and fingerprints of the other presented certificates | Detect a substituted chain (MITM) |
+| Protocols, cipher lists, server preferences, forward secrecy | Heartbleed |
+| Server defaults, HTTP headers, cipher tests | CCS injection |
+| 14 vulnerability checks, client simulation, GREASE, rating | Ticketbleed, ROBOT |
 
-For the right-hand column, except for MITM detection, use [testssl.sh](https://github.com/testssl/testssl.sh). A `cert_trust` result of `OK` in certscan means only that the name matches.
+<details>
+<summary><b>Honest gaps</b></summary>
 
-### Expiry thresholds
+- No OpenSSL. Pretty JSON `version` is `3.2.5 layout, certscan <version>`. `openssl` is `none (certscan builtin TLS, no OpenSSL)`. `at` is `<hostname>:builtin`.
+- `--active` is the old certificate report. It does not enable the four probes.
+- A finished scan under one second is reported as `1s`, so it is not labeled "Scan interrupted". testssl.sh writes that warning when `SCAN_TIME` is 0.
+- Banner times and automatic file names use UTC, not local time.
+- Reverse DNS uses `getent hosts` when it is installed. Otherwise the field is empty. `--nodns none` writes `(instructed to skip DNS queries)`. `--nodns min` skips the reverse lookup.
+- `--mx` and `--ip=proxy` are refused. `--mtls` is parsed, but the client certificate is not loaded, so the run is refused.
+- `--parallel` is accepted. Targets from `--file` are still scanned one at a time. Checks inside one target already overlap.
+- Winshock does not read a port-80 banner for `Microsoft-HTTPAPI/2.0`.
+- HTML is the testssl.sh header and footer plus escaped terminal text, not the colored tee of a color run.
+- Grade caps and a few finding texts differ. The analyzer adds `rating_note`. `--ids-friendly` disables rating in both tools.
+- The analyzer exit code is not the sum of section codes. A written report returns 0, including when the host was down. DNS failure is 247.
+
+</details>
+
+## Output
+
+| You need | Flag |
+|---|---|
+| Terminal | default |
+| Flat JSON array | `--json`, `--jsonfile FILE`, `-oj FILE` |
+| Grouped JSON | `--json-pretty`, `--jsonfile-pretty FILE`, `-oJ FILE` |
+| CSV | `--csv`, `--csvfile FILE` |
+| HTML | `--html`, `--htmlfile FILE` |
+| Log | `--log`, `--logfile FILE` |
+
+Automatic names look like `<prefix><node>_p<port>-<UTC stamp>.<ext>`. A non-empty destination is fatal unless `--overwrite`. `--append` drops the header.
+
+<details>
+<summary><b>Analyzer exit codes</b></summary>
+
+| Code | Meaning |
+|---:|---|
+| 0 | Help, banner, or a report that was written. A down host still returns 0 after the report. |
+| 254 | Bad arguments, missing URI, `--mx`, `--ip=proxy`, or `--mtls` |
+| 253 | Output file could not be created, or it already exists without `--overwrite` |
+| 252 | `--file` could not be read or parsed |
+| 247 | DNS lookup failed |
+| 246 | Defined, not returned. A failed connect still finishes the report and returns 0. |
+| 244 | Runtime could not start |
+
+Certificate-report codes are in the next section. A flag that belongs only to that report, used without `--active`, exits 2 and tells you to add `--active`.
+
+</details>
+
+## Certificate report
 
 <p align="center"><img src="docs/visuals/expiry.svg" alt="Leaf certificates: high below 30 days, medium below 60. Let's Encrypt leaves: high below 15, medium below 30. Other chain certificates: high up to 20 days, medium up to 40." width="100%"></p>
 
-Leaf certificates issued for 10 days or less follow a separate rule: `HIGH` only in the last 24 hours, if they were issued for more than a day.
-
-## Speed
-
-<p align="center"><img src="docs/visuals/speed.svg" alt="Median local report time: certscan takes 3.76 to 4.13 ms, testssl.sh functions with OpenSSL take 77.80 to 316.72 ms" width="100%"></p>
-
-This compares reading local PEM files, extracting the serial number and two fingerprints, and writing JSON. The reference runs the original testssl.sh 3.2.5 functions in a local harness, not the full scanner. **It says nothing about the speed of a network scan.** certscan was timed as a file-only build, before live mode was added to the 0.2.0 release.
-
-<p align="center"><img src="docs/visuals/spread.svg" alt="All 168 measured launches on a logarithmic scale. The certscan and reference groups do not overlap." width="100%"></p>
-
-[Method and reproduction](docs/BENCHMARKS.md) · [Raw timings](benches/certificate/results/2026-12-22-darwin-arm64.json)
-
-## Output formats
-
-| You need | Option | Sample |
-|---|---|---|
-| Flat testssl.sh array | default, or `-oj FILE` | [flat](docs/samples/testssl-flat.json) |
-| testssl.sh JSON grouped by target | `--json-pretty`, or `-oJ FILE` | [grouped](docs/samples/testssl-pretty.json) |
-| Full record you can convert later | `--format json` | [native](docs/samples/certscan-1.0.json) · [schema](docs/schema/certscan-1.0.schema.json) |
-| One line per target | `--format ndjson-host` | [hosts](docs/samples/hosts.ndjson) |
-| One line per event | `--format ndjson-finding` | [events](docs/samples/findings.ndjson) |
-| Full live scan | `--preset full --format json` | [local fixture](docs/samples/full-scan-local.json) |
-
-The JSON structure matches testssl.sh. The wording of some findings can differ: see [what was compared](tests/compat/README.md).
-
-The full-scan sample is one local run on 2026-12-23 against `127.0.0.1`, not a public host. See [the JSON reference](docs/output.md#full-live-scan).
-
-Scan once, then convert without reconnecting:
+`certscan --active example.com` is the scanner from v0.3.0: expiry, SAN match, key type, serial, fingerprints. It does not verify the chain of trust, check revocation, or audit ciphers. A `cert_trust` result of `OK` means the name matches.
 
 ```sh
-certscan example.com --format json -o scan.json
+certscan --active example.com --format json
+certscan --active example.com --only cert.validity --fail-on MEDIUM
+certscan --cert leaf.pem --check-name api.example.test
 certscan --from-json scan.json -oJ grouped.json
-```
-
-## Use it in CI
-
-Fail the job when a certificate is close to expiry:
-
-```sh
-certscan example.com --only cert.validity --fail-on MEDIUM
 ```
 
 | Exit code | Meaning |
@@ -130,19 +141,39 @@ certscan example.com --only cert.validity --fail-on MEDIUM
 | 1 | A finding reached `--fail-on` |
 | 2 | Invalid arguments |
 | 3 | A target could not be reached or scanned |
+| 4 | Bad input |
+| 5 | Output file could not be written |
+| 130 | Interrupted |
 
-The [JSON reference](docs/output.md) lists the remaining codes. `certscan --list-checks` prints every field ID.
+The [JSON reference](docs/output.md) describes this schema. Samples live in [docs/samples](docs/samples/).
+
+## Speed
+
+<p align="center"><img src="docs/visuals/speed.svg" alt="Median local report time: certscan takes 3.76 to 4.13 ms, testssl.sh functions with OpenSSL take 77.80 to 316.72 ms" width="100%"></p>
+
+This compares reading local PEM files, extracting the serial and two fingerprints, and writing JSON. It does not measure the analyzer's network scan.
+
+<p align="center"><img src="docs/visuals/spread.svg" alt="All 168 measured launches on a logarithmic scale. The certscan and reference groups do not overlap." width="100%"></p>
+
+[Method](docs/BENCHMARKS.md) · [Raw timings](benches/certificate/results/2026-12-22-darwin-arm64.json)
 
 ## Under the hood
 
-<p align="center"><img src="docs/visuals/architecture.svg" alt="The cli crate passes live targets through engine, net and tls-session to x509-check, then output. Local files go straight to x509-check." width="100%"></p>
+<p align="center"><img src="docs/visuals/architecture.svg" alt="Two paths: the analyzer, or the certificate report behind --active." width="100%"></p>
 
 <p align="center"><img src="docs/visuals/sizes.svg" alt="Release archives range from 1.11 MB on Apple Silicon to 1.35 MB for Linux musl" width="100%"></p>
 
-<sub>The charts are generated by <code>node docs/visuals/generate.mjs</code>. Timing data comes from the raw benchmark file.</sub>
+The size chart is the v0.2.0 archives. The charts are generated by `node docs/visuals/generate.mjs`. Timing data comes from the raw benchmark file.
+
+<details>
+<summary><b>Where the comparison stands</b></summary>
+
+The 2026-12-22 audit in [docs/TESTSSL-PARITY.md](docs/TESTSSL-PARITY.md) was not re-run for this branch. It describes what was missing then. The analyzer status on this branch is the table above, not a new audit.
+
+</details>
 
 ## Contributing and license
 
-See [Contributing](CONTRIBUTING.md) for the build checks and [Security](SECURITY.md) for private reports. Download badges count release files, including checksums, not unique users.
+See [Contributing](CONTRIBUTING.md) for the build checks and [Security](SECURITY.md) for private reports.
 
 [GPL-2.0-only](LICENSE). Derived from [testssl.sh](https://github.com/testssl/testssl.sh): [data sources](crates/tls-data/data/SOURCES.md), [copyright notice](crates/tls-data/data/testssl/NOTICE.md).

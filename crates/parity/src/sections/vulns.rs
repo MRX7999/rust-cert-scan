@@ -1,7 +1,8 @@
 //! Известные уязвимости (`Testing vulnerabilities`).
 //!
-//! Heartbleed, CCS, Ticketbleed и ROBOT здесь не проверяются: им нужен
-//! эксплойт, поэтому они остаются в режиме `--active`.
+//! Heartbleed, CCS, Ticketbleed и ROBOT здесь не проверяются: certscan
+//! эти пробы не отправляет. `--active` — это прежний отчёт по сертификату,
+//! а не эти четыре проверки.
 
 use std::time::Duration;
 

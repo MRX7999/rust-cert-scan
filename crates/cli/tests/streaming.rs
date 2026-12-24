@@ -194,7 +194,15 @@ fn first_target_reaches_the_pipe_while_the_second_is_held() {
     for format in FORMATS {
         let server = held();
         let second = format!("127.0.0.1:{}", server.port);
-        let mut child = spawn(&[REFUSED, &second, "--format", format, "--timeout", "60"]);
+        let mut child = spawn(&[
+            "--active",
+            REFUSED,
+            &second,
+            "--format",
+            format,
+            "--timeout",
+            "60",
+        ]);
         let rx = reader(&mut child);
         let mut buf = Vec::new();
         read_until(&rx, &mut buf, |b| first_target(format, b));
@@ -242,7 +250,15 @@ fn sigint_after_the_first_target_closes_the_stream_with_exit_130() {
     for format in FORMATS {
         let server = held();
         let second = format!("127.0.0.1:{}", server.port);
-        let mut child = spawn(&[REFUSED, &second, "--format", format, "--timeout", "60"]);
+        let mut child = spawn(&[
+            "--active",
+            REFUSED,
+            &second,
+            "--format",
+            format,
+            "--timeout",
+            "60",
+        ]);
         let rx = reader(&mut child);
         let mut buf = Vec::new();
         read_until(&rx, &mut buf, |b| first_target(format, b));
@@ -333,6 +349,7 @@ fn sigint_publishes_a_closed_file_with_the_emitted_targets() {
         let server = held();
         let second = format!("127.0.0.1:{}", server.port);
         let mut child = spawn(&[
+            "--active",
             REFUSED,
             &second,
             "--format",

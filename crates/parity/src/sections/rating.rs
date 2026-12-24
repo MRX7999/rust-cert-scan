@@ -88,11 +88,11 @@ pub fn run(ctx: &Ctx, mut grade: Grade) -> Report {
     if !ctx.opts.ids_friendly {
         let skipped = OFFENSIVE.join(", ");
         r.bold(" Not part of the grade        ");
-        r.outln(format!("{skipped}: use --active"));
+        r.outln(format!("{skipped}: not sent"));
         r.fileout(
             "rating_note",
             Sev::Info,
-            format!("{skipped} are not part of this grade: use --active"),
+            format!("{skipped} are not part of this grade: those probes are not sent"),
         );
     }
     r

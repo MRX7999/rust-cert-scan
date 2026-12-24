@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-<title>certscan: certificate in, JSON out</title>
+<title>certscan: a host in, a testssl.sh-layout report out</title>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1020"/><stop offset="1" stop-color="#0c2027"/></linearGradient></defs>
 <rect x="0" y="0" width="1200" height="380" rx="18" fill="url(#bg)" />
 <path d="M40 0L40 380" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
@@ -42,10 +42,10 @@
 <path d="M0 360L1200 360" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.025"/>
 <rect x="56" y="58" width="38" height="4" rx="2" fill="#4fd1c5" />
 <text x="56" y="96" font-size="19" fill="#a9afbd" font-weight="600" text-anchor="start" xml:space="preserve">CERTSCAN</text>
-<text x="54" y="168" font-size="58" fill="#f2f4f8" font-weight="800" text-anchor="start" xml:space="preserve">Certificate in.</text>
-<text x="54" y="234" font-size="58" fill="#4fd1c5" font-weight="800" text-anchor="start" xml:space="preserve">JSON out.</text>
-<text x="56" y="282" font-size="21" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">Name a host or open a file. One Rust binary.</text>
-<text x="56" y="326" font-size="18" fill="#7f8696" font-weight="400" text-anchor="start" xml:space="preserve">testssl.sh-compatible reports</text>
+<text x="54" y="168" font-size="58" fill="#f2f4f8" font-weight="800" text-anchor="start" xml:space="preserve">Host in.</text>
+<text x="54" y="234" font-size="58" fill="#4fd1c5" font-weight="800" text-anchor="start" xml:space="preserve">Report out.</text>
+<text x="56" y="282" font-size="21" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">testssl.sh 3.2.5 layout. No exploit probes.</text>
+<text x="56" y="326" font-size="18" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">Certificate reports stay behind --active</text>
 <path d="M786 108C820 108 820 188 856 188" stroke="#ff9f43" stroke-width="2" fill="none"/>
 <rect x="606" y="82" width="180" height="52" rx="12" fill="#17181d" stroke="#ff9f43" stroke-width="2"/>
 <text x="696" y="114" font-size="17" fill="#f2f4f8" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">example.com</text>

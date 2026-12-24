@@ -277,6 +277,50 @@ pub enum Section {
     Rating,
 }
 
+impl Section {
+    /// Имя массива в «красивом» JSON testssl.sh.
+    #[must_use]
+    pub const fn json_name(self) -> &'static str {
+        match self {
+            Self::ClientProblem => "clientProblem",
+            Self::Pretest => "pretest",
+            Self::SingleCipher => "singleCipher",
+            Self::Protocols => "protocols",
+            Self::Grease => "grease",
+            Self::Ciphers => "ciphers",
+            Self::ServerPreferences => "serverPreferences",
+            Self::Fs => "fs",
+            Self::ServerDefaults => "serverDefaults",
+            Self::HeaderResponse => "headerResponse",
+            Self::Vulnerabilities => "vulnerabilities",
+            Self::CipherTests => "cipherTests",
+            Self::BrowserSimulations => "browserSimulations",
+            Self::Rating => "rating",
+        }
+    }
+
+    /// Строка открытия массива, как `fileout_json_section`.
+    #[must_use]
+    pub const fn pretty_header(self) -> &'static str {
+        match self {
+            Self::Pretest => "                    \"pretest\"           : [",
+            Self::SingleCipher => "                    \"singleCipher\"      : [",
+            Self::Protocols => "                    \"protocols\"         : [",
+            Self::Grease => "                    \"grease\"            : [",
+            Self::Ciphers => "                    \"ciphers\"           : [",
+            Self::ServerPreferences => "                    \"serverPreferences\" : [",
+            Self::Fs => "                    \"fs\"                : [",
+            Self::ServerDefaults => "                    \"serverDefaults\"    : [",
+            Self::HeaderResponse => "                    \"headerResponse\"    : [",
+            Self::Vulnerabilities => "                    \"vulnerabilities\"   : [",
+            Self::CipherTests => "                    \"cipherTests\"       : [",
+            Self::BrowserSimulations => "                    \"browserSimulations\": [",
+            Self::Rating => "                    \"rating\"            : [",
+            Self::ClientProblem => "          \"clientProblem\" : [",
+        }
+    }
+}
+
 /// Одна находка: строка JSON или CSV.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Finding {

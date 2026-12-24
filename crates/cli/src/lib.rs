@@ -448,7 +448,96 @@ fn execute(options: &Options) -> io::Result<u8> {
 }
 
 /// Исполнение команды после разбора аргументов. Ошибки записи не маскируются кодом 0.
+///
+/// Хост без `--active` идёт в анализатор testssl.sh. `--active` оставляет
+/// прежний отчёт по сертификату. `--cert`, `--from-json` и `--list-checks`
+/// тоже остаются на нём: им сеть анализатора не нужна.
 pub fn run(args: impl IntoIterator<Item = OsString>) -> u8 {
+    let args: Vec<OsString> = args.into_iter().collect();
+    if args.iter().any(|arg| arg == "--active") {
+        let rest = args
+            .into_iter()
+            .filter(|arg| arg != "--active")
+            .collect::<Vec<_>>();
+        return run_legacy(rest);
+    }
+    if is_help_only(&args) {
+        println!("{}", parity::run::help());
+        return 0;
+    }
+    if is_certificate_mode(&args) || is_version_only(&args) {
+        return run_legacy(args);
+    }
+    if let Some(flag) = legacy_only_flag(&args) {
+        eprintln!(
+            "certscan: {flag} belongs to the certificate report. Add --active to keep that report."
+        );
+        return 2;
+    }
+    let mut strings = Vec::with_capacity(args.len());
+    for arg in &args {
+        match arg.to_str() {
+            Some(text) => strings.push(text.to_owned()),
+            None => {
+                eprintln!("certscan: arguments must be UTF-8");
+                return 2;
+            }
+        }
+    }
+    parity::run::execute(&strings, VERSION)
+}
+
+fn is_help_only(args: &[OsString]) -> bool {
+    matches!(
+        args.first().and_then(|arg| arg.to_str()),
+        Some("-h" | "--help" | "help")
+    ) && args.len() == 1
+}
+
+fn is_version_only(args: &[OsString]) -> bool {
+    matches!(
+        args.first().and_then(|arg| arg.to_str()),
+        Some("-V" | "--version" | "version")
+    ) && args.len() == 1
+}
+
+fn is_certificate_mode(args: &[OsString]) -> bool {
+    args.iter().any(|arg| {
+        matches!(
+            arg.to_str(),
+            Some("--cert" | "--from-json" | "--list-checks")
+        )
+    })
+}
+
+fn legacy_only_flag(args: &[OsString]) -> Option<&str> {
+    const FLAGS: &[&str] = &[
+        "--format",
+        "--preset",
+        "--only",
+        "--fail-on",
+        "--no-pem",
+        "--check-name",
+        "--at",
+        "--timeout",
+        "--pretty",
+        "--compact",
+        "--host",
+        "--port",
+        "--output",
+        "-o",
+    ];
+    for arg in args {
+        let text = arg.to_str()?;
+        let name = text.split('=').next().unwrap_or(text);
+        if FLAGS.contains(&name) {
+            return Some(name);
+        }
+    }
+    None
+}
+
+fn run_legacy(args: impl IntoIterator<Item = OsString>) -> u8 {
     let result = match classify(args) {
         Ok(Command::Version) => writeln!(io::stdout().lock(), "certscan {VERSION}").map(|_| 0),
         Ok(Command::Help) => {

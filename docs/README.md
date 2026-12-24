@@ -1,12 +1,16 @@
 # Using certscan
 
-certscan 0.2.0 answers three questions about a certificate — which certificate is this, when is it valid, and does a given DNS name or IP appear in its Subject Alternative Names (SAN)? The input can be a local PEM or DER file, or a live endpoint whose presented chain should be captured. It produces a report even when the answer is “expired” or “name mismatch”. Use the exit code to decide whether to proceed.
+Two commands share one binary.
+
+A host without `--active` is the testssl.sh 3.2.5 analyzer: protocols, ciphers, headers, 14 vulnerability checks, client simulation, GREASE and a rating. Heartbleed, CCS, Ticketbleed and ROBOT are not sent. The published v0.3.0 archive does not contain this path. Build from source. See the [README](../README.md#what-it-checks) for the gaps, including the ones that are not byte-identical to testssl.sh.
+
+`--active`, `--cert`, `--from-json` and `--list-checks` stay on the certificate report: which certificate is this, when is it valid, and does a given name appear in its SAN. That report does not verify the chain of trust.
 
 [Quick start](../README.md#quick-start) · [Output reference](output.md) · [Offline comparison](BENCHMARKS.md) · [Security](../SECURITY.md)
 
 ## Get a working binary
 
-From a checkout containing 0.2.0, use Rust 1.96 or newer. The lockfile pins the dependency versions. On the first build Cargo may need to download dependencies. The installed program needs no OpenSSL, CA bundle, Bash or Node.js. File-only commands need no network connection; live targets connect to the endpoints you name.
+From this checkout, use Rust 1.96 or newer. The lockfile pins the dependency versions. On the first build Cargo may need to download dependencies. The installed program needs no OpenSSL, CA bundle, Bash or Node.js. `--cert` needs no network. A host, with or without `--active`, connects to the endpoint you name. The published v0.3.0 archive is the certificate scanner only.
 
 ```sh
 cargo build --release --locked -p cli
@@ -16,13 +20,37 @@ cargo build --release --locked -p cli
 
 Use `target\release\certscan.exe` on Windows. The remaining commands assume the binary is on your PATH. In a binary archive, use `./certscan` from the extracted directory or `.\certscan.exe` in PowerShell.
 
-When downloading from [GitHub Releases](https://github.com/MRX7999/rust-cert-scan/releases), choose **0.2.0 or newer** for these commands. The older v0.1.0 archives only print help and version information. Compare the archive with the published checksum before extracting it. For example, from a directory containing just a macOS archive and its matching sidecar:
+A [GitHub Release](https://github.com/MRX7999/rust-cert-scan/releases) archive of v0.3.0 runs the certificate commands below, not the analyzer. v0.1.0 only prints help and version. Compare the archive with the published checksum before extracting it. For example, from a directory containing just a macOS archive and its matching sidecar:
 
 ```sh
 shasum -a 256 -c ./*.sha256
 ```
 
 On Linux use `sha256sum -c ./*.sha256`. In PowerShell, compare `Get-FileHash -Algorithm SHA256 .\*.zip` with the digest in the matching `.sha256`. A digest confirms file integrity, not the publisher's identity.
+
+## Run the analyzer
+
+The URI comes last. A name, an IP, `host:port`, `[ipv6]:port` or an `https://` URL are accepted.
+
+```sh
+certscan example.com
+certscan -p -s example.com:8443
+certscan --jsonfile report.json --csvfile report.csv example.com
+certscan --nodns min --severity LOW example.com
+```
+
+| Flag | Effect |
+|---|---|
+| `-p -s -P -f -S -h -U -c -g -9` | One section, or the full set with `-9` |
+| `-e -E -x CIPHER` | Each cipher, per protocol, or one cipher |
+| `-t PROTO` | STARTTLS. Protocols include smtp, imap, ftp, xmpp, postgres, mysql |
+| `--jsonfile` `--csvfile` `--htmlfile` `--logfile` | testssl.sh file layouts |
+| `--connect-timeout N` `--openssl-timeout N` | Connect and read timeouts, in seconds |
+| `--ip ADDR` `--nodns min\|none` | Pin an address, or skip reverse DNS |
+
+`--mx` and `--ip=proxy` are refused. `--mtls` is parsed and then refused, because the client certificate is not loaded. `--parallel` does not scan `--file` targets concurrently.
+
+A written report exits 0, even if the host was down. DNS failure is 247. Bad arguments are 254. An existing output file is 253 unless `--overwrite`. These are not the certificate-report codes below.
 
 ## Read certificates
 
@@ -53,6 +81,8 @@ The program treats the first block as the leaf. Additional blocks stay in the or
 
 ## Scan a live endpoint
 
+These commands are the certificate report. They need `--active`. Without it, the same host is the analyzer, and `--format`, `--timeout`, `--check-name` and `--fail-on` are rejected.
+
 Give certscan a target and it does the rest itself: it resolves the name, opens a TCP connection, completes the TLS handshake and reports the certificate chain the endpoint presented — leaf first, in the order received. No separate OpenSSL, no CA bundle.
 
 | Target | Interpretation |
@@ -65,16 +95,16 @@ Give certscan a target and it does the rest itself: it resolves the name, opens 
 
 ```sh
 # One page of facts about the live chain.
-certscan example.com --json-pretty
+certscan --active example.com --json-pretty
 
 # Several targets in one report; the exit code reflects every target.
-certscan example.com github.com:443 93.184.216.34 --no-pem
+certscan --active example.com github.com:443 93.184.216.34 --no-pem
 
 # Name the checked identity explicitly; otherwise it defaults to the target itself.
-certscan example.com --check-name www.example.com --only cert_trust
+certscan --active example.com --check-name www.example.com --only cert_trust
 
 # Slower networks or busy endpoints.
-certscan 192.0.2.1:9443 --timeout 30 --format json
+certscan --active 192.0.2.1:9443 --timeout 30 --format json
 ```
 
 A recorded `--preset full` document, taken from a local listener rather than a public host, is in the [JSON reference](output.md#full-live-scan).
@@ -175,9 +205,9 @@ flowchart LR
   D --> G["Native JSON or NDJSON"]
 ```
 
-The CLI validates all inputs before writing. It holds the bounded batch in memory and serializes to a buffered writer. NDJSON describes the framing, not a promise that an incomplete batch is recoverable. In this version the default CLI depends on `x509-check` and `output`, not on the workspace's connection engine.
+The diagram is the certificate report. The analyzer is a separate path: `parity` resolves the host, runs the sections, and writes testssl.sh files. The certificate CLI validates inputs before writing, holds the bounded batch in memory and serializes to a buffered writer. NDJSON describes the framing, not a promise that an incomplete batch is recoverable.
 
-The source tree also includes the [parser notes](../crates/x509-check/README.md), [compatibility fixtures](../tests/compat/README.md), [development guide](../CONTRIBUTING.md) and the broader [architecture](ARCHITECTURE.md), [plan](PLAN.md) and [decision log](DECISIONS.md) in Russian. Design documents describe future work as well as what ships. The [JSON reference](output.md) describes the current binary.
+The source tree also includes the [parser notes](../crates/x509-check/README.md), [compatibility fixtures](../tests/compat/README.md), [development guide](../CONTRIBUTING.md) and the broader [architecture](ARCHITECTURE.md), [plan](PLAN.md) and [decision log](DECISIONS.md) in Russian. Design documents describe future work as well as what ships. The [JSON reference](output.md) describes the certificate report, not the analyzer fileout.
 
 ## Build targets
 
