@@ -97,6 +97,45 @@ impl Style {
         }
     }
 
+    /// Стиль качества шифра от 1 до 7 (`pr_cipher_quality`).
+    #[must_use]
+    pub const fn quality(quality: u8) -> Self {
+        match quality {
+            1 => Self::Critical,
+            2 => Self::High,
+            3 => Self::Medium,
+            4 => Self::Low,
+            6 => Self::Good,
+            7 => Self::Best,
+            _ => Self::Plain,
+        }
+    }
+
+    /// Стиль длины группы DH (`pr_dh_quality`).
+    #[must_use]
+    pub const fn dh(bits: u32) -> Self {
+        match bits {
+            0..=600 => Self::Critical,
+            601..=800 => Self::High,
+            801..=1280 => Self::Medium,
+            1281..=2047 => Self::Plain,
+            _ => Self::Good,
+        }
+    }
+
+    /// Стиль длины кривой (`pr_ecdh_quality`).
+    #[must_use]
+    pub const fn ecdh(bits: u32) -> Self {
+        match bits {
+            0..=80 => Self::Critical,
+            81..=108 => Self::High,
+            109..=163 => Self::Medium,
+            164..=193 => Self::Low,
+            194..=224 => Self::Plain,
+            _ => Self::Good,
+        }
+    }
+
     fn ansi(self, color: u8, colorblind: bool) -> Option<&'static str> {
         if color == 0 {
             return None;
@@ -245,6 +284,62 @@ pub struct Finding {
     pub section: Section,
 }
 
+/// Вклад раздела в итоговую оценку (`set_grade_*`, `set_*_str_score`).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Grade {
+    /// Ограничения оценки: буква и причина.
+    pub caps: Vec<(char, String)>,
+    /// Предупреждения, из-за которых `A+` превращается в `A-`.
+    pub warnings: Vec<String>,
+    /// Наименьший балл за обмен ключами.
+    pub key: Option<u32>,
+    /// Длины ключей предложенных шифров.
+    pub ciphers: Vec<u32>,
+}
+
+impl Grade {
+    /// Ограничивает оценку (`set_grade_cap`).
+    pub fn cap(&mut self, grade: char, reason: impl Into<String>) {
+        self.caps.push((grade, reason.into()));
+    }
+
+    /// Добавляет предупреждение (`set_grade_warning`).
+    pub fn warn(&mut self, reason: &str) {
+        self.warnings.push(reason.to_owned());
+    }
+
+    /// Учитывает стойкость ключа (`set_key_str_score`).
+    pub fn key_strength(&mut self, kind: &str, size: u32) {
+        let score = match kind {
+            "EC" | "EdDSA" => match size {
+                0..=109 => 20,
+                110..=122 => 40,
+                123..=162 => 80,
+                163..=224 => 90,
+                _ => 100,
+            },
+            "RSA" | "DSA" | "DH" => match size {
+                0..=511 => 20,
+                512..=1023 => 40,
+                1024..=2047 => 80,
+                2048..=4095 => 90,
+                _ => 100,
+            },
+            "ML-DSA" if size < 4032 => 90,
+            _ => 100,
+        };
+        self.key = Some(self.key.map_or(score, |old| old.min(score)));
+    }
+
+    /// Учитывает длину ключа шифра (`set_ciph_str_score`).
+    pub fn cipher_strength(&mut self, bits: u32) {
+        self.ciphers.push(bits);
+        if bits < 112 {
+            self.cap('F', "Using cipher suites weaker than 112 bits");
+        }
+    }
+}
+
 /// Накопитель отчёта по одной цели.
 #[derive(Clone, Debug)]
 pub struct Report {
@@ -255,6 +350,8 @@ pub struct Report {
     section: Section,
     /// Ширина терминала для переносов (`TERM_WIDTH`).
     pub width: usize,
+    /// Вклад в итоговую оценку.
+    pub grade: Grade,
 }
 
 impl Default for Report {
@@ -273,12 +370,21 @@ impl Report {
             findings: Vec::new(),
             section: Section::ClientProblem,
             width,
+            grade: Grade::default(),
         }
     }
 
     /// Открывает раздел «красивого» JSON (`fileout_section_header`).
     pub fn section(&mut self, section: Section) {
         self.section = section;
+    }
+
+    /// Относит все находки к одному разделу «красивого» JSON.
+    pub fn assign(&mut self, section: Section) {
+        self.section = section;
+        for finding in &mut self.findings {
+            finding.section = section;
+        }
     }
 
     /// Печатает текст без стиля.
@@ -372,6 +478,10 @@ impl Report {
     pub fn append(&mut self, other: Self) {
         self.spans.extend(other.spans);
         self.findings.extend(other.findings);
+        self.grade.caps.extend(other.grade.caps);
+        self.grade.warnings.extend(other.grade.warnings);
+        self.grade.ciphers.extend(other.grade.ciphers);
+        self.grade.key = self.grade.key.into_iter().chain(other.grade.key).min();
     }
 
     /// Текст с переносом по словам (`out_row_aligned_max_width`).

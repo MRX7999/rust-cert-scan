@@ -4,6 +4,8 @@
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
+use crate::report::Sev;
+
 /// Протокол, которым открывается набор шифров.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[allow(missing_docs)]
@@ -45,6 +47,88 @@ impl Cipher {
     #[must_use]
     pub fn is_ssl2(&self) -> bool {
         self.since == Since::Ssl2
+    }
+
+    /// Двухбайтовый код набора SSLv3 и новее.
+    #[must_use]
+    pub fn short(&self) -> u16 {
+        u16::try_from(self.code).unwrap_or(0)
+    }
+
+    /// Можно ли предлагать набор в этой версии протокола: так testssl.sh
+    /// отбирает наборы для перебора по протоколам.
+    #[must_use]
+    pub fn fits(&self, version: u16) -> bool {
+        match version {
+            0x0304 => self.since == Since::Tls13,
+            0x0303 => !matches!(self.since, Since::Ssl2 | Since::Tls13),
+            _ => {
+                !matches!(self.since, Since::Ssl2 | Since::Tls13)
+                    && !self.rfc.contains("SHA256")
+                    && !self.rfc.contains("SHA384")
+                    && !self.rfc.ends_with("_CCM")
+                    && !self.rfc.ends_with("_CCM_8")
+            }
+        }
+    }
+
+    /// Имя для отчёта: OpenSSL или RFC, смотря что просили; если нужного
+    /// нет, другое.
+    #[must_use]
+    pub fn name(&self, rfc: bool) -> &'static str {
+        match (rfc, self.openssl, self.rfc) {
+            (true, name, "-") | (false, "-", name) | (true, _, name) | (false, name, _) => name,
+        }
+    }
+
+    /// Качество набора от 1 (критично) до 7 (лучший): `get_cipher_quality`.
+    #[must_use]
+    pub fn quality(&self) -> u8 {
+        let name = if self.rfc == "-" {
+            self.openssl
+        } else {
+            self.rfc
+        };
+        let has = |parts: &[&str]| parts.iter().any(|part| name.contains(part));
+        if has(&["NULL", "EXP", "_DES40_", "anon"]) || name.starts_with("TLS_SHA") {
+            1
+        } else if has(&["RC4", "RC2"]) || name.ends_with("MD5") || name.ends_with("MD5_1") {
+            2
+        } else if name.contains("_DES_") {
+            if name.contains("EDE3") { 3 } else { 2 }
+        } else if has(&["CBC3", "3DES", "IDEA"]) {
+            3
+        } else if has(&["CBC", "GOST"]) {
+            4
+        } else if ["TLS_RSA_", "TLS_DH_", "TLS_ECDH_", "TLS_PSK_WITH_"]
+            .iter()
+            .any(|start| name.starts_with(start))
+        {
+            6
+        } else if has(&["GCM", "CCM", "CHACHA20"]) {
+            7
+        } else {
+            5
+        }
+    }
+
+    /// Уровень находки о наборе (`get_cipher_quality_severity`). Наборы без
+    /// имени OpenSSL testssl.sh оценивает как LOW: ищет их по прочерку и
+    /// попадает на первый такой набор, ARIA-CBC.
+    #[must_use]
+    pub fn severity(&self) -> Sev {
+        match if self.openssl == "-" {
+            4
+        } else {
+            self.quality()
+        } {
+            1 => Sev::Critical,
+            2 => Sev::High,
+            3 => Sev::Medium,
+            4 => Sev::Low,
+            5 => Sev::Info,
+            _ => Sev::Ok,
+        }
     }
 
     /// Код, как его печатает testssl.sh: `xc030`, `x9f`, `x0700c0`.
@@ -141,6 +225,27 @@ pub fn cipher(code: u16) -> Option<&'static Cipher> {
 #[must_use]
 pub fn ssl2_cipher(code: u32) -> Option<&'static Cipher> {
     CIPHERS.iter().find(|c| c.is_ssl2() && c.code == code)
+}
+
+/// Набор SSLv3 и новее по имени OpenSSL.
+#[must_use]
+pub fn by_openssl(name: &str) -> Option<&'static Cipher> {
+    CIPHERS.iter().find(|c| !c.is_ssl2() && c.openssl == name)
+}
+
+/// Коды из записи testssl.sh: `"c0,30, 00,9f"`.
+#[must_use]
+pub fn codes(text: &str) -> Vec<u16> {
+    let digits: Vec<u16> = text
+        .chars()
+        .filter_map(|c| c.to_digit(16))
+        .filter_map(|d| d.try_into().ok())
+        .collect();
+    let (codes, _) = digits.as_chunks::<4>();
+    codes
+        .iter()
+        .map(|d| d.iter().fold(0, |acc, d| acc << 4 | d))
+        .collect()
 }
 
 /// Имя набора для отчёта: OpenSSL, а если его нет, то RFC, иначе код.

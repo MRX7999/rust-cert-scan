@@ -38,10 +38,15 @@ def ciphers(etc: pathlib.Path) -> str:
 def lists(etc: pathlib.Path) -> str:
     names = "TLS13_CIPHER TLS12_CIPHER TLS12_CIPHER_2ND_TRY TLS12_CIPHER_3RD_TRY TLS_CIPHER"
     out = bash(f'. "{etc}/tls_data.txt"; for n in {names}; do echo "$n" ${{!n}}; done')
-    return "".join(
+    rows = "".join(
         line.split()[0] + " " + " ".join(re.findall(r"[0-9a-f]{4}", "".join(line.split()[1:]).replace(",", "").lower())) + "\n"
         for line in out.splitlines()
     )
+    # Набор по умолчанию у OpenSSL из поставки testssl.sh: с ним она открывает
+    # соединения, в которых порядок наборов выбирает сервер.
+    default = bash(f'OPENSSL_CONF=/dev/null "{etc.parent}/bin/openssl.Linux.x86_64" ciphers -V DEFAULT')
+    codes = re.findall(r"^\s*0x([0-9A-F]{2}),0x([0-9A-F]{2}) ", default, re.M)
+    return rows + "OPENSSL_DEFAULT " + " ".join((a + b).lower() for a, b in codes) + "\n"
 
 
 def key_shares(etc: pathlib.Path) -> str:

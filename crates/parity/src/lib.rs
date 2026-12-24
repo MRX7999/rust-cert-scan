@@ -4,6 +4,11 @@
 //! testssl.sh. Наступательные проверки (Heartbleed, CCS, Ticketbleed, ROBOT)
 //! не отправляются: эталон для сравнения — `testssl.sh --ids-friendly`.
 
+pub mod ctx;
 pub mod data;
+pub mod opts;
 pub mod report;
+pub mod scan;
+pub mod sections;
 pub mod tls;
+pub mod x509;

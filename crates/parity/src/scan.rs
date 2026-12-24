@@ -1,0 +1,65 @@
+//! Порядок разделов (`lets_roll`): проверки идут параллельно, отчёт
+//! собирается в порядке testssl.sh.
+
+use std::pin::Pin;
+
+use crate::ctx::{Ctx, join_all, size_limit};
+use crate::opts::Check;
+use crate::report::{Report, Section};
+use crate::sections::{ciphers, fs, protocols};
+
+type Part<'a> = Pin<Box<dyn Future<Output = Report> + Send + 'a>>;
+
+/// Прогоняет все включённые проверки.
+pub async fn sections(ctx: &Ctx) -> Report {
+    let mut parts: Vec<(Section, Part<'_>)> = Vec::new();
+    if let Some(pattern) = &ctx.opts.single_cipher {
+        parts.push((
+            Section::SingleCipher,
+            Box::pin(ciphers::matching(ctx, pattern)),
+        ));
+    } else {
+        let on = |check| ctx.opts.runs(check);
+        parts.push((Section::Pretest, Box::pin(async { size_limit(ctx) })));
+        if on(Check::Protocols) {
+            parts.push((
+                Section::Protocols,
+                Box::pin(async { protocols::versions(ctx) }),
+            ));
+            parts.push((Section::Protocols, Box::pin(protocols::negotiation(ctx))));
+        }
+        if on(Check::CipherLists) {
+            parts.push((Section::Ciphers, Box::pin(ciphers::categories(ctx))));
+        }
+        if on(Check::ServerPreference) {
+            parts.push((
+                Section::ServerPreferences,
+                Box::pin(ciphers::preference(ctx)),
+            ));
+        }
+        if on(Check::Fs) {
+            parts.push((Section::Fs, Box::pin(fs::run(ctx))));
+        }
+        parts.push((Section::Vulnerabilities, Box::pin(async { blank() })));
+        if on(Check::AllCiphers) {
+            parts.push((Section::CipherTests, Box::pin(ciphers::each(ctx))));
+        }
+        if on(Check::CipherPerProto) {
+            parts.push((Section::CipherTests, Box::pin(ciphers::per_protocol(ctx))));
+        }
+    }
+    let (kinds, tasks): (Vec<_>, Vec<_>) = parts.into_iter().unzip();
+    let mut all = Report::default();
+    for (kind, mut part) in kinds.into_iter().zip(join_all(tasks).await) {
+        part.assign(kind);
+        all.append(part);
+    }
+    all
+}
+
+/// Пустая строка после раздела уязвимостей.
+fn blank() -> Report {
+    let mut r = Report::default();
+    r.out("\n");
+    r
+}

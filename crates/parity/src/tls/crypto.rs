@@ -320,6 +320,7 @@ pub struct Protector {
     mac_key: Vec<u8>,
     seq: u64,
     rc4: Option<Rc4>,
+    aad: bool,
 }
 
 impl Protector {
@@ -335,12 +336,14 @@ impl Protector {
             mac_key,
             seq: 0,
             rc4,
+            aad: true,
         }
     }
 
-    /// Состояние для TLS 1.3 из секрета направления.
+    /// Состояние для TLS 1.3 из секрета направления. `aad` выключается для
+    /// черновиков до 25-го: там заголовок записи не проверялся.
     #[must_use]
-    pub fn tls13(suite: Suite, secret: &[u8]) -> Self {
+    pub fn tls13(suite: Suite, secret: &[u8], aad: bool) -> Self {
         let (key_len, iv_len) = match suite.bulk {
             Bulk::Integrity => (suite.hash.size(), suite.hash.size()),
             _ => (suite.key, 12),
@@ -355,6 +358,7 @@ impl Protector {
             mac_key: Vec::new(),
             seq: 0,
             rc4: None,
+            aad,
         }
     }
 
@@ -457,7 +461,9 @@ impl Protector {
                 _ => 16,
             };
             let len = u16::try_from(inner.len() + tag).ok()?.to_be_bytes();
-            let out = self.aead_seal(&self.nonce_xor(), &[0x17, 3, 3, len[0], len[1]], &inner)?;
+            let header = [0x17, 3, 3, len[0], len[1]];
+            let header = if self.aad { &header[..] } else { &[] };
+            let out = self.aead_seal(&self.nonce_xor(), header, &inner)?;
             self.seq += 1;
             return Some((0x17, out));
         } else {
@@ -508,11 +514,9 @@ impl Protector {
     pub fn open(&mut self, kind: u8, version: [u8; 2], body: &[u8]) -> Option<(u8, Vec<u8>)> {
         if self.version == 0x0304 {
             let len = u16::try_from(body.len()).ok()?.to_be_bytes();
-            let mut plain = self.aead_open(
-                &self.nonce_xor(),
-                &[kind, version[0], version[1], len[0], len[1]],
-                body,
-            )?;
+            let header = [kind, version[0], version[1], len[0], len[1]];
+            let header = if self.aad { &header[..] } else { &[] };
+            let mut plain = self.aead_open(&self.nonce_xor(), header, body)?;
             self.seq += 1;
             while plain.last() == Some(&0) {
                 plain.pop();
@@ -1287,7 +1291,7 @@ mod tests {
             for version in [0x0300, 0x0301, 0x0302, 0x0303] {
                 let make = || {
                     if suite.kx == Kx::Tls13 {
-                        Protector::tls13(suite, &[3; 32])
+                        Protector::tls13(suite, &[3; 32], true)
                     } else {
                         let explicit = version >= 0x0302;
                         Protector::legacy(

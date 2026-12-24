@@ -329,7 +329,7 @@ fn load_registry(manifest_dir: &Path, spec: &RegistrySpec) -> Result<Registry, S
         }
         let note = parts.next().unwrap_or("").trim();
 
-        let recommended = match recommended_col.map(&field) {
+        let recommended = match recommended_col.map(field) {
             None | Some("") => "Unspecified",
             Some("Y") => "Yes",
             Some("N") => "No",
