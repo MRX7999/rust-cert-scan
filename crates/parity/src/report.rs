@@ -140,6 +140,8 @@ impl Style {
         }
     }
 
+    /// Код без `ESC[` и `m`. Пустой код означает, что testssl.sh без цвета
+    /// печатает текст как есть, но сброс после него всё равно ставит.
     fn ansi(self, color: u8, colorblind: bool) -> Option<&'static str> {
         if color == 0 {
             return None;
@@ -185,8 +187,8 @@ impl Style {
             Self::Italic => "3",
             Self::Strike => "9",
             Self::Reverse => "7",
-            Self::ReverseBold => "7;1",
-            Self::Headline => "1;4",
+            Self::ReverseBold => "7m\u{1b}[1",
+            Self::Headline => "1m\u{1b}[4",
             Self::Blue
             | Self::LiteCyan
             | Self::Cyan
@@ -195,7 +197,7 @@ impl Style {
             | Self::Low
             | Self::Medium
             | Self::Digit
-            | Self::Token => return None,
+            | Self::Token => "",
         })
     }
 
@@ -415,6 +417,7 @@ impl Report {
             return;
         }
         if self.spans.len() > self.printed
+            && style == Style::Plain
             && let Some(last) = self.spans.last_mut()
             && last.style == style
         {
@@ -601,6 +604,9 @@ pub fn to_ansi(spans: &[Span], paint: Paint) -> String {
     let mut out = String::new();
     for span in spans {
         match span.style.ansi(paint.color, paint.colorblind) {
+            Some("") => {
+                let _ = write!(out, "{}\u{1b}[m", span.text);
+            }
             Some(code) => {
                 let _ = write!(out, "\u{1b}[{code}m{}\u{1b}[m", span.text);
             }

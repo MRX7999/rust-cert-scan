@@ -1,6 +1,10 @@
 //! Категории шифров, порядок предпочтений сервера и перебор отдельных
 //! наборов (`-s`, `-P`, `-e`, `-E`, `-x`).
 
+use std::sync::atomic::Ordering;
+
+use net::Starttls;
+
 use crate::ctx::{Ctx, Proto, join_all};
 use crate::data::{self, Cipher};
 use crate::opts::{Check, Mapping};
@@ -102,6 +106,10 @@ const CATEGORIES: [Category; 8] = [
     },
 ];
 
+/// Сколько редких шифров в конце списка OBSOLETED пропускается, если сервер
+/// не переносит больше 128 шифров.
+const RARE: usize = 8;
+
 /// Раздел о категориях шифров (`run_cipherlists`).
 pub async fn categories(ctx: &Ctx) -> Report {
     let mut r = Report::default();
@@ -109,8 +117,13 @@ pub async fn categories(ctx: &Ctx) -> Report {
     r.headline(" Testing cipher categories ");
     r.out("\n\n");
     let offered = join_all(CATEGORIES.iter().map(|category| category.offered(ctx))).await;
+    let broken = ctx.foreign.load(Ordering::Relaxed);
     for (category, offered) in CATEGORIES.iter().zip(offered) {
-        category.print(&mut r, offered);
+        if broken && !offered {
+            category.inconclusive(&mut r, ctx.ep.starttls);
+        } else {
+            category.print(&mut r, offered);
+        }
     }
     r.out("\n");
     r
@@ -118,7 +131,10 @@ pub async fn categories(ctx: &Ctx) -> Report {
 
 impl Category {
     async fn offered(&self, ctx: &Ctx) -> bool {
-        let codes = data::codes(self.codes);
+        let mut codes = data::codes(self.codes);
+        if ctx.facts.size_limit_bug && self.id == "OBSOLETED" {
+            codes.truncate(codes.len().saturating_sub(RARE));
+        }
         for proto in ctx.facts.offered() {
             if ctx.accepts(proto, &codes).await {
                 return true;
@@ -129,6 +145,29 @@ impl Category {
             .ciphers()
             .iter()
             .any(|code| self.ssl2.contains(code))
+    }
+
+    /// Сервер выбирает шифры, которых ему не предлагали: отказ ничего не
+    /// значит.
+    fn inconclusive(&self, r: &mut Report, starttls: Option<Starttls>) {
+        let reason = if starttls == Some(Starttls::Mysql) {
+            " due to MySQL Community Edition (yaSSL) bug"
+        } else {
+            ""
+        };
+        r.bold(format!("{}  ", self.title));
+        r.prln(
+            Style::Warning,
+            format!("SERVER_ERROR: test inconclusive{reason}."),
+        );
+        r.fileout_cve(
+            format!("cipherlist_{}", self.id),
+            Sev::Warn,
+            format!("SERVER_ERROR, test inconclusive{reason}."),
+            "",
+            self.cwe,
+            "",
+        );
     }
 
     fn print(&self, r: &mut Report, offered: bool) {

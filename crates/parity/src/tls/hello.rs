@@ -390,6 +390,32 @@ pub fn with_sni(raw: &[u8], sni: Option<&str>) -> Option<Vec<u8>> {
     )
 }
 
+/// Сообщение ClientHello, равносильное записанному в формате SSLv2.
+#[must_use]
+pub fn from_ssl2(raw: &[u8]) -> Option<Vec<u8>> {
+    let mut input = Reader::new(raw);
+    input.take(3)?;
+    let version = input.take(2)?.to_vec();
+    let sizes = [input.u16()?, input.u16()?, input.u16()?].map(usize::from);
+    let ciphers: Vec<u8> = input
+        .take(sizes[0])?
+        .as_chunks::<3>()
+        .0
+        .iter()
+        .filter_map(|spec| spec.strip_prefix(&[0]))
+        .flatten()
+        .copied()
+        .collect();
+    input.take(sizes[1])?;
+    let challenge = input.take(sizes[2])?;
+    let mut random = vec![0; 32_usize.checked_sub(challenge.len())?];
+    random.extend(challenge);
+    Some(message(
+        1,
+        &[version, random, vec![0], vec16(&ciphers), vec![1, 0]].concat(),
+    ))
+}
+
 /// ClientHello после HelloRetryRequest: новый ключ и cookie в конце.
 #[must_use]
 pub fn retried(raw: &[u8], share: Option<&[u8]>, cookie: Option<&[u8]>) -> Option<Vec<u8>> {
@@ -547,6 +573,21 @@ mod tests {
             list.vec16().unwrap();
         }
         kinds
+    }
+
+    #[test]
+    fn ssl2_hello_is_translated() {
+        let raw = [
+            &[0x80, 0x1f, 1, 3, 0, 0, 6, 0, 0, 0, 16][..],
+            &[0, 0, 4, 1, 0, 0x80],
+            &[7; 16],
+        ]
+        .concat();
+        let hello = from_ssl2(&raw).unwrap();
+        assert_eq!(hello[..6], [1, 0, 0, 41, 3, 0]);
+        assert_eq!(hello[6..38], [[0; 16], [7; 16]].concat());
+        assert_eq!(hello[38..], [0, 0, 2, 0, 4, 1, 0]);
+        assert_eq!(from_ssl2(&raw[..20]), None);
     }
 
     #[test]

@@ -6,6 +6,7 @@
 use std::collections::HashMap;
 use std::future::poll_fn;
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::task::Poll;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -333,6 +334,8 @@ pub struct Ctx {
     pub service: String,
     /// Сертификат клиента.
     pub identity: Option<Identity>,
+    /// На перебор шифров сервер ответил шифром, которого ему не предлагали.
+    pub(crate) foreign: AtomicBool,
     http: OnceCell<Option<Http>>,
     pub(crate) survey: OnceCell<Survey>,
     cache: Mutex<HashMap<(u16, Vec<u16>), Cached>>,
@@ -375,6 +378,7 @@ impl Ctx {
             facts,
             service: String::new(),
             identity,
+            foreign: AtomicBool::new(false),
             http: OnceCell::new(),
             survey: OnceCell::new(),
             cache: Mutex::default(),
@@ -418,9 +422,12 @@ impl Ctx {
                 .clone()
         };
         let hello = self.hello(version, ciphers);
-        cell.get_or_init(|| attempt(&self.ep, &hello, Depth::Key))
+        let answer = cell
+            .get_or_init(|| attempt(&self.ep, &hello, Depth::Key))
             .await
-            .clone()
+            .clone();
+        self.foreign.fetch_or(answer.foreign, Ordering::Relaxed);
+        answer
     }
 
     /// Наборы, которые сервер принимает по заданной версии, в порядке
@@ -486,6 +493,7 @@ impl Ctx {
             list.push(0x00ff);
             let hello = self.hello(proto.version(), &list);
             let answer = attempt(&self.ep, &hello, Depth::Key).await;
+            self.foreign.fetch_or(answer.foreign, Ordering::Relaxed);
             let Some(reply) = answer.reply.filter(|_| answer.code == 0) else {
                 break;
             };

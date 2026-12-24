@@ -2,7 +2,9 @@
 //! передачей данных, возобновлением сессии и пересогласованием.
 
 use super::crypto::{self, Hash, Kx, Protector, Share, Suite};
-use super::hello::{Hello, Reader, ext, message, pairs, record, retried, u16s, vec8, vec16};
+use super::hello::{
+    Hello, Reader, ext, from_ssl2, message, pairs, record, retried, u16s, vec8, vec16,
+};
 use super::wire::{Endpoint, Event, Fail, Wire};
 use crate::data;
 
@@ -141,6 +143,9 @@ pub struct Attempt {
     pub detected: String,
     /// Ответ сервера.
     pub reply: Option<Reply>,
+    /// Сервер выбрал шифр, которого ему не предлагали
+    /// (`BAD_SERVER_HELLO_CIPHER`).
+    pub foreign: bool,
 }
 
 impl Attempt {
@@ -156,14 +161,16 @@ pub type Refused = Box<(Fail, Reply)>;
 
 /// Проба с разбором результата в коды testssl.sh.
 pub async fn attempt(endpoint: &Endpoint, hello: &Hello, depth: Depth) -> Attempt {
-    let (code, detected, reply) = match probe(endpoint, hello, depth).await {
+    let result = probe(endpoint, hello, depth).await;
+    let foreign = matches!(result, Err(Fail::Foreign));
+    let (code, detected, reply) = match result {
         Ok(reply) => {
             let code = if reply.version == hello.version { 0 } else { 2 };
             (code, format!("{:04x}", reply.version), Some(reply))
         }
         Err(Fail::Connect) => (6, String::new(), None),
         Err(Fail::StartTls) => (3, String::new(), None),
-        Err(Fail::Malformed) => (1, "reply malformed".to_owned(), None),
+        Err(Fail::Malformed | Fail::Foreign) => (1, "reply malformed".to_owned(), None),
         Err(Fail::Alert(_)) => (1, "reply contained no ServerHello".to_owned(), None),
         Err(Fail::Closed | Fail::Timeout) => (1, "closed TCP connection ".to_owned(), None),
     };
@@ -171,6 +178,7 @@ pub async fn attempt(endpoint: &Endpoint, hello: &Hello, depth: Depth) -> Attemp
         code,
         detected,
         reply,
+        foreign,
     }
 }
 
@@ -432,7 +440,11 @@ impl Client {
     }
 
     fn on(wire: Wire, raw: &[u8], shares: Vec<Share>) -> Self {
-        let hello = raw.get(5..).unwrap_or_default().to_vec();
+        let hello = match raw.first() {
+            Some(0x16) => raw.get(5..).map(<[u8]>::to_vec),
+            _ => from_ssl2(raw),
+        }
+        .unwrap_or_default();
         let offered = pairs(hello.get(4..6).unwrap_or_default())
             .first()
             .copied()
@@ -591,9 +603,13 @@ impl Client {
             Some((ciphers, versions))
         })();
         let (ciphers, versions) = parsed.ok_or(Fail::Malformed)?;
-        let known = ciphers.contains(&self.reply.cipher)
-            && versions.is_none_or(|list| list.contains(&self.reply.raw_version));
-        if known { Ok(()) } else { Err(Fail::Malformed) }
+        if !ciphers.contains(&self.reply.cipher) {
+            Err(Fail::Foreign)
+        } else if versions.is_some_and(|list| !list.contains(&self.reply.raw_version)) {
+            Err(Fail::Malformed)
+        } else {
+            Ok(())
+        }
     }
 
     /// Разбирает ServerHello; `Some(false)` означает HelloRetryRequest.

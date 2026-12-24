@@ -6,7 +6,9 @@ use std::pin::Pin;
 use crate::ctx::{Ctx, join_all, size_limit};
 use crate::opts::{Check, VULNERABILITIES};
 use crate::report::{Report, Section};
-use crate::sections::{ciphers, defaults, fs, headers, protocols, vulns};
+use crate::sections::{
+    ciphers, defaults, fs, grease, headers, protocols, rating, simulation, vulns,
+};
 
 type Part<'a> = Pin<Box<dyn Future<Output = Report> + Send + 'a>>;
 
@@ -27,6 +29,9 @@ pub async fn sections(ctx: &Ctx) -> Report {
                 Box::pin(async { protocols::versions(ctx) }),
             ));
             parts.push((Section::Protocols, Box::pin(protocols::negotiation(ctx))));
+        }
+        if on(Check::Grease) {
+            parts.push((Section::Grease, Box::pin(grease::run(ctx))));
         }
         if on(Check::CipherLists) {
             parts.push((Section::Ciphers, Box::pin(ciphers::categories(ctx))));
@@ -56,11 +61,19 @@ pub async fn sections(ctx: &Ctx) -> Report {
         if on(Check::CipherPerProto) {
             parts.push((Section::CipherTests, Box::pin(ciphers::per_protocol(ctx))));
         }
+        if on(Check::ClientSimulation) {
+            parts.push((Section::BrowserSimulations, Box::pin(simulation::run(ctx))));
+        }
     }
     let (kinds, tasks): (Vec<_>, Vec<_>) = parts.into_iter().unzip();
     let mut all = Report::default();
     for (kind, mut part) in kinds.into_iter().zip(join_all(tasks).await) {
         part.assign(kind);
+        all.append(part);
+    }
+    if ctx.opts.runs(Check::Rating) && ctx.opts.single_cipher.is_none() {
+        let mut part = rating::run(ctx, all.grade.clone());
+        part.assign(Section::Rating);
         all.append(part);
     }
     all

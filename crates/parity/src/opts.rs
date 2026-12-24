@@ -208,6 +208,8 @@ pub struct Options {
     pub show_each: bool,
     /// `--assume-http`.
     pub assume_http: bool,
+    /// Симулировать и устаревших клиентов (переменная `ALL_CLIENTS`).
+    pub all_clients: bool,
     /// `--sneaky`.
     pub sneaky: bool,
     /// `--user-agent`.
@@ -274,6 +276,7 @@ impl Default for Options {
             wide: false,
             show_each: false,
             assume_http: false,
+            all_clients: false,
             sneaky: false,
             user_agent: None,
             quiet: false,
