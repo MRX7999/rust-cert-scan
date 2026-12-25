@@ -8,7 +8,7 @@ On `main`, a host without `--active` runs the analyzer. `--active` is the certif
 
 The analyzer writes the testssl.sh 3.2.5 section names and file layouts (flat JSON, pretty JSON, CSV, HTML header and footer, log header). It does not claim byte-identical findings. On [three local servers](ANALYZER-COMPARISON.md), 485 of 526 testssl.sh findings were identical, 26 had different text, 15 were missing, and none had a different severity. That run is a first part of P5-07, not its completion: vulnerable servers, STARTTLS, SSLv2 and SSLv3 were not compared. Known differences, including UTC times, no OpenSSL, a 1-second floor so a finished scan is not labeled interrupted, refused `--mx` / `--ip=proxy` / `--mtls`, and an exit code that is not the sum of section codes, are listed in the [README](../README.md#what-it-checks).
 
-The published v0.3.0 release archive is the certificate scanner only.
+The analyzer ships from v0.4.0. The v0.3.0 archive is the certificate scanner only.
 
 ## Audit of 2026-12-22
 

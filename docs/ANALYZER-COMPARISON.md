@@ -47,7 +47,7 @@ certscan adds one finding, `rating_note`. It says that the four probes are not p
 
 | Finding | Server | testssl.sh | certscan | Explanation |
 |---|---|---|---|---|
-| `cert` | all | PEM with line breaks | PEM with a literal `\n` | **certscan defect.** The JSON escapes the backslash twice. Replace `\n` with a line break before parsing the PEM |
+| `cert` | all | PEM with line breaks | PEM with a literal `\n` | **certscan defect in this build, fixed in 0.4.0.** The JSON escaped the backslash twice |
 | `HTTP_headerTime` | all | server clock | server clock | The scans ran at different moments |
 | `TLS_extensions` | `modern`, `legacy` | no `supported_groups` | includes `supported_groups/#10` | certscan lists one more extension |
 | `sessionresumption_ID` | `modern`, `legacy` | `supported` | `not supported` | The answer depends on the TLS version. A separate `openssl s_client -no_ticket` check of the `legacy` configuration resumed over TLS 1.3 and did not resume over TLS 1.2 |
