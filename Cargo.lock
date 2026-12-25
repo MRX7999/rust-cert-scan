@@ -130,7 +130,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "checks"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "net",
  "output",
@@ -191,7 +191,7 @@ checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 
 [[package]]
 name = "cli"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "checks",
  "clap",
@@ -334,7 +334,7 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
 name = "engine"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "checks",
  "net",
@@ -587,7 +587,7 @@ dependencies = [
 
 [[package]]
 name = "net"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "tls-probe",
  "tokio",
@@ -654,7 +654,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "output"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "schemars",
  "serde",
@@ -664,7 +664,7 @@ dependencies = [
 
 [[package]]
 name = "parity"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "aes",
  "des",
@@ -1107,11 +1107,11 @@ dependencies = [
 
 [[package]]
 name = "tls-data"
-version = "0.3.0"
+version = "0.4.0"
 
 [[package]]
 name = "tls-probe"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "bytes",
  "tls-data",
@@ -1119,7 +1119,7 @@ dependencies = [
 
 [[package]]
 name = "tls-session"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "rcgen",
  "rustls",
@@ -1329,7 +1329,7 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 
 [[package]]
 name = "x509-check"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "data-encoding",
  "rustls-pki-types",
@@ -1359,7 +1359,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "output",
  "schemars",

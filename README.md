@@ -20,9 +20,20 @@
   <img src="docs/visuals/terminal.svg" alt="Selected certscan findings from the recorded run against a local TLS server: TLS 1.2 and 1.3 offered, grade A+" width="100%">
 </p>
 
-The published [v0.3.0](https://github.com/MRX7999/rust-cert-scan/releases/tag/v0.3.0) archive is the certificate scanner only. `certscan example.com` from that tarball writes the old certificate report. The analyzer described below is this tree: build it from source. It is not in the v0.3.0 download.
+**v0.4.0 changes the default.** `certscan example.com` now runs the analyzer. The certificate report from v0.3.0 needs `--active`, so add that flag to existing scripts.
 
 ## Quick start
+
+| Platform | Download v0.4.0 |
+|---|---|
+| macOS | [Apple Silicon](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.4.0/certscan-v0.4.0-aarch64-apple-darwin.tar.gz) · [Intel](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.4.0/certscan-v0.4.0-x86_64-apple-darwin.tar.gz) |
+| Linux | [x86-64 static (musl)](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.4.0/certscan-v0.4.0-x86_64-unknown-linux-musl.tar.gz) · [x86-64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.4.0/certscan-v0.4.0-x86_64-unknown-linux-gnu.tar.gz) · [arm64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.4.0/certscan-v0.4.0-aarch64-unknown-linux-gnu.tar.gz) |
+| Windows | [x86-64](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.4.0/certscan-v0.4.0-x86_64-pc-windows-msvc.zip) |
+
+Checksums are in [SHA256SUMS](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.4.0/SHA256SUMS). Unpack the archive and run `./certscan example.com`.
+
+<details>
+<summary><b>Build from source</b></summary>
 
 ```sh
 git clone https://github.com/MRX7999/rust-cert-scan.git
@@ -31,31 +42,20 @@ cargo build --release --locked -p cli
 ./target/release/certscan example.com
 ```
 
+</details>
+
 | You want | Command |
 |---|---|
 | Analyzer, default sections | `certscan example.com` |
 | One section | `certscan -p example.com` |
 | testssl.sh JSON file | `certscan --jsonfile report.json example.com` |
 | Pretty JSON, CSV, HTML, log | `--jsonfile-pretty`, `--csvfile`, `--htmlfile`, `--logfile` |
-| Yesterday's certificate report | `certscan --active example.com` |
+| Certificate report, the v0.3.0 default | `certscan --active example.com` |
 | Local file, no socket | `certscan --cert leaf.pem` |
 
 `--cert`, `--from-json` and `--list-checks` stay on the certificate report even without `--active`. Heartbleed, CCS, Ticketbleed and ROBOT are not sent in either mode.
 
-<details>
-<summary><b>v0.3.0 downloads are the certificate scanner</b></summary>
-
-Those archives do not contain the analyzer. On that binary, `certscan example.com` is the certificate report, and `--active` does not exist.
-
-| Platform | Download v0.3.0 |
-|---|---|
-| macOS | [Apple Silicon](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-aarch64-apple-darwin.tar.gz) · [Intel](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-apple-darwin.tar.gz) |
-| Linux | [x86-64 static (musl)](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-unknown-linux-musl.tar.gz) · [x86-64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-unknown-linux-gnu.tar.gz) · [arm64 glibc](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-aarch64-unknown-linux-gnu.tar.gz) |
-| Windows | [x86-64](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/certscan-v0.3.0-x86_64-pc-windows-msvc.zip) |
-
-Checksums are in [SHA256SUMS](https://github.com/MRX7999/rust-cert-scan/releases/download/v0.3.0/SHA256SUMS). Download badges count release files, including checksums, not unique users.
-
-</details>
+Download badges count release files, including checksums, not unique users.
 
 ## How it works
 
@@ -85,7 +85,6 @@ The section names match testssl.sh 3.2.5. Most findings do too, but the reports 
 - Reverse DNS uses `getent hosts` when it is installed. Otherwise the field is empty. `--nodns none` writes `(instructed to skip DNS queries)`. `--nodns min` skips the reverse lookup.
 - `--mx` and `--ip=proxy` are refused. `--mtls` is parsed, but the client certificate is not loaded, so the run is refused.
 - `--parallel` is accepted. Targets from `--file` are still scanned one at a time. Checks inside one target already overlap.
-- The `cert` finding in JSON holds a literal `\n` where testssl.sh has a line break. Replace it before you parse the PEM.
 - Winshock does not read a port-80 banner for `Microsoft-HTTPAPI/2.0`.
 - HTML is the testssl.sh header and footer plus escaped terminal text, not the colored tee of a color run.
 - Grade caps and a few finding texts differ. The analyzer adds `rating_note`. `--ids-friendly` disables rating in both tools.

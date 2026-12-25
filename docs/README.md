@@ -2,7 +2,7 @@
 
 Two commands share one binary.
 
-A host without `--active` is the testssl.sh 3.2.5 analyzer: protocols, ciphers, headers, 14 vulnerability checks, client simulation, GREASE and a rating. Heartbleed, CCS, Ticketbleed and ROBOT are not sent. The published v0.3.0 archive does not contain this path. Build from source. See the [README](../README.md#what-it-checks) for the gaps, including the ones that are not byte-identical to testssl.sh.
+A host without `--active` is the testssl.sh 3.2.5 analyzer: protocols, ciphers, headers, 14 vulnerability checks, client simulation, GREASE and a rating. Heartbleed, CCS, Ticketbleed and ROBOT are not sent. It is available from v0.4.0. See the [README](../README.md#what-it-checks) for the gaps, including the ones that are not byte-identical to testssl.sh.
 
 `--active`, `--cert`, `--from-json` and `--list-checks` stay on the certificate report: which certificate is this, when is it valid, and does a given name appear in its SAN. That report does not verify the chain of trust.
 
@@ -10,7 +10,7 @@ A host without `--active` is the testssl.sh 3.2.5 analyzer: protocols, ciphers, 
 
 ## Get a working binary
 
-From this checkout, use Rust 1.96 or newer. The lockfile pins the dependency versions. On the first build Cargo may need to download dependencies. The installed program needs no OpenSSL, CA bundle, Bash or Node.js. `--cert` needs no network. A host, with or without `--active`, connects to the endpoint you name. The published v0.3.0 archive is the certificate scanner only.
+Download an archive from [GitHub Releases](https://github.com/MRX7999/rust-cert-scan/releases/latest), or build from this checkout. To build, use Rust 1.96 or newer. The lockfile pins the dependency versions. On the first build Cargo may need to download dependencies. The installed program needs no OpenSSL, CA bundle, Bash or Node.js. `--cert` needs no network. A host, with or without `--active`, connects to the endpoint you name.
 
 ```sh
 cargo build --release --locked -p cli
@@ -20,7 +20,7 @@ cargo build --release --locked -p cli
 
 Use `target\release\certscan.exe` on Windows. The remaining commands assume the binary is on your PATH. In a binary archive, use `./certscan` from the extracted directory or `.\certscan.exe` in PowerShell.
 
-A [GitHub Release](https://github.com/MRX7999/rust-cert-scan/releases) archive of v0.3.0 runs the certificate commands below, not the analyzer. v0.1.0 only prints help and version. Compare the archive with the published checksum before extracting it. For example, from a directory containing just a macOS archive and its matching sidecar:
+The analyzer needs v0.4.0 or newer. v0.3.0 runs only the certificate report and has no `--active` flag. v0.1.0 only prints help and version. Compare the archive with the published checksum before extracting it. For example, from a directory containing just a macOS archive and its matching sidecar:
 
 ```sh
 shasum -a 256 -c ./*.sha256

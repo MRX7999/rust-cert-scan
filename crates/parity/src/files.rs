@@ -560,7 +560,12 @@ fn csv_row(
     out.push('\n');
 }
 
+/// Строка JSON. В PEM переводы строк записаны как `\n` ещё в находке, testssl.sh
+/// отдаёт их в JSON без второго экранирования.
 fn escape(text: &str) -> String {
+    if text.starts_with("-----BEGIN ") {
+        return text.replace('"', "\\\"");
+    }
     let mut out = String::with_capacity(text.len());
     for c in text.chars() {
         match c {
@@ -639,6 +644,17 @@ mod tests {
         assert!(text.contains("\"finding\"      : \"3\""));
         assert!(text.ends_with("]\n"));
         assert!(!text.contains("\"cve\""));
+    }
+
+    #[test]
+    fn pem_line_breaks_are_not_escaped_twice() {
+        let pem = "-----BEGIN CERTIFICATE-----\\nMIIB\\n-----END CERTIFICATE-----";
+        assert_eq!(escape(pem), pem);
+        assert_eq!(escape("a\\nb"), "a\\\\nb");
+        let (meta, mut bundle) = sample();
+        let cert = finding("cert", Sev::Info, pem, Section::ServerDefaults);
+        bundle.problems.push(cert);
+        assert!(flat_json(&meta, &bundle).contains(pem));
     }
 
     #[test]
