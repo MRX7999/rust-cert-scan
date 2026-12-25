@@ -6,7 +6,7 @@ A host without `--active` is the testssl.sh 3.2.5 analyzer: protocols, ciphers, 
 
 `--active`, `--cert`, `--from-json` and `--list-checks` stay on the certificate report: which certificate is this, when is it valid, and does a given name appear in its SAN. That report does not verify the chain of trust.
 
-[Quick start](../README.md#quick-start) · [Output reference](output.md) · [Offline comparison](BENCHMARKS.md) · [Security](../SECURITY.md)
+[Quick start](../README.md#quick-start) · [Output reference](output.md) · [Analyzer comparison](ANALYZER-COMPARISON.md) · [Offline comparison](BENCHMARKS.md) · [Security](../SECURITY.md)
 
 ## Get a working binary
 

@@ -10,6 +10,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 const bench = JSON.parse(readFileSync(
   join(here, "../../benches/certificate/results/2026-12-22-darwin-arm64.json"), "utf8"));
 
+// Прогон анализатора и настоящего testssl.sh на локальных серверах.
+const live = JSON.parse(readFileSync(
+  join(here, "../../benches/analyzer/results/2026-12-25-darwin-arm64.json"), "utf8"));
+
 // Размеры архивов релиза v0.2.0, байты (GitHub Releases API).
 const archives = [
   ["macOS · Apple Silicon", 1111446], ["Windows · x86-64", 1133847],
@@ -17,15 +21,12 @@ const archives = [
   ["Linux · x86-64 glibc", 1284003], ["Linux · x86-64 musl", 1350631],
 ];
 
-// Образец раскладки анализатора, не замер живого хоста.
-const terminal = [
-  ["INFO", "TLS1_3", "offered"],
-  ["OK", "cipher_order", "TLS_AES_128_GCM_SHA256"],
-  ["OK", "FS", "offered"],
-  ["LOW", "BREACH", "potentially vulnerable"],
-  ["INFO", "heartbleed", "not sent"],
-  ["INFO", "rating", "grade plus a rating_note"],
-];
+// Строки терминала: находки certscan на стенде modern из того же прогона.
+const shown = ["TLS1_2", "TLS1_3", "FS_KEMs", "HSTS_time", "LUCKY13", "overall_grade"].map((id) => {
+  const f = live.stands.find((s) => s.name === "modern").findings.certscan.find((x) => x.id === id);
+  if (!f) throw new Error(`no finding ${id}`);
+  return [f.severity, id, f.finding];
+});
 
 const C = {
   bg: "#0f1014", card: "#17181d", line: "#2b2d36", text: "#f2f4f8", mute: "#a9afbd", dim: "#7f8696",
@@ -93,15 +94,57 @@ function workflow() {
 function term() {
   const b = [R(1, 1, 998, 338, "#101218", 16, `stroke="${C.line}" stroke-width="2"`)];
   [C.red, C.yellow, C.green].forEach((c, i) => b.push(`<circle cx="${28 + i * 22}" cy="27" r="6.5" fill="${c}"/>`));
-  b.push(T(500, 33, "layout sample, not a captured scan", { size: 15, fill: C.dim, anchor: "middle" }), L(1, 52, 999, 52, C.line));
-  b.push(T(28, 90, "$", { size: 17, fill: C.teal, mono: true }), T(50, 90, "certscan example.com", { size: 17, fill: C.text, mono: true }));
-  terminal.forEach(([sev, id, text], i) => {
-    const y = 130 + i * 33;
-    const c = sev === "OK" ? C.green : sev === "LOW" ? C.yellow : sev === "INFO" && text === "not sent" ? C.red : C.blue;
+  b.push(T(500, 33, "selected findings, recorded run on a local test server", { size: 15, fill: C.dim, anchor: "middle" }), L(1, 52, 999, 52, C.line));
+  b.push(T(28, 90, "$", { size: 17, fill: C.teal, mono: true }), T(50, 90, "certscan --jsonfile report.json localhost:PORT", { size: 17, fill: C.text, mono: true }));
+  shown.forEach(([sev, id, text], i) => {
+    const y = 130 + i * 33, c = sev === "OK" ? C.green : sev === "INFO" ? C.blue : C.yellow;
     b.push(R(28, y - 18, 58, 25, c, 6, 'opacity="0.16"'), T(57, y, sev, { size: 14, fill: c, weight: 700, anchor: "middle", mono: true }));
-    b.push(T(106, y, id, { size: 16, mono: true }), T(400, y, text, { size: 16, fill: C.text, mono: true }));
+    b.push(T(106, y, id, { size: 16, mono: true }), T(300, y, text.length > 68 ? `${text.slice(0, 67)}…` : text, { size: 16, fill: C.text, mono: true }));
   });
-  return svg(1000, 340, "Layout sample of analyzer findings. Not a captured scan of a public host.", b);
+  return svg(1000, 340, "Selected certscan findings from the recorded run against a local TLS server", b);
+}
+
+const secs = (v) => v < 10 ? `${v.toFixed(2)} s` : `${v.toFixed(0)} s`;
+
+function analyzerSpeed() {
+  const x0 = 170, lo = Math.log10(0.01), hi = Math.log10(1000), scale = (v) => x0 + (Math.log10(v) - lo) / (hi - lo) * 760, b = [];
+  b.push(T(28, 42, "Full scan of a local TLS server: lower is better", { size: 22, weight: 700, fill: C.text }));
+  b.push(R(28, 62, 16, 12, C.teal, 3), T(52, 74, "certscan", { size: 15 }), R(148, 62, 16, 12, C.orange, 3), T(172, 74, "testssl.sh 3.2.5", { size: 15 }));
+  b.push(`<circle cx="322" cy="68" r="4" fill="${C.text}"/>`, T(334, 74, "one run", { size: 15 }));
+  for (const v of [0.01, 0.1, 1, 10, 100, 1000]) b.push(L(scale(v), 94, scale(v), 332, C.line), T(scale(v), 356, `${v} s`, { size: 14, fill: C.dim, anchor: "middle" }));
+  live.stands.forEach((s, i) => {
+    const y = 106 + i * 78;
+    b.push(T(x0 - 14, y + 31, s.name, { size: 16, anchor: "end", fill: C.text }));
+    [[s.certscan, C.teal, 0], [s.testssl, C.orange, 28]].forEach(([t, c, dy]) => {
+      b.push(R(x0, y + dy, scale(t.median_s) - x0, 23, c, 2));
+      t.samples_s.forEach((v) => b.push(`<circle cx="${n(scale(v))}" cy="${y + dy + 11.5}" r="4" fill="${C.text}" stroke="${C.bg}"/>`));
+      b.push(T(scale(Math.max(...t.samples_s)) + 12, y + dy + 17, secs(t.median_s), { size: 15, fill: c, weight: 700 }));
+    });
+  });
+  b.push(T(550, 384, `Median of ${live.runs} runs, logarithmic scale · Apple M3 Pro, busy machine · loopback, no network delay`, { size: 15, fill: C.dim, anchor: "middle" }));
+  return svg(1000, 404, "Full scan time, certscan against testssl.sh 3.2.5, on three local servers", b);
+}
+
+function analyzerMatch() {
+  const x0 = 170, b = [T(28, 42, "Same server, finding by finding", { size: 22, weight: 700, fill: C.text })];
+  const keys = [["same", "identical", C.teal], ["text_differs", "text differs", C.yellow], ["severity_differs", "severity differs", C.pink], ["only_testssl", "only testssl.sh", C.red], ["only_certscan", "only certscan", C.blue]];
+  let lx = 28;
+  keys.forEach(([, name, c]) => { b.push(R(lx, 62, 16, 12, c, 3), T(lx + 24, 74, name, { size: 15 })); lx += 52 + name.length * 8; });
+  const max = Math.max(...live.stands.map((s) => keys.reduce((t, [k]) => t + s.comparison[k].length, 0)));
+  live.stands.forEach((s, i) => {
+    const y = 104 + i * 66;
+    let x = x0;
+    b.push(T(x0 - 14, y + 24, s.name, { size: 16, anchor: "end", fill: C.text }));
+    keys.forEach(([k, , c]) => {
+      const count = s.comparison[k].length, w = count / max * 790;
+      if (!count) return;
+      b.push(R(x, y, Math.max(w - 1.5, 2), 36, c, 2));
+      if (w > 14) b.push(T(x + w / 2 - 0.75, y + 24, count, { size: 15, weight: 700, fill: "#101218", anchor: "middle" }));
+      x += w;
+    });
+  });
+  b.push(T(500, 314, "Number of findings in flat JSON, scanTime excluded · severity differed in " + live.stands.reduce((t, s) => t + s.comparison.severity_differs.length, 0), { size: 15, fill: C.dim, anchor: "middle" }));
+  return svg(1000, 334, "Findings compared between certscan and testssl.sh 3.2.5 on three local servers", b);
 }
 
 const label = (c) => `${c.files} ${c.files === 1 ? "file" : "files"} · ${c.format === "flat" ? "flat" : "grouped"}`;
@@ -206,7 +249,8 @@ function coverage() {
   return svg(1000, 400, "Analyzer coverage against testssl.sh 3.2.5 sections. Four exploit probes are not sent.", b);
 }
 
-const files = { banner, workflow, terminal: term, speed, spread, expiry, sizes, architecture, coverage };
+const files = { banner, workflow, terminal: term, speed, spread, expiry, sizes, architecture, coverage,
+  "analyzer-speed": analyzerSpeed, "analyzer-match": analyzerMatch };
 let stale = 0;
 for (const [name, draw] of Object.entries(files)) {
   const path = join(here, `${name}.svg`), next = draw();

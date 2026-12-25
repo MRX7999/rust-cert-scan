@@ -1,12 +1,12 @@
 # Rust-Cert-Scan: путь к паритету с testssl.sh
 
-## Current status, 2026-12-24
+## Current status, 2026-12-25
 
 This note was not produced by re-running the 2026-12-22 audit below.
 
-On branch `feat/testssl-parity-engine`, a host without `--active` runs the analyzer. `--active` is the certificate report, not the four exploit probes. Heartbleed, CCS, Ticketbleed and ROBOT are not sent in either mode.
+On `main`, a host without `--active` runs the analyzer. `--active` is the certificate report, not the four exploit probes. Heartbleed, CCS, Ticketbleed and ROBOT are not sent in either mode.
 
-The analyzer writes the testssl.sh 3.2.5 section names and file layouts (flat JSON, pretty JSON, CSV, HTML header and footer, log header). It does not claim byte-identical findings. Known differences, including UTC times, no OpenSSL, a 1-second floor so a finished scan is not labeled interrupted, refused `--mx` / `--ip=proxy` / `--mtls`, and an exit code that is not the sum of section codes, are listed in the [README](../README.md#what-it-checks).
+The analyzer writes the testssl.sh 3.2.5 section names and file layouts (flat JSON, pretty JSON, CSV, HTML header and footer, log header). It does not claim byte-identical findings. On [three local servers](ANALYZER-COMPARISON.md), 485 of 526 testssl.sh findings were identical, 26 had different text, 15 were missing, and none had a different severity. That run is a first part of P5-07, not its completion: vulnerable servers, STARTTLS, SSLv2 and SSLv3 were not compared. Known differences, including UTC times, no OpenSSL, a 1-second floor so a finished scan is not labeled interrupted, refused `--mx` / `--ip=proxy` / `--mtls`, and an exit code that is not the sum of section codes, are listed in the [README](../README.md#what-it-checks).
 
 The published v0.3.0 release archive is the certificate scanner only.
 

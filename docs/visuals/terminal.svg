@@ -1,36 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-<title>Layout sample of analyzer findings. Not a captured scan of a public host.</title>
+<title>Selected certscan findings from the recorded run against a local TLS server</title>
 <rect x="0" y="0" width="1000" height="340" rx="18" fill="#0f1014" />
 <rect x="1" y="1" width="998" height="338" rx="16" fill="#101218" stroke="#2b2d36" stroke-width="2"/>
 <circle cx="28" cy="27" r="6.5" fill="#f87171"/>
 <circle cx="50" cy="27" r="6.5" fill="#facc15"/>
 <circle cx="72" cy="27" r="6.5" fill="#4ade80"/>
-<text x="500" y="33" font-size="15" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">layout sample, not a captured scan</text>
+<text x="500" y="33" font-size="15" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">selected findings, recorded run on a local test server</text>
 <path d="M1 52L999 52" stroke="#2b2d36" stroke-width="1" fill="none" />
 <text x="28" y="90" font-size="17" fill="#4fd1c5" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">$</text>
-<text x="50" y="90" font-size="17" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">certscan example.com</text>
-<rect x="28" y="112" width="58" height="25" rx="6" fill="#8ab4ff" opacity="0.16"/>
-<text x="57" y="130" font-size="14" fill="#8ab4ff" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">INFO</text>
-<text x="106" y="130" font-size="16" fill="#a9afbd" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">TLS1_3</text>
-<text x="400" y="130" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">offered</text>
+<text x="50" y="90" font-size="17" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">certscan --jsonfile report.json localhost:PORT</text>
+<rect x="28" y="112" width="58" height="25" rx="6" fill="#4ade80" opacity="0.16"/>
+<text x="57" y="130" font-size="14" fill="#4ade80" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">OK</text>
+<text x="106" y="130" font-size="16" fill="#a9afbd" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">TLS1_2</text>
+<text x="300" y="130" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">offered</text>
 <rect x="28" y="145" width="58" height="25" rx="6" fill="#4ade80" opacity="0.16"/>
 <text x="57" y="163" font-size="14" fill="#4ade80" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">OK</text>
-<text x="106" y="163" font-size="16" fill="#a9afbd" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">cipher_order</text>
-<text x="400" y="163" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">TLS_AES_128_GCM_SHA256</text>
+<text x="106" y="163" font-size="16" fill="#a9afbd" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">TLS1_3</text>
+<text x="300" y="163" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">offered with final</text>
 <rect x="28" y="178" width="58" height="25" rx="6" fill="#4ade80" opacity="0.16"/>
 <text x="57" y="196" font-size="14" fill="#4ade80" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">OK</text>
-<text x="106" y="196" font-size="16" fill="#a9afbd" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">FS</text>
-<text x="400" y="196" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">offered</text>
-<rect x="28" y="211" width="58" height="25" rx="6" fill="#facc15" opacity="0.16"/>
-<text x="57" y="229" font-size="14" fill="#facc15" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">LOW</text>
-<text x="106" y="229" font-size="16" fill="#a9afbd" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">BREACH</text>
-<text x="400" y="229" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">potentially vulnerable</text>
-<rect x="28" y="244" width="58" height="25" rx="6" fill="#f87171" opacity="0.16"/>
-<text x="57" y="262" font-size="14" fill="#f87171" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">INFO</text>
-<text x="106" y="262" font-size="16" fill="#a9afbd" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">heartbleed</text>
-<text x="400" y="262" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">not sent</text>
-<rect x="28" y="277" width="58" height="25" rx="6" fill="#8ab4ff" opacity="0.16"/>
-<text x="57" y="295" font-size="14" fill="#8ab4ff" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">INFO</text>
-<text x="106" y="295" font-size="16" fill="#a9afbd" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">rating</text>
-<text x="400" y="295" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">grade plus a rating_note</text>
+<text x="106" y="196" font-size="16" fill="#a9afbd" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">FS_KEMs</text>
+<text x="300" y="196" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">SecP256r1MLKEM768 X25519MLKEM768</text>
+<rect x="28" y="211" width="58" height="25" rx="6" fill="#4ade80" opacity="0.16"/>
+<text x="57" y="229" font-size="14" fill="#4ade80" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">OK</text>
+<text x="106" y="229" font-size="16" fill="#a9afbd" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">HSTS_time</text>
+<text x="300" y="229" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">365 days (=31536000 seconds) &gt; 15552000 seconds</text>
+<rect x="28" y="244" width="58" height="25" rx="6" fill="#4ade80" opacity="0.16"/>
+<text x="57" y="262" font-size="14" fill="#4ade80" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">OK</text>
+<text x="106" y="262" font-size="16" fill="#a9afbd" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">LUCKY13</text>
+<text x="300" y="262" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">not vulnerable</text>
+<rect x="28" y="277" width="58" height="25" rx="6" fill="#4ade80" opacity="0.16"/>
+<text x="57" y="295" font-size="14" fill="#4ade80" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">OK</text>
+<text x="106" y="295" font-size="16" fill="#a9afbd" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">overall_grade</text>
+<text x="300" y="295" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">A+</text>
 </svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="334" viewBox="0 0 1000 334" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Findings compared between certscan and testssl.sh 3.2.5 on three local servers</title>
+<rect x="0" y="0" width="1000" height="334" rx="18" fill="#0f1014" />
+<text x="28" y="42" font-size="22" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">Same server, finding by finding</text>
+<rect x="28" y="62" width="16" height="12" rx="3" fill="#4fd1c5" />
+<text x="52" y="74" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">identical</text>
+<rect x="152" y="62" width="16" height="12" rx="3" fill="#facc15" />
+<text x="176" y="74" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">text differs</text>
+<rect x="300" y="62" width="16" height="12" rx="3" fill="#f472b6" />
+<text x="324" y="74" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">severity differs</text>
+<rect x="480" y="62" width="16" height="12" rx="3" fill="#f87171" />
+<text x="504" y="74" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">only testssl.sh</text>
+<rect x="652" y="62" width="16" height="12" rx="3" fill="#8ab4ff" />
+<text x="676" y="74" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">only certscan</text>
+<text x="156" y="128" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">modern</text>
+<rect x="170" y="104" width="521.61" height="36" rx="2" fill="#4fd1c5" />
+<text x="430.8" y="128" font-size="15" fill="#101218" font-weight="700" text-anchor="middle" xml:space="preserve">147</text>
+<rect x="693.11" y="104" width="12.73" height="36" rx="2" fill="#facc15" />
+<text x="699.48" y="128" font-size="15" fill="#101218" font-weight="700" text-anchor="middle" xml:space="preserve">4</text>
+<rect x="707.34" y="104" width="16.29" height="36" rx="2" fill="#f87171" />
+<text x="715.49" y="128" font-size="15" fill="#101218" font-weight="700" text-anchor="middle" xml:space="preserve">5</text>
+<rect x="725.14" y="104" width="2.06" height="36" rx="2" fill="#8ab4ff" />
+<text x="156" y="194" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">tls13-only</text>
+<rect x="170" y="170" width="503.82" height="36" rx="2" fill="#4fd1c5" />
+<text x="421.91" y="194" font-size="15" fill="#101218" font-weight="700" text-anchor="middle" xml:space="preserve">142</text>
+<rect x="675.32" y="170" width="5.62" height="36" rx="2" fill="#facc15" />
+<rect x="682.43" y="170" width="16.29" height="36" rx="2" fill="#f87171" />
+<text x="690.58" y="194" font-size="15" fill="#101218" font-weight="700" text-anchor="middle" xml:space="preserve">5</text>
+<rect x="700.23" y="170" width="2.06" height="36" rx="2" fill="#8ab4ff" />
+<text x="156" y="260" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">legacy</text>
+<rect x="170" y="236" width="695.98" height="36" rx="2" fill="#4fd1c5" />
+<text x="517.99" y="260" font-size="15" fill="#101218" font-weight="700" text-anchor="middle" xml:space="preserve">196</text>
+<rect x="867.48" y="236" width="69.67" height="36" rx="2" fill="#facc15" />
+<text x="902.31" y="260" font-size="15" fill="#101218" font-weight="700" text-anchor="middle" xml:space="preserve">20</text>
+<rect x="938.65" y="236" width="16.29" height="36" rx="2" fill="#f87171" />
+<text x="946.8" y="260" font-size="15" fill="#101218" font-weight="700" text-anchor="middle" xml:space="preserve">5</text>
+<rect x="956.44" y="236" width="2.06" height="36" rx="2" fill="#8ab4ff" />
+<text x="500" y="314" font-size="15" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">Number of findings in flat JSON, scanTime excluded · severity differed in 0</text>
+</svg>

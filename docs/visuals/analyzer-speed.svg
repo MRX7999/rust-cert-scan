@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="404" viewBox="0 0 1000 404" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Full scan time, certscan against testssl.sh 3.2.5, on three local servers</title>
+<rect x="0" y="0" width="1000" height="404" rx="18" fill="#0f1014" />
+<text x="28" y="42" font-size="22" fill="#f2f4f8" font-weight="700" text-anchor="start" xml:space="preserve">Full scan of a local TLS server: lower is better</text>
+<rect x="28" y="62" width="16" height="12" rx="3" fill="#4fd1c5" />
+<text x="52" y="74" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">certscan</text>
+<rect x="148" y="62" width="16" height="12" rx="3" fill="#ff9f43" />
+<text x="172" y="74" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">testssl.sh 3.2.5</text>
+<circle cx="322" cy="68" r="4" fill="#f2f4f8"/>
+<text x="334" y="74" font-size="15" fill="#a9afbd" font-weight="400" text-anchor="start" xml:space="preserve">one run</text>
+<path d="M170 94L170 332" stroke="#2b2d36" stroke-width="1" fill="none" />
+<text x="170" y="356" font-size="14" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">0.01 s</text>
+<path d="M322 94L322 332" stroke="#2b2d36" stroke-width="1" fill="none" />
+<text x="322" y="356" font-size="14" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">0.1 s</text>
+<path d="M474 94L474 332" stroke="#2b2d36" stroke-width="1" fill="none" />
+<text x="474" y="356" font-size="14" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">1 s</text>
+<path d="M626 94L626 332" stroke="#2b2d36" stroke-width="1" fill="none" />
+<text x="626" y="356" font-size="14" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">10 s</text>
+<path d="M778 94L778 332" stroke="#2b2d36" stroke-width="1" fill="none" />
+<text x="778" y="356" font-size="14" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">100 s</text>
+<path d="M930 94L930 332" stroke="#2b2d36" stroke-width="1" fill="none" />
+<text x="930" y="356" font-size="14" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">1000 s</text>
+<text x="156" y="137" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">modern</text>
+<rect x="170" y="106" width="159.48" height="23" rx="2" fill="#4fd1c5" />
+<circle cx="317.92" cy="117.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<circle cx="332.93" cy="117.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<circle cx="329.48" cy="117.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<text x="344.93" y="123" font-size="15" fill="#4fd1c5" font-weight="700" text-anchor="start" xml:space="preserve">0.11 s</text>
+<rect x="170" y="134" width="603.47" height="23" rx="2" fill="#ff9f43" />
+<circle cx="772.25" cy="145.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<circle cx="791.41" cy="145.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<circle cx="773.47" cy="145.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<text x="803.41" y="151" font-size="15" fill="#ff9f43" font-weight="700" text-anchor="start" xml:space="preserve">93 s</text>
+<text x="156" y="215" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">tls13-only</text>
+<rect x="170" y="184" width="169.83" height="23" rx="2" fill="#4fd1c5" />
+<circle cx="337.78" cy="195.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<circle cx="339.83" cy="195.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<circle cx="341.81" cy="195.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<text x="353.81" y="201" font-size="15" fill="#4fd1c5" font-weight="700" text-anchor="start" xml:space="preserve">0.13 s</text>
+<rect x="170" y="212" width="591.81" height="23" rx="2" fill="#ff9f43" />
+<circle cx="764.29" cy="223.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<circle cx="761.81" cy="223.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<circle cx="758.91" cy="223.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<text x="776.29" y="229" font-size="15" fill="#ff9f43" font-weight="700" text-anchor="start" xml:space="preserve">78 s</text>
+<text x="156" y="293" font-size="16" fill="#f2f4f8" font-weight="400" text-anchor="end" xml:space="preserve">legacy</text>
+<rect x="170" y="262" width="195.4" height="23" rx="2" fill="#4fd1c5" />
+<circle cx="410.3" cy="273.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<circle cx="365.4" cy="273.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<circle cx="360.8" cy="273.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<text x="422.3" y="279" font-size="15" fill="#4fd1c5" font-weight="700" text-anchor="start" xml:space="preserve">0.19 s</text>
+<rect x="170" y="290" width="661" height="23" rx="2" fill="#ff9f43" />
+<circle cx="816.92" cy="301.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<circle cx="831" cy="301.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<circle cx="836.17" cy="301.5" r="4" fill="#f2f4f8" stroke="#0f1014"/>
+<text x="848.17" y="307" font-size="15" fill="#ff9f43" font-weight="700" text-anchor="start" xml:space="preserve">223 s</text>
+<text x="550" y="384" font-size="15" fill="#7f8696" font-weight="400" text-anchor="middle" xml:space="preserve">Median of 3 runs, logarithmic scale · Apple M3 Pro, busy machine · loopback, no network delay</text>
+</svg>
