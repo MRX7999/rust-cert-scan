@@ -2,7 +2,7 @@
 
 On 22 December 2026, certscan 0.2.0 took **3.76 ms** at the median to read one PEM file, extract the serial number and two fingerprints, and write flat JSON. The corresponding functions from [testssl.sh 3.2.5](https://github.com/testssl/testssl.sh/releases/tag/v3.2.5) took **77.80 ms** in the same harness. Both outputs were parsed and compared after every invocation pair.
 
-This measures a local reporting task, not an end-to-end run of testssl.sh. There was no endpoint, DNS lookup, TLS session, chain validation or network timing. Do not extrapolate the ratios to a live service. The binary measured here is the file-only offline build; the released 0.2.0 binary additionally contains the live-target mode, which adds dependencies (rustls, ring, tokio) but does not change the file path being timed.
+This measures a local reporting task, not an end-to-end run of testssl.sh. For full scans by both tools, see the [analyzer comparison](ANALYZER-COMPARISON.md). There was no endpoint, DNS lookup, TLS session, chain validation or network timing. Do not extrapolate the ratios to a live service. The binary measured here is the file-only offline build; the released 0.2.0 binary additionally contains the live-target mode, which adds dependencies (rustls, ring, tokio) but does not change the file path being timed.
 
 ## Results
 

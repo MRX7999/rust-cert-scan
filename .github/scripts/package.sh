@@ -43,6 +43,7 @@ files=(
   docs/visuals/banner.svg docs/visuals/workflow.svg docs/visuals/terminal.svg
   docs/visuals/speed.svg docs/visuals/spread.svg docs/visuals/expiry.svg
   docs/visuals/sizes.svg docs/visuals/architecture.svg docs/visuals/coverage.svg
+  docs/visuals/analyzer-speed.svg docs/visuals/analyzer-match.svg
   docs/schema/certscan-1.0.schema.json
   docs/samples/certscan-1.0.json docs/samples/testssl-flat.json
   docs/samples/testssl-pretty.json docs/samples/hosts.ndjson docs/samples/findings.ndjson
@@ -51,6 +52,8 @@ files=(
   tests/compat/reader.jq tests/compat/README.md tests/compat/driver.bash
   benches/certificate/compare.mjs
   benches/certificate/results/2026-12-22-darwin-arm64.json
+  docs/ANALYZER-COMPARISON.md benches/analyzer/compare.mjs
+  benches/analyzer/results/2026-12-25-darwin-arm64.json
 )
 for required in "${files[@]}"; do
   if [[ ! -f "${root}/${required}" ]]; then

@@ -13,11 +13,11 @@
 
 <p align="center">
   <b>Name a host. Get a testssl.sh 3.2.5 report, without the exploit probes.</b><br>
-  <a href="#quick-start">Quick start</a> · <a href="#what-it-checks">What it checks</a> · <a href="#certificate-report">Certificate report</a> · <a href="docs/README.md">User guide</a>
+  <a href="#quick-start">Quick start</a> · <a href="#what-it-checks">What it checks</a> · <a href="#compared-with-testsslsh">Comparison</a> · <a href="#certificate-report">Certificate report</a> · <a href="docs/README.md">User guide</a>
 </p>
 
 <p align="center">
-  <img src="docs/visuals/terminal.svg" alt="Layout sample of analyzer findings. Not a captured scan of a public host." width="100%">
+  <img src="docs/visuals/terminal.svg" alt="Selected certscan findings from the recorded run against a local TLS server: TLS 1.2 and 1.3 offered, grade A+" width="100%">
 </p>
 
 The published [v0.3.0](https://github.com/MRX7999/rust-cert-scan/releases/tag/v0.3.0) archive is the certificate scanner only. `certscan example.com` from that tarball writes the old certificate report. The analyzer described below is this tree: build it from source. It is not in the v0.3.0 download.
@@ -67,7 +67,7 @@ A host without `--active` is resolved, probed with the builtin TLS stack, and wr
 
 <p align="center"><img src="docs/visuals/coverage.svg" alt="Analyzer coverage against testssl.sh 3.2.5 sections. Four exploit probes are not sent." width="100%"></p>
 
-The section names match testssl.sh 3.2.5. The findings do not. This is not a byte-identical scan, and a full network comparison against testssl.sh was not run for this page.
+The section names match testssl.sh 3.2.5. Most findings do too, but the reports are not byte-identical. The [comparison](#compared-with-testsslsh) lists what differs on three local servers.
 
 | In the analyzer | Not in either mode |
 |---|---|
@@ -85,12 +85,31 @@ The section names match testssl.sh 3.2.5. The findings do not. This is not a byt
 - Reverse DNS uses `getent hosts` when it is installed. Otherwise the field is empty. `--nodns none` writes `(instructed to skip DNS queries)`. `--nodns min` skips the reverse lookup.
 - `--mx` and `--ip=proxy` are refused. `--mtls` is parsed, but the client certificate is not loaded, so the run is refused.
 - `--parallel` is accepted. Targets from `--file` are still scanned one at a time. Checks inside one target already overlap.
+- The `cert` finding in JSON holds a literal `\n` where testssl.sh has a line break. Replace it before you parse the PEM.
 - Winshock does not read a port-80 banner for `Microsoft-HTTPAPI/2.0`.
 - HTML is the testssl.sh header and footer plus escaped terminal text, not the colored tee of a color run.
 - Grade caps and a few finding texts differ. The analyzer adds `rating_note`. `--ids-friendly` disables rating in both tools.
 - The analyzer exit code is not the sum of section codes. A written report returns 0, including when the host was down. DNS failure is 247.
 
 </details>
+
+## Compared with testssl.sh
+
+Both tools scanned the same three local TLS servers on 25 December 2026. Severities agreed on every shared finding, and the grades were the same.
+
+<p align="center"><img src="docs/visuals/analyzer-match.svg" alt="Identical findings: 147 on modern, 142 on tls13-only, 196 on legacy. No severity differences." width="100%"></p>
+
+<p align="center"><img src="docs/visuals/analyzer-speed.svg" alt="Median full scan: certscan 0.11, 0.13 and 0.19 s; testssl.sh 93, 78 and 223 s. Logarithmic scale." width="100%"></p>
+
+| Server | certscan | testssl.sh 3.2.5 | Identical findings | Text differs | Only testssl.sh | Grade, both |
+|---|---:|---:|---:|---:|---:|---|
+| TLS 1.2 and 1.3 | 0.11 s | 93 s | 147 | 4 | 5 | A+ |
+| TLS 1.3 only | 0.13 s | 78 s | 142 | 2 | 5 | A+ |
+| TLS 1.0 to 1.3, legacy suites | 0.19 s | 223 s | 196 | 20 | 5 | T |
+
+Times are medians of three runs over loopback on a busy laptop. Expect a smaller gap over a real network. The five findings that only testssl.sh writes are Heartbleed, CCS, Ticketbleed, ROBOT and a warning about its local OpenSSL.
+
+[Every difference, limits and how to reproduce](docs/ANALYZER-COMPARISON.md) · [Raw results](benches/analyzer/results/2026-12-25-darwin-arm64.json)
 
 ## Output
 
@@ -147,11 +166,11 @@ certscan --from-json scan.json -oJ grouped.json
 
 The [JSON reference](docs/output.md) describes this schema. Samples live in [docs/samples](docs/samples/).
 
-## Speed
+## Local file speed
 
 <p align="center"><img src="docs/visuals/speed.svg" alt="Median local report time: certscan takes 3.76 to 4.13 ms, testssl.sh functions with OpenSSL take 77.80 to 316.72 ms" width="100%"></p>
 
-This compares reading local PEM files, extracting the serial and two fingerprints, and writing JSON. It does not measure the analyzer's network scan.
+This compares reading local PEM files, extracting the serial and two fingerprints, and writing JSON. The analyzer's scan times are in [the comparison above](#compared-with-testsslsh).
 
 <p align="center"><img src="docs/visuals/spread.svg" alt="All 168 measured launches on a logarithmic scale. The certscan and reference groups do not overlap." width="100%"></p>
 
@@ -163,12 +182,12 @@ This compares reading local PEM files, extracting the serial and two fingerprint
 
 <p align="center"><img src="docs/visuals/sizes.svg" alt="Release archives range from 1.11 MB on Apple Silicon to 1.35 MB for Linux musl" width="100%"></p>
 
-The size chart is the v0.2.0 archives. The charts are generated by `node docs/visuals/generate.mjs`. Timing data comes from the raw benchmark file.
+The size chart is the v0.2.0 archives. The charts are generated by `node docs/visuals/generate.mjs`. Timing data and the terminal rows come from the raw benchmark files.
 
 <details>
 <summary><b>Where the comparison stands</b></summary>
 
-The 2026-12-22 audit in [docs/TESTSSL-PARITY.md](docs/TESTSSL-PARITY.md) was not re-run for this branch. It describes what was missing then. The analyzer status on this branch is the table above, not a new audit.
+The 2026-12-22 audit in [docs/TESTSSL-PARITY.md](docs/TESTSSL-PARITY.md) was not re-run. It describes what was missing then. The current analyzer was compared with testssl.sh on [three local servers](docs/ANALYZER-COMPARISON.md). SSLv2, SSLv3, STARTTLS, client certificates and vulnerable servers were not part of that comparison.
 
 </details>
 

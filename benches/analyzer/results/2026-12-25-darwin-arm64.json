@@ -1,0 +1,6285 @@
+{
+ "measured_at": "2026-12-25T06:03:04.431Z",
+ "environment": {
+  "cpu": "Apple M3 Pro",
+  "cores": 12,
+  "arch": "arm64",
+  "os": "Darwin 27.3.0",
+  "node": "v26.12.1",
+  "stand_openssl": "4.1.1",
+  "bash": "3.2.57(1)-release",
+  "testssl_openssl": "OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)"
+ },
+ "certscan": {
+  "version": "certscan 0.3.0",
+  "sha256": "bb83eaec7010b7bec7887f1d13dd0318a7a514e9c73b3598806f1e7f5ce65951"
+ },
+ "testssl": {
+  "version": "3.2.5",
+  "sha256": "cf49497b6c43bd3b906a017a91ea87a8ca73d0f8682bf947f802f4df04acecb3"
+ },
+ "runs": 3,
+ "stands": [
+  {
+   "name": "modern",
+   "about": "TLS 1.2 and 1.3, ECDSA P-256, AEAD only, HSTS, trusted local CA",
+   "certscan": {
+    "median_s": 0.112,
+    "samples_s": [
+     0.094,
+     0.118,
+     0.112
+    ],
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "findings": [
+     153,
+     153,
+     153
+    ],
+    "connections": [
+     133,
+     133,
+     133
+    ],
+    "load_1m": [
+     30.024,
+     48.205,
+     48.205
+    ]
+   },
+   "testssl": {
+    "median_s": 93.368,
+    "samples_s": [
+     91.657,
+     122.527,
+     93.368
+    ],
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "findings": [
+     157,
+     157,
+     157
+    ],
+    "connections": [
+     160,
+     160,
+     160
+    ],
+    "load_1m": [
+     82.104,
+     48.205,
+     61.333
+    ]
+   },
+   "counts_per_run": [
+    {
+     "same": 146,
+     "text_differs": 5,
+     "severity_differs": 0,
+     "only_testssl": 5,
+     "only_certscan": 1
+    },
+    {
+     "same": 147,
+     "text_differs": 4,
+     "severity_differs": 0,
+     "only_testssl": 5,
+     "only_certscan": 1
+    },
+    {
+     "same": 147,
+     "text_differs": 4,
+     "severity_differs": 0,
+     "only_testssl": 5,
+     "only_certscan": 1
+    }
+   ],
+   "comparison": {
+    "same": [
+     "service",
+     "pre_128cipher",
+     "SSLv2",
+     "SSLv3",
+     "TLS1",
+     "TLS1_1",
+     "TLS1_2",
+     "TLS1_3",
+     "NPN",
+     "ALPN",
+     "cipherlist_NULL",
+     "cipherlist_aNULL",
+     "cipherlist_EXPORT",
+     "cipherlist_LOW",
+     "cipherlist_3DES_IDEA",
+     "cipherlist_OBSOLETED",
+     "cipherlist_STRONG_NOFS",
+     "cipherlist_STRONG_FS",
+     "cipher_order-tls1_2",
+     "cipher-tls1_2_xc02c",
+     "cipher-tls1_2_xcca9",
+     "cipher-tls1_2_xc02b",
+     "cipherorder_TLSv1_2",
+     "prioritize_chacha_TLSv1_2",
+     "cipher_order-tls1_3",
+     "cipher-tls1_3_x1302",
+     "cipher-tls1_3_x1303",
+     "cipher-tls1_3_x1301",
+     "cipherorder_TLSv1_3",
+     "prioritize_chacha_TLSv1_3",
+     "cipher_order",
+     "FS",
+     "FS_ciphers",
+     "FS_KEMs",
+     "FS_ECDHE_curves",
+     "DH_groups",
+     "FS_TLS12_sig_algs",
+     "FS_TLS13_sig_algs",
+     "TLS_session_ticket",
+     "SSL_sessionID_support",
+     "sessionresumption_ticket",
+     "TLS_timestamp",
+     "certificate_compression",
+     "clientAuth",
+     "cert_numbers",
+     "cert_signatureAlgorithm",
+     "cert_keySize",
+     "cert_keyUsage",
+     "cert_extKeyUsage",
+     "cert_serialNumber",
+     "cert_serialNumberLen",
+     "cert_fingerprintSHA1",
+     "cert_fingerprintSHA256",
+     "cert_commonName",
+     "cert_commonName_wo_SNI",
+     "cert_subjectAltName",
+     "cert_trust",
+     "cert_chain_of_trust",
+     "cert_certificatePolicies_EV",
+     "cert_expirationStatus",
+     "cert_notBefore",
+     "cert_notAfter",
+     "cert_extlifeSpan",
+     "cert_eTLS",
+     "cert_crlDistributionPoints",
+     "cert_ocspURL",
+     "cert_revocation",
+     "OCSP_stapling",
+     "cert_mustStapleExtension",
+     "DNS_CAArecord",
+     "certificate_transparency",
+     "certs_countServer",
+     "certs_list_ordering_problem",
+     "cert_caIssuers",
+     "intermediate_cert_badOCSP",
+     "HTTP_status_code",
+     "HTTP_clock_skew",
+     "HSTS_time",
+     "HSTS_subdomains",
+     "HSTS_preload",
+     "HPKP",
+     "banner_server",
+     "banner_application",
+     "cookie_count",
+     "X-Content-Type-Options",
+     "banner_reverseproxy",
+     "secure_renego",
+     "secure_client_renego",
+     "CRIME_TLS",
+     "BREACH",
+     "POODLE_SSL",
+     "fallback_SCSV",
+     "SWEET32",
+     "FREAK",
+     "DROWN",
+     "DROWN_hint",
+     "LOGJAM",
+     "LOGJAM-common_primes",
+     "BEAST",
+     "LUCKY13",
+     "winshock",
+     "RC4",
+     "clientsimulation-android_70",
+     "clientsimulation-android_81",
+     "clientsimulation-android_90",
+     "clientsimulation-android_X",
+     "clientsimulation-android_11_12",
+     "clientsimulation-android_13_14",
+     "clientsimulation-android_15",
+     "clientsimulation-chrome_101_win10",
+     "clientsimulation-chromium_137_win11",
+     "clientsimulation-firefox_100_win10",
+     "clientsimulation-firefox_137_win11",
+     "clientsimulation-ie_8_win7",
+     "clientsimulation-ie_11_win7",
+     "clientsimulation-ie_11_win81",
+     "clientsimulation-ie_11_winphone81",
+     "clientsimulation-ie_11_win10",
+     "clientsimulation-edge_15_win10",
+     "clientsimulation-edge_101_win10_21h2",
+     "clientsimulation-edge_133_win11_23h2",
+     "clientsimulation-safari_184_ios_184",
+     "clientsimulation-safari_154_osx_1231",
+     "clientsimulation-safari_184_osx_154",
+     "clientsimulation-java_7u25",
+     "clientsimulation-java_80442",
+     "clientsimulation-java_1102",
+     "clientsimulation-java_1703",
+     "clientsimulation-java_2106",
+     "clientsimulation-go_1178",
+     "clientsimulation-libressl_336",
+     "clientsimulation-openssl_102e",
+     "clientsimulation-openssl_111d",
+     "clientsimulation-openssl_315",
+     "clientsimulation-openssl_350",
+     "clientsimulation-apple_mail_16_0",
+     "clientsimulation-thunderbird_91_9",
+     "rating_spec",
+     "rating_doc",
+     "protocol_support_score",
+     "protocol_support_score_weighted",
+     "key_exchange_score",
+     "key_exchange_score_weighted",
+     "cipher_strength_score",
+     "cipher_strength_score_weighted",
+     "final_score",
+     "overall_grade"
+    ],
+    "text_differs": [
+     {
+      "id": "TLS_extensions",
+      "severity": "INFO",
+      "testssl": "'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended master secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+      "certscan": "'max fragment length/#1' 'supported_groups/#10' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended master secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'"
+     },
+     {
+      "id": "sessionresumption_ID",
+      "severity": "INFO",
+      "testssl": "supported",
+      "certscan": "not supported"
+     },
+     {
+      "id": "cert",
+      "severity": "INFO",
+      "testssl": "-----BEGIN CERTIFICATE-----\nMIIBxTCCAWugAwIBAgIUC793wsXP1u5wPamSPJeH/CXASakwCgYIKoZIzj0EAwIwLTETMBEGA1UECgwKTG9jYWwgdGVzdDEWMBQGA1UEAwwNTG9jYWwgdGVzdCBDQTAeFw0yNjEyMjUwNjAzMDRaFw0yNzAzMjUwNjAzMDRaMBQxEjAQBgNVBAMMCWxvY2FsaG9zdDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABBbhslvZx29NxzL2hhS8tU7E0GicqXP4Sf4/Ih8bFOGZs355k576FzZDoX+mjDGMiSFE/2qs7Ss4Y2D5UAKOTAKjgYEwfzAdBgNVHQ4EFgQUvCqtZHpExZ2wnfY3AyATy51ZT6cwHwYDVR0jBBgwFoAUh/UsFseVIoecZqrbQ4/l5GVhj54wGgYDVR0RBBMwEYIJbG9jYWxob3N0hwR/AAABMAwGA1UdEwEB/wQCMAAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCgYIKoZIzj0EAwIDSAAwRQIhAPWidxZg5H9uMYUNXce8HDa8TCIe7FK1GSY6BjtvUIsKAiA2AQFDxFdTJiDbOOAFIfQAxWA+dMo0qC4MKjAb95IgWA==\n-----END CERTIFICATE-----",
+      "certscan": "-----BEGIN CERTIFICATE-----\\nMIIBxTCCAWugAwIBAgIUC793wsXP1u5wPamSPJeH/CXASakwCgYIKoZIzj0EAwIwLTETMBEGA1UECgwKTG9jYWwgdGVzdDEWMBQGA1UEAwwNTG9jYWwgdGVzdCBDQTAeFw0yNjEyMjUwNjAzMDRaFw0yNzAzMjUwNjAzMDRaMBQxEjAQBgNVBAMMCWxvY2FsaG9zdDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABBbhslvZx29NxzL2hhS8tU7E0GicqXP4Sf4/Ih8bFOGZs355k576FzZDoX+mjDGMiSFE/2qs7Ss4Y2D5UAKOTAKjgYEwfzAdBgNVHQ4EFgQUvCqtZHpExZ2wnfY3AyATy51ZT6cwHwYDVR0jBBgwFoAUh/UsFseVIoecZqrbQ4/l5GVhj54wGgYDVR0RBBMwEYIJbG9jYWxob3N0hwR/AAABMAwGA1UdEwEB/wQCMAAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCgYIKoZIzj0EAwIDSAAwRQIhAPWidxZg5H9uMYUNXce8HDa8TCIe7FK1GSY6BjtvUIsKAiA2AQFDxFdTJiDbOOAFIfQAxWA+dMo0qC4MKjAb95IgWA==\\n-----END CERTIFICATE-----"
+     },
+     {
+      "id": "HTTP_headerTime",
+      "severity": "INFO",
+      "testssl": "1798178849",
+      "certscan": "1798178798"
+     }
+    ],
+    "severity_differs": [],
+    "only_testssl": [
+     {
+      "id": "engine_problem",
+      "severity": "WARN",
+      "finding": "No engine or GOST support via engine with your /opt/homebrew/opt/openssl@3/bin/openssl"
+     },
+     {
+      "id": "heartbleed",
+      "severity": "OK",
+      "finding": "not vulnerable, no heartbeat extension"
+     },
+     {
+      "id": "CCS",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "ticketbleed",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "ROBOT",
+      "severity": "OK",
+      "finding": "not vulnerable, no RSA key transport cipher"
+     }
+    ],
+    "only_certscan": [
+     {
+      "id": "rating_note",
+      "severity": "INFO",
+      "finding": "Heartbleed, CCS, Ticketbleed, ROBOT are not part of this grade: those probes are not sent"
+     }
+    ]
+   },
+   "findings": {
+    "testssl": [
+     {
+      "id": "engine_problem",
+      "severity": "WARN",
+      "finding": "No engine or GOST support via engine with your /opt/homebrew/opt/openssl@3/bin/openssl"
+     },
+     {
+      "id": "service",
+      "severity": "INFO",
+      "finding": "HTTP"
+     },
+     {
+      "id": "pre_128cipher",
+      "severity": "INFO",
+      "finding": "No 128 cipher limit bug"
+     },
+     {
+      "id": "SSLv2",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "SSLv3",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1_1",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1_2",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "TLS1_3",
+      "severity": "OK",
+      "finding": "offered with final"
+     },
+     {
+      "id": "NPN",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "ALPN",
+      "severity": "INFO",
+      "finding": "http/1.1"
+     },
+     {
+      "id": "cipherlist_NULL",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_aNULL",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_EXPORT",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_LOW",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_3DES_IDEA",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_OBSOLETED",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_STRONG_NOFS",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_STRONG_FS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "cipher_order-tls1_2",
+      "severity": "OK",
+      "finding": "server"
+     },
+     {
+      "id": "cipher-tls1_2_xc02c",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc02c   ECDHE-ECDSA-AES256-GCM-SHA384     ECDH 253   AESGCM      256      TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xcca9",
+      "severity": "OK",
+      "finding": "TLSv1.2   xcca9   ECDHE-ECDSA-CHACHA20-POLY1305     ECDH 253   ChaCha20    256      TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc02b",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc02b   ECDHE-ECDSA-AES128-GCM-SHA256     ECDH 253   AESGCM      128      TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipherorder_TLSv1_2",
+      "severity": "INFO",
+      "finding": "ECDHE-ECDSA-AES256-GCM-SHA384 ECDHE-ECDSA-CHACHA20-POLY1305 ECDHE-ECDSA-AES128-GCM-SHA256"
+     },
+     {
+      "id": "prioritize_chacha_TLSv1_2",
+      "severity": "INFO",
+      "finding": "false"
+     },
+     {
+      "id": "cipher_order-tls1_3",
+      "severity": "OK",
+      "finding": "server"
+     },
+     {
+      "id": "cipher-tls1_3_x1302",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1302   TLS_AES_256_GCM_SHA384            ECDH/MLKEM AESGCM      256      TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_3_x1303",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1303   TLS_CHACHA20_POLY1305_SHA256      ECDH/MLKEM ChaCha20    256      TLS_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "cipher-tls1_3_x1301",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1301   TLS_AES_128_GCM_SHA256            ECDH/MLKEM AESGCM      128      TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipherorder_TLSv1_3",
+      "severity": "INFO",
+      "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "prioritize_chacha_TLSv1_3",
+      "severity": "INFO",
+      "finding": "false"
+     },
+     {
+      "id": "cipher_order",
+      "severity": "OK",
+      "finding": "server"
+     },
+     {
+      "id": "FS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "FS_ciphers",
+      "severity": "INFO",
+      "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 ECDHE-ECDSA-AES256-GCM-SHA384 ECDHE-ECDSA-CHACHA20-POLY1305 TLS_AES_128_GCM_SHA256 ECDHE-ECDSA-AES128-GCM-SHA256"
+     },
+     {
+      "id": "FS_KEMs",
+      "severity": "OK",
+      "finding": "SecP256r1MLKEM768 X25519MLKEM768"
+     },
+     {
+      "id": "FS_ECDHE_curves",
+      "severity": "OK",
+      "finding": "prime256v1 secp384r1 secp521r1 X25519 X448"
+     },
+     {
+      "id": "DH_groups",
+      "severity": "OK",
+      "finding": "ffdhe2048 ffdhe3072"
+     },
+     {
+      "id": "FS_TLS12_sig_algs",
+      "severity": "INFO",
+      "finding": "ECDSA+SHA256 ECDSA+SHA384 ECDSA+SHA512 ECDSA+SHA224"
+     },
+     {
+      "id": "FS_TLS13_sig_algs",
+      "severity": "INFO",
+      "finding": "ECDSA+SHA256"
+     },
+     {
+      "id": "TLS_extensions",
+      "severity": "INFO",
+      "finding": "'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended master secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'"
+     },
+     {
+      "id": "TLS_session_ticket",
+      "severity": "INFO",
+      "finding": "valid for 7200 seconds only (<daily)"
+     },
+     {
+      "id": "SSL_sessionID_support",
+      "severity": "INFO",
+      "finding": "yes"
+     },
+     {
+      "id": "sessionresumption_ticket",
+      "severity": "INFO",
+      "finding": "supported"
+     },
+     {
+      "id": "sessionresumption_ID",
+      "severity": "INFO",
+      "finding": "supported"
+     },
+     {
+      "id": "TLS_timestamp",
+      "severity": "INFO",
+      "finding": "random"
+     },
+     {
+      "id": "certificate_compression",
+      "severity": "INFO",
+      "finding": "none"
+     },
+     {
+      "id": "clientAuth",
+      "severity": "INFO",
+      "finding": "none"
+     },
+     {
+      "id": "cert_numbers",
+      "severity": "INFO",
+      "finding": "1"
+     },
+     {
+      "id": "cert_signatureAlgorithm",
+      "severity": "OK",
+      "finding": "ECDSA with SHA256"
+     },
+     {
+      "id": "cert_keySize",
+      "severity": "OK",
+      "finding": "EC 256 bits (curve P-256)"
+     },
+     {
+      "id": "cert_keyUsage",
+      "severity": "INFO",
+      "finding": "No server key usage information"
+     },
+     {
+      "id": "cert_extKeyUsage",
+      "severity": "INFO",
+      "finding": "TLS Web Server Authentication"
+     },
+     {
+      "id": "cert_serialNumber",
+      "severity": "INFO",
+      "finding": "0BBF77C2C5CFD6EE703DA9923C9787FC25C049A9"
+     },
+     {
+      "id": "cert_serialNumberLen",
+      "severity": "INFO",
+      "finding": "20"
+     },
+     {
+      "id": "cert_fingerprintSHA1",
+      "severity": "INFO",
+      "finding": "4D16EA7DA9F2A2B916983D9A5E909819F0A65F99"
+     },
+     {
+      "id": "cert_fingerprintSHA256",
+      "severity": "INFO",
+      "finding": "7A296AD95A816043EACEEB1850AE417F5C6D81C6D071E1E7F2968F199DE20E3B"
+     },
+     {
+      "id": "cert",
+      "severity": "INFO",
+      "finding": "-----BEGIN CERTIFICATE-----\nMIIBxTCCAWugAwIBAgIUC793wsXP1u5wPamSPJeH/CXASakwCgYIKoZIzj0EAwIwLTETMBEGA1UECgwKTG9jYWwgdGVzdDEWMBQGA1UEAwwNTG9jYWwgdGVzdCBDQTAeFw0yNjEyMjUwNjAzMDRaFw0yNzAzMjUwNjAzMDRaMBQxEjAQBgNVBAMMCWxvY2FsaG9zdDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABBbhslvZx29NxzL2hhS8tU7E0GicqXP4Sf4/Ih8bFOGZs355k576FzZDoX+mjDGMiSFE/2qs7Ss4Y2D5UAKOTAKjgYEwfzAdBgNVHQ4EFgQUvCqtZHpExZ2wnfY3AyATy51ZT6cwHwYDVR0jBBgwFoAUh/UsFseVIoecZqrbQ4/l5GVhj54wGgYDVR0RBBMwEYIJbG9jYWxob3N0hwR/AAABMAwGA1UdEwEB/wQCMAAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCgYIKoZIzj0EAwIDSAAwRQIhAPWidxZg5H9uMYUNXce8HDa8TCIe7FK1GSY6BjtvUIsKAiA2AQFDxFdTJiDbOOAFIfQAxWA+dMo0qC4MKjAb95IgWA==\n-----END CERTIFICATE-----"
+     },
+     {
+      "id": "cert_commonName",
+      "severity": "OK",
+      "finding": "localhost"
+     },
+     {
+      "id": "cert_commonName_wo_SNI",
+      "severity": "INFO",
+      "finding": "localhost"
+     },
+     {
+      "id": "cert_subjectAltName",
+      "severity": "INFO",
+      "finding": "localhost 127.0.0.1"
+     },
+     {
+      "id": "cert_trust",
+      "severity": "OK",
+      "finding": "Ok via SAN and CN (same w/o SNI)"
+     },
+     {
+      "id": "cert_chain_of_trust",
+      "severity": "OK",
+      "finding": "passed."
+     },
+     {
+      "id": "cert_certificatePolicies_EV",
+      "severity": "INFO",
+      "finding": "no"
+     },
+     {
+      "id": "cert_expirationStatus",
+      "severity": "OK",
+      "finding": "89 >= 60 days"
+     },
+     {
+      "id": "cert_notBefore",
+      "severity": "INFO",
+      "finding": "2026-12-25 06:03"
+     },
+     {
+      "id": "cert_notAfter",
+      "severity": "OK",
+      "finding": "2027-03-25 06:03"
+     },
+     {
+      "id": "cert_extlifeSpan",
+      "severity": "OK",
+      "finding": "certificate has no extended life time according to browser forum"
+     },
+     {
+      "id": "cert_eTLS",
+      "severity": "INFO",
+      "finding": "not present"
+     },
+     {
+      "id": "cert_crlDistributionPoints",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "cert_ocspURL",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "cert_revocation",
+      "severity": "HIGH",
+      "finding": "Neither CRL nor OCSP URI provided"
+     },
+     {
+      "id": "OCSP_stapling",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cert_mustStapleExtension",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "DNS_CAArecord",
+      "severity": "INFO",
+      "finding": "check skipped as instructed"
+     },
+     {
+      "id": "certificate_transparency",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "certs_countServer",
+      "severity": "INFO",
+      "finding": "1"
+     },
+     {
+      "id": "certs_list_ordering_problem",
+      "severity": "INFO",
+      "finding": "no"
+     },
+     {
+      "id": "cert_caIssuers",
+      "severity": "INFO",
+      "finding": "Local test CA (Local test)"
+     },
+     {
+      "id": "intermediate_cert_badOCSP",
+      "severity": "OK",
+      "finding": "intermediate certificate(s) is/are ok"
+     },
+     {
+      "id": "HTTP_status_code",
+      "severity": "INFO",
+      "finding": "200 OK ('/')"
+     },
+     {
+      "id": "HTTP_clock_skew",
+      "severity": "INFO",
+      "finding": "0 seconds from localtime"
+     },
+     {
+      "id": "HTTP_headerTime",
+      "severity": "INFO",
+      "finding": "1798178849"
+     },
+     {
+      "id": "HSTS_time",
+      "severity": "OK",
+      "finding": "365 days (=31536000 seconds) > 15552000 seconds"
+     },
+     {
+      "id": "HSTS_subdomains",
+      "severity": "OK",
+      "finding": "includes subdomains"
+     },
+     {
+      "id": "HSTS_preload",
+      "severity": "INFO",
+      "finding": "domain is NOT marked for preloading"
+     },
+     {
+      "id": "HPKP",
+      "severity": "INFO",
+      "finding": "No support for HTTP Public Key Pinning"
+     },
+     {
+      "id": "banner_server",
+      "severity": "INFO",
+      "finding": "stand"
+     },
+     {
+      "id": "banner_application",
+      "severity": "INFO",
+      "finding": "No application banner found"
+     },
+     {
+      "id": "cookie_count",
+      "severity": "INFO",
+      "finding": "0 at '/'"
+     },
+     {
+      "id": "X-Content-Type-Options",
+      "severity": "OK",
+      "finding": "nosniff"
+     },
+     {
+      "id": "banner_reverseproxy",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "heartbleed",
+      "severity": "OK",
+      "finding": "not vulnerable, no heartbeat extension"
+     },
+     {
+      "id": "CCS",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "ticketbleed",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "ROBOT",
+      "severity": "OK",
+      "finding": "not vulnerable, no RSA key transport cipher"
+     },
+     {
+      "id": "secure_renego",
+      "severity": "OK",
+      "finding": "supported"
+     },
+     {
+      "id": "secure_client_renego",
+      "severity": "OK",
+      "finding": "not vulnerable, mitigated"
+     },
+     {
+      "id": "CRIME_TLS",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "BREACH",
+      "severity": "OK",
+      "finding": "not vulnerable, no gzip/deflate/compress/br HTTP compression  - only supplied '/' tested"
+     },
+     {
+      "id": "POODLE_SSL",
+      "severity": "OK",
+      "finding": "not vulnerable, no SSLv3"
+     },
+     {
+      "id": "fallback_SCSV",
+      "severity": "OK",
+      "finding": "no protocol below TLS 1.2 offered"
+     },
+     {
+      "id": "SWEET32",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "FREAK",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "DROWN",
+      "severity": "OK",
+      "finding": "not vulnerable on this host and port"
+     },
+     {
+      "id": "DROWN_hint",
+      "severity": "INFO",
+      "finding": "no RSA certificate, can't be used with SSLv2 elsewhere"
+     },
+     {
+      "id": "LOGJAM",
+      "severity": "OK",
+      "finding": "not vulnerable, no DH EXPORT ciphers,"
+     },
+     {
+      "id": "LOGJAM-common_primes",
+      "severity": "OK",
+      "finding": "no DH key with <= TLS 1.2"
+     },
+     {
+      "id": "BEAST",
+      "severity": "OK",
+      "finding": "not vulnerable, no SSL3 or TLS1"
+     },
+     {
+      "id": "LUCKY13",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "winshock",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "RC4",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "clientsimulation-android_70",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-android_81",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-android_90",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_X",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_11_12",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_13_14",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_15",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-chrome_101_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-chromium_137_win11",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-firefox_100_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-firefox_137_win11",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_8_win7",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-ie_11_win7",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_11_win81",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_11_winphone81",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_11_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-edge_15_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-edge_101_win10_21h2",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-edge_133_win11_23h2",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-safari_184_ios_184",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-safari_154_osx_1231",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-safari_184_osx_154",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_7u25",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-java_80442",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_1102",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_1703",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_2106",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-go_1178",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-libressl_336",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_102e",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_111d",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_315",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_350",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-apple_mail_16_0",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-thunderbird_91_9",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "rating_spec",
+      "severity": "INFO",
+      "finding": "SSL Labs's 'SSL Server Rating Guide' (version 2009r from 2025-05-16)"
+     },
+     {
+      "id": "rating_doc",
+      "severity": "INFO",
+      "finding": "https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide"
+     },
+     {
+      "id": "protocol_support_score",
+      "severity": "INFO",
+      "finding": "100"
+     },
+     {
+      "id": "protocol_support_score_weighted",
+      "severity": "INFO",
+      "finding": "30"
+     },
+     {
+      "id": "key_exchange_score",
+      "severity": "INFO",
+      "finding": "100"
+     },
+     {
+      "id": "key_exchange_score_weighted",
+      "severity": "INFO",
+      "finding": "30"
+     },
+     {
+      "id": "cipher_strength_score",
+      "severity": "INFO",
+      "finding": "90"
+     },
+     {
+      "id": "cipher_strength_score_weighted",
+      "severity": "INFO",
+      "finding": "36"
+     },
+     {
+      "id": "final_score",
+      "severity": "INFO",
+      "finding": "96"
+     },
+     {
+      "id": "overall_grade",
+      "severity": "OK",
+      "finding": "A+"
+     },
+     {
+      "id": "scanTime",
+      "severity": "INFO",
+      "finding": "93"
+     }
+    ],
+    "certscan": [
+     {
+      "id": "service",
+      "severity": "INFO",
+      "finding": "HTTP"
+     },
+     {
+      "id": "pre_128cipher",
+      "severity": "INFO",
+      "finding": "No 128 cipher limit bug"
+     },
+     {
+      "id": "SSLv2",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "SSLv3",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1_1",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1_2",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "TLS1_3",
+      "severity": "OK",
+      "finding": "offered with final"
+     },
+     {
+      "id": "NPN",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "ALPN",
+      "severity": "INFO",
+      "finding": "http/1.1"
+     },
+     {
+      "id": "cipherlist_NULL",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_aNULL",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_EXPORT",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_LOW",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_3DES_IDEA",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_OBSOLETED",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_STRONG_NOFS",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_STRONG_FS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "cipher_order-tls1_2",
+      "severity": "OK",
+      "finding": "server"
+     },
+     {
+      "id": "cipher-tls1_2_xc02c",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc02c   ECDHE-ECDSA-AES256-GCM-SHA384     ECDH 253   AESGCM      256      TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xcca9",
+      "severity": "OK",
+      "finding": "TLSv1.2   xcca9   ECDHE-ECDSA-CHACHA20-POLY1305     ECDH 253   ChaCha20    256      TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc02b",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc02b   ECDHE-ECDSA-AES128-GCM-SHA256     ECDH 253   AESGCM      128      TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipherorder_TLSv1_2",
+      "severity": "INFO",
+      "finding": "ECDHE-ECDSA-AES256-GCM-SHA384 ECDHE-ECDSA-CHACHA20-POLY1305 ECDHE-ECDSA-AES128-GCM-SHA256"
+     },
+     {
+      "id": "prioritize_chacha_TLSv1_2",
+      "severity": "INFO",
+      "finding": "false"
+     },
+     {
+      "id": "cipher_order-tls1_3",
+      "severity": "OK",
+      "finding": "server"
+     },
+     {
+      "id": "cipher-tls1_3_x1302",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1302   TLS_AES_256_GCM_SHA384            ECDH/MLKEM AESGCM      256      TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_3_x1303",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1303   TLS_CHACHA20_POLY1305_SHA256      ECDH/MLKEM ChaCha20    256      TLS_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "cipher-tls1_3_x1301",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1301   TLS_AES_128_GCM_SHA256            ECDH/MLKEM AESGCM      128      TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipherorder_TLSv1_3",
+      "severity": "INFO",
+      "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "prioritize_chacha_TLSv1_3",
+      "severity": "INFO",
+      "finding": "false"
+     },
+     {
+      "id": "cipher_order",
+      "severity": "OK",
+      "finding": "server"
+     },
+     {
+      "id": "FS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "FS_ciphers",
+      "severity": "INFO",
+      "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 ECDHE-ECDSA-AES256-GCM-SHA384 ECDHE-ECDSA-CHACHA20-POLY1305 TLS_AES_128_GCM_SHA256 ECDHE-ECDSA-AES128-GCM-SHA256"
+     },
+     {
+      "id": "FS_KEMs",
+      "severity": "OK",
+      "finding": "SecP256r1MLKEM768 X25519MLKEM768"
+     },
+     {
+      "id": "FS_ECDHE_curves",
+      "severity": "OK",
+      "finding": "prime256v1 secp384r1 secp521r1 X25519 X448"
+     },
+     {
+      "id": "DH_groups",
+      "severity": "OK",
+      "finding": "ffdhe2048 ffdhe3072"
+     },
+     {
+      "id": "FS_TLS12_sig_algs",
+      "severity": "INFO",
+      "finding": "ECDSA+SHA256 ECDSA+SHA384 ECDSA+SHA512 ECDSA+SHA224"
+     },
+     {
+      "id": "FS_TLS13_sig_algs",
+      "severity": "INFO",
+      "finding": "ECDSA+SHA256"
+     },
+     {
+      "id": "TLS_extensions",
+      "severity": "INFO",
+      "finding": "'max fragment length/#1' 'supported_groups/#10' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended master secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'"
+     },
+     {
+      "id": "TLS_session_ticket",
+      "severity": "INFO",
+      "finding": "valid for 7200 seconds only (<daily)"
+     },
+     {
+      "id": "SSL_sessionID_support",
+      "severity": "INFO",
+      "finding": "yes"
+     },
+     {
+      "id": "sessionresumption_ticket",
+      "severity": "INFO",
+      "finding": "supported"
+     },
+     {
+      "id": "sessionresumption_ID",
+      "severity": "INFO",
+      "finding": "not supported"
+     },
+     {
+      "id": "TLS_timestamp",
+      "severity": "INFO",
+      "finding": "random"
+     },
+     {
+      "id": "certificate_compression",
+      "severity": "INFO",
+      "finding": "none"
+     },
+     {
+      "id": "clientAuth",
+      "severity": "INFO",
+      "finding": "none"
+     },
+     {
+      "id": "cert_numbers",
+      "severity": "INFO",
+      "finding": "1"
+     },
+     {
+      "id": "cert_signatureAlgorithm",
+      "severity": "OK",
+      "finding": "ECDSA with SHA256"
+     },
+     {
+      "id": "cert_keySize",
+      "severity": "OK",
+      "finding": "EC 256 bits (curve P-256)"
+     },
+     {
+      "id": "cert_keyUsage",
+      "severity": "INFO",
+      "finding": "No server key usage information"
+     },
+     {
+      "id": "cert_extKeyUsage",
+      "severity": "INFO",
+      "finding": "TLS Web Server Authentication"
+     },
+     {
+      "id": "cert_serialNumber",
+      "severity": "INFO",
+      "finding": "0BBF77C2C5CFD6EE703DA9923C9787FC25C049A9"
+     },
+     {
+      "id": "cert_serialNumberLen",
+      "severity": "INFO",
+      "finding": "20"
+     },
+     {
+      "id": "cert_fingerprintSHA1",
+      "severity": "INFO",
+      "finding": "4D16EA7DA9F2A2B916983D9A5E909819F0A65F99"
+     },
+     {
+      "id": "cert_fingerprintSHA256",
+      "severity": "INFO",
+      "finding": "7A296AD95A816043EACEEB1850AE417F5C6D81C6D071E1E7F2968F199DE20E3B"
+     },
+     {
+      "id": "cert",
+      "severity": "INFO",
+      "finding": "-----BEGIN CERTIFICATE-----\\nMIIBxTCCAWugAwIBAgIUC793wsXP1u5wPamSPJeH/CXASakwCgYIKoZIzj0EAwIwLTETMBEGA1UECgwKTG9jYWwgdGVzdDEWMBQGA1UEAwwNTG9jYWwgdGVzdCBDQTAeFw0yNjEyMjUwNjAzMDRaFw0yNzAzMjUwNjAzMDRaMBQxEjAQBgNVBAMMCWxvY2FsaG9zdDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABBbhslvZx29NxzL2hhS8tU7E0GicqXP4Sf4/Ih8bFOGZs355k576FzZDoX+mjDGMiSFE/2qs7Ss4Y2D5UAKOTAKjgYEwfzAdBgNVHQ4EFgQUvCqtZHpExZ2wnfY3AyATy51ZT6cwHwYDVR0jBBgwFoAUh/UsFseVIoecZqrbQ4/l5GVhj54wGgYDVR0RBBMwEYIJbG9jYWxob3N0hwR/AAABMAwGA1UdEwEB/wQCMAAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCgYIKoZIzj0EAwIDSAAwRQIhAPWidxZg5H9uMYUNXce8HDa8TCIe7FK1GSY6BjtvUIsKAiA2AQFDxFdTJiDbOOAFIfQAxWA+dMo0qC4MKjAb95IgWA==\\n-----END CERTIFICATE-----"
+     },
+     {
+      "id": "cert_commonName",
+      "severity": "OK",
+      "finding": "localhost"
+     },
+     {
+      "id": "cert_commonName_wo_SNI",
+      "severity": "INFO",
+      "finding": "localhost"
+     },
+     {
+      "id": "cert_subjectAltName",
+      "severity": "INFO",
+      "finding": "localhost 127.0.0.1"
+     },
+     {
+      "id": "cert_trust",
+      "severity": "OK",
+      "finding": "Ok via SAN and CN (same w/o SNI)"
+     },
+     {
+      "id": "cert_chain_of_trust",
+      "severity": "OK",
+      "finding": "passed."
+     },
+     {
+      "id": "cert_certificatePolicies_EV",
+      "severity": "INFO",
+      "finding": "no"
+     },
+     {
+      "id": "cert_expirationStatus",
+      "severity": "OK",
+      "finding": "89 >= 60 days"
+     },
+     {
+      "id": "cert_notBefore",
+      "severity": "INFO",
+      "finding": "2026-12-25 06:03"
+     },
+     {
+      "id": "cert_notAfter",
+      "severity": "OK",
+      "finding": "2027-03-25 06:03"
+     },
+     {
+      "id": "cert_extlifeSpan",
+      "severity": "OK",
+      "finding": "certificate has no extended life time according to browser forum"
+     },
+     {
+      "id": "cert_eTLS",
+      "severity": "INFO",
+      "finding": "not present"
+     },
+     {
+      "id": "cert_crlDistributionPoints",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "cert_ocspURL",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "cert_revocation",
+      "severity": "HIGH",
+      "finding": "Neither CRL nor OCSP URI provided"
+     },
+     {
+      "id": "OCSP_stapling",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cert_mustStapleExtension",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "DNS_CAArecord",
+      "severity": "INFO",
+      "finding": "check skipped as instructed"
+     },
+     {
+      "id": "certificate_transparency",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "certs_countServer",
+      "severity": "INFO",
+      "finding": "1"
+     },
+     {
+      "id": "certs_list_ordering_problem",
+      "severity": "INFO",
+      "finding": "no"
+     },
+     {
+      "id": "cert_caIssuers",
+      "severity": "INFO",
+      "finding": "Local test CA (Local test)"
+     },
+     {
+      "id": "intermediate_cert_badOCSP",
+      "severity": "OK",
+      "finding": "intermediate certificate(s) is/are ok"
+     },
+     {
+      "id": "HTTP_status_code",
+      "severity": "INFO",
+      "finding": "200 OK ('/')"
+     },
+     {
+      "id": "HTTP_clock_skew",
+      "severity": "INFO",
+      "finding": "0 seconds from localtime"
+     },
+     {
+      "id": "HTTP_headerTime",
+      "severity": "INFO",
+      "finding": "1798178798"
+     },
+     {
+      "id": "HSTS_time",
+      "severity": "OK",
+      "finding": "365 days (=31536000 seconds) > 15552000 seconds"
+     },
+     {
+      "id": "HSTS_subdomains",
+      "severity": "OK",
+      "finding": "includes subdomains"
+     },
+     {
+      "id": "HSTS_preload",
+      "severity": "INFO",
+      "finding": "domain is NOT marked for preloading"
+     },
+     {
+      "id": "HPKP",
+      "severity": "INFO",
+      "finding": "No support for HTTP Public Key Pinning"
+     },
+     {
+      "id": "banner_server",
+      "severity": "INFO",
+      "finding": "stand"
+     },
+     {
+      "id": "banner_application",
+      "severity": "INFO",
+      "finding": "No application banner found"
+     },
+     {
+      "id": "cookie_count",
+      "severity": "INFO",
+      "finding": "0 at '/'"
+     },
+     {
+      "id": "X-Content-Type-Options",
+      "severity": "OK",
+      "finding": "nosniff"
+     },
+     {
+      "id": "banner_reverseproxy",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "secure_renego",
+      "severity": "OK",
+      "finding": "supported"
+     },
+     {
+      "id": "secure_client_renego",
+      "severity": "OK",
+      "finding": "not vulnerable, mitigated"
+     },
+     {
+      "id": "CRIME_TLS",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "BREACH",
+      "severity": "OK",
+      "finding": "not vulnerable, no gzip/deflate/compress/br HTTP compression  - only supplied '/' tested"
+     },
+     {
+      "id": "POODLE_SSL",
+      "severity": "OK",
+      "finding": "not vulnerable, no SSLv3"
+     },
+     {
+      "id": "fallback_SCSV",
+      "severity": "OK",
+      "finding": "no protocol below TLS 1.2 offered"
+     },
+     {
+      "id": "SWEET32",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "FREAK",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "DROWN",
+      "severity": "OK",
+      "finding": "not vulnerable on this host and port"
+     },
+     {
+      "id": "DROWN_hint",
+      "severity": "INFO",
+      "finding": "no RSA certificate, can't be used with SSLv2 elsewhere"
+     },
+     {
+      "id": "LOGJAM",
+      "severity": "OK",
+      "finding": "not vulnerable, no DH EXPORT ciphers,"
+     },
+     {
+      "id": "LOGJAM-common_primes",
+      "severity": "OK",
+      "finding": "no DH key with <= TLS 1.2"
+     },
+     {
+      "id": "BEAST",
+      "severity": "OK",
+      "finding": "not vulnerable, no SSL3 or TLS1"
+     },
+     {
+      "id": "LUCKY13",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "winshock",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "RC4",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "clientsimulation-android_70",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-android_81",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-android_90",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_X",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_11_12",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_13_14",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_15",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-chrome_101_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-chromium_137_win11",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-firefox_100_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-firefox_137_win11",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_8_win7",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-ie_11_win7",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_11_win81",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_11_winphone81",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_11_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-edge_15_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-edge_101_win10_21h2",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-edge_133_win11_23h2",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-safari_184_ios_184",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-safari_154_osx_1231",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-safari_184_osx_154",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_7u25",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-java_80442",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_1102",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_1703",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_2106",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-go_1178",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-libressl_336",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_102e",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_111d",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_315",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_350",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-apple_mail_16_0",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-ECDSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-thunderbird_91_9",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "rating_spec",
+      "severity": "INFO",
+      "finding": "SSL Labs's 'SSL Server Rating Guide' (version 2009r from 2025-05-16)"
+     },
+     {
+      "id": "rating_doc",
+      "severity": "INFO",
+      "finding": "https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide"
+     },
+     {
+      "id": "protocol_support_score",
+      "severity": "INFO",
+      "finding": "100"
+     },
+     {
+      "id": "protocol_support_score_weighted",
+      "severity": "INFO",
+      "finding": "30"
+     },
+     {
+      "id": "key_exchange_score",
+      "severity": "INFO",
+      "finding": "100"
+     },
+     {
+      "id": "key_exchange_score_weighted",
+      "severity": "INFO",
+      "finding": "30"
+     },
+     {
+      "id": "cipher_strength_score",
+      "severity": "INFO",
+      "finding": "90"
+     },
+     {
+      "id": "cipher_strength_score_weighted",
+      "severity": "INFO",
+      "finding": "36"
+     },
+     {
+      "id": "final_score",
+      "severity": "INFO",
+      "finding": "96"
+     },
+     {
+      "id": "overall_grade",
+      "severity": "OK",
+      "finding": "A+"
+     },
+     {
+      "id": "rating_note",
+      "severity": "INFO",
+      "finding": "Heartbleed, CCS, Ticketbleed, ROBOT are not part of this grade: those probes are not sent"
+     },
+     {
+      "id": "scanTime",
+      "severity": "INFO",
+      "finding": "1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tls13-only",
+   "about": "TLS 1.3 only, RSA 2048, trusted local CA",
+   "certscan": {
+    "median_s": 0.131,
+    "samples_s": [
+     0.127,
+     0.131,
+     0.135
+    ],
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "findings": [
+     146,
+     146,
+     146
+    ],
+    "connections": [
+     101,
+     101,
+     101
+    ],
+    "load_1m": [
+     61.333,
+     51.995,
+     51.995
+    ]
+   },
+   "testssl": {
+    "median_s": 78.252,
+    "samples_s": [
+     81.246,
+     78.252,
+     74.891
+    ],
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "findings": [
+     150,
+     150,
+     150
+    ],
+    "connections": [
+     126,
+     126,
+     126
+    ],
+    "load_1m": [
+     83.748,
+     51.995,
+     35.13
+    ]
+   },
+   "counts_per_run": [
+    {
+     "same": 142,
+     "text_differs": 2,
+     "severity_differs": 0,
+     "only_testssl": 5,
+     "only_certscan": 1
+    },
+    {
+     "same": 142,
+     "text_differs": 2,
+     "severity_differs": 0,
+     "only_testssl": 5,
+     "only_certscan": 1
+    },
+    {
+     "same": 142,
+     "text_differs": 2,
+     "severity_differs": 0,
+     "only_testssl": 5,
+     "only_certscan": 1
+    }
+   ],
+   "comparison": {
+    "same": [
+     "service",
+     "pre_128cipher",
+     "SSLv2",
+     "SSLv3",
+     "TLS1",
+     "TLS1_1",
+     "TLS1_2",
+     "TLS1_3",
+     "NPN",
+     "ALPN",
+     "cipherlist_NULL",
+     "cipherlist_aNULL",
+     "cipherlist_EXPORT",
+     "cipherlist_LOW",
+     "cipherlist_3DES_IDEA",
+     "cipherlist_OBSOLETED",
+     "cipherlist_STRONG_NOFS",
+     "cipherlist_STRONG_FS",
+     "cipher_order-tls1_3",
+     "cipher-tls1_3_x1302",
+     "cipher-tls1_3_x1303",
+     "cipher-tls1_3_x1301",
+     "cipherorder_TLSv1_3",
+     "prioritize_chacha_TLSv1_3",
+     "cipher_order",
+     "FS",
+     "FS_ciphers",
+     "FS_KEMs",
+     "FS_ECDHE_curves",
+     "DH_groups",
+     "FS_TLS13_sig_algs",
+     "TLS_extensions",
+     "TLS_session_ticket",
+     "SSL_sessionID_support",
+     "sessionresumption_ticket",
+     "sessionresumption_ID",
+     "TLS_timestamp",
+     "certificate_compression",
+     "clientAuth",
+     "cert_numbers",
+     "cert_signatureAlgorithm",
+     "cert_keySize",
+     "cert_keyUsage",
+     "cert_extKeyUsage",
+     "cert_serialNumber",
+     "cert_serialNumberLen",
+     "cert_fingerprintSHA1",
+     "cert_fingerprintSHA256",
+     "cert_commonName",
+     "cert_commonName_wo_SNI",
+     "cert_subjectAltName",
+     "cert_trust",
+     "cert_chain_of_trust",
+     "cert_certificatePolicies_EV",
+     "cert_expirationStatus",
+     "cert_notBefore",
+     "cert_notAfter",
+     "cert_extlifeSpan",
+     "cert_eTLS",
+     "cert_crlDistributionPoints",
+     "cert_ocspURL",
+     "cert_revocation",
+     "OCSP_stapling",
+     "cert_mustStapleExtension",
+     "DNS_CAArecord",
+     "certificate_transparency",
+     "certs_countServer",
+     "certs_list_ordering_problem",
+     "cert_caIssuers",
+     "intermediate_cert_badOCSP",
+     "HTTP_status_code",
+     "HTTP_clock_skew",
+     "HSTS_time",
+     "HSTS_subdomains",
+     "HSTS_preload",
+     "HPKP",
+     "banner_server",
+     "banner_application",
+     "cookie_count",
+     "X-Content-Type-Options",
+     "banner_reverseproxy",
+     "secure_renego",
+     "secure_client_renego",
+     "CRIME_TLS",
+     "BREACH",
+     "POODLE_SSL",
+     "fallback_SCSV",
+     "SWEET32",
+     "FREAK",
+     "DROWN",
+     "DROWN_hint",
+     "LOGJAM",
+     "LOGJAM-common_primes",
+     "BEAST",
+     "LUCKY13",
+     "winshock",
+     "RC4",
+     "clientsimulation-android_70",
+     "clientsimulation-android_81",
+     "clientsimulation-android_90",
+     "clientsimulation-android_X",
+     "clientsimulation-android_11_12",
+     "clientsimulation-android_13_14",
+     "clientsimulation-android_15",
+     "clientsimulation-chrome_101_win10",
+     "clientsimulation-chromium_137_win11",
+     "clientsimulation-firefox_100_win10",
+     "clientsimulation-firefox_137_win11",
+     "clientsimulation-ie_8_win7",
+     "clientsimulation-ie_11_win7",
+     "clientsimulation-ie_11_win81",
+     "clientsimulation-ie_11_winphone81",
+     "clientsimulation-ie_11_win10",
+     "clientsimulation-edge_15_win10",
+     "clientsimulation-edge_101_win10_21h2",
+     "clientsimulation-edge_133_win11_23h2",
+     "clientsimulation-safari_184_ios_184",
+     "clientsimulation-safari_154_osx_1231",
+     "clientsimulation-safari_184_osx_154",
+     "clientsimulation-java_7u25",
+     "clientsimulation-java_80442",
+     "clientsimulation-java_1102",
+     "clientsimulation-java_1703",
+     "clientsimulation-java_2106",
+     "clientsimulation-go_1178",
+     "clientsimulation-libressl_336",
+     "clientsimulation-openssl_102e",
+     "clientsimulation-openssl_111d",
+     "clientsimulation-openssl_315",
+     "clientsimulation-openssl_350",
+     "clientsimulation-apple_mail_16_0",
+     "clientsimulation-thunderbird_91_9",
+     "rating_spec",
+     "rating_doc",
+     "protocol_support_score",
+     "protocol_support_score_weighted",
+     "key_exchange_score",
+     "key_exchange_score_weighted",
+     "cipher_strength_score",
+     "cipher_strength_score_weighted",
+     "final_score",
+     "overall_grade"
+    ],
+    "text_differs": [
+     {
+      "id": "cert",
+      "severity": "INFO",
+      "testssl": "-----BEGIN CERTIFICATE-----\nMIICkTCCAjagAwIBAgIUUCo0sBB677MgXRcLwlToJrrvQEAwCgYIKoZIzj0EAwIwLTETMBEGA1UECgwKTG9jYWwgdGVzdDEWMBQGA1UEAwwNTG9jYWwgdGVzdCBDQTAeFw0yNjEyMjUwNjAzMDRaFw0yNzAzMjUwNjAzMDRaMBQxEjAQBgNVBAMMCWxvY2FsaG9zdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMQZQIFPgna9rq9g6VhtauX6ENbb4KXvLyq1HPTanpg+X4ctes0tNyCiizM/gaymoLWFSDL845Cc3LH9OfU+itaBVUz5kg0sPYCL2Q3vZV3wtpw28U/w1rcKV2PrvVCgm8r5NMzAqQQrq52B4tN0dEcxPTGXtjEkl/RNVtP8yNbwAEaNvOUehBTsEMac9+AV4++FudMJDokhy060OfqLbYgTL/yJf/bP+blkGYdJb5MD5Xdb1lbtu7aD0mJt53UUloq4w+wtWuWONag27i/TyrM+PP9MXzWeE0uegKEEF7+opSUl07LPxw25csSHhSfb1wgHXFPwjTd06n0ctz7HiFMCAwEAAaOBgTB/MB0GA1UdDgQWBBStDobHaGnNwCfGcve3AJIx7PcikDAfBgNVHSMEGDAWgBSH9SwWx5Uih5xmqttDj+XkZWGPnjAaBgNVHREEEzARgglsb2NhbGhvc3SHBH8AAAEwDAYDVR0TAQH/BAIwADATBgNVHSUEDDAKBggrBgEFBQcDATAKBggqhkjOPQQDAgNJADBGAiEAnf+e3rGm60oGjEeLU8QBtt36EWtRF7fKMDL/HWFgMFsCIQD/XFrkUSCQBKx428aWtI19TLVqfnKHUdU9kQ9YQDGwlg==\n-----END CERTIFICATE-----",
+      "certscan": "-----BEGIN CERTIFICATE-----\\nMIICkTCCAjagAwIBAgIUUCo0sBB677MgXRcLwlToJrrvQEAwCgYIKoZIzj0EAwIwLTETMBEGA1UECgwKTG9jYWwgdGVzdDEWMBQGA1UEAwwNTG9jYWwgdGVzdCBDQTAeFw0yNjEyMjUwNjAzMDRaFw0yNzAzMjUwNjAzMDRaMBQxEjAQBgNVBAMMCWxvY2FsaG9zdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMQZQIFPgna9rq9g6VhtauX6ENbb4KXvLyq1HPTanpg+X4ctes0tNyCiizM/gaymoLWFSDL845Cc3LH9OfU+itaBVUz5kg0sPYCL2Q3vZV3wtpw28U/w1rcKV2PrvVCgm8r5NMzAqQQrq52B4tN0dEcxPTGXtjEkl/RNVtP8yNbwAEaNvOUehBTsEMac9+AV4++FudMJDokhy060OfqLbYgTL/yJf/bP+blkGYdJb5MD5Xdb1lbtu7aD0mJt53UUloq4w+wtWuWONag27i/TyrM+PP9MXzWeE0uegKEEF7+opSUl07LPxw25csSHhSfb1wgHXFPwjTd06n0ctz7HiFMCAwEAAaOBgTB/MB0GA1UdDgQWBBStDobHaGnNwCfGcve3AJIx7PcikDAfBgNVHSMEGDAWgBSH9SwWx5Uih5xmqttDj+XkZWGPnjAaBgNVHREEEzARgglsb2NhbGhvc3SHBH8AAAEwDAYDVR0TAQH/BAIwADATBgNVHSUEDDAKBggrBgEFBQcDATAKBggqhkjOPQQDAgNJADBGAiEAnf+e3rGm60oGjEeLU8QBtt36EWtRF7fKMDL/HWFgMFsCIQD/XFrkUSCQBKx428aWtI19TLVqfnKHUdU9kQ9YQDGwlg==\\n-----END CERTIFICATE-----"
+     },
+     {
+      "id": "HTTP_headerTime",
+      "severity": "INFO",
+      "testssl": "1798179094",
+      "certscan": "1798179052"
+     }
+    ],
+    "severity_differs": [],
+    "only_testssl": [
+     {
+      "id": "engine_problem",
+      "severity": "WARN",
+      "finding": "No engine or GOST support via engine with your /opt/homebrew/opt/openssl@3/bin/openssl"
+     },
+     {
+      "id": "heartbleed",
+      "severity": "OK",
+      "finding": "not vulnerable, no heartbeat extension"
+     },
+     {
+      "id": "CCS",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "ticketbleed",
+      "severity": "OK",
+      "finding": "no session ticket extension"
+     },
+     {
+      "id": "ROBOT",
+      "severity": "OK",
+      "finding": "not vulnerable, no RSA key transport cipher"
+     }
+    ],
+    "only_certscan": [
+     {
+      "id": "rating_note",
+      "severity": "INFO",
+      "finding": "Heartbleed, CCS, Ticketbleed, ROBOT are not part of this grade: those probes are not sent"
+     }
+    ]
+   },
+   "findings": {
+    "testssl": [
+     {
+      "id": "engine_problem",
+      "severity": "WARN",
+      "finding": "No engine or GOST support via engine with your /opt/homebrew/opt/openssl@3/bin/openssl"
+     },
+     {
+      "id": "service",
+      "severity": "INFO",
+      "finding": "HTTP"
+     },
+     {
+      "id": "pre_128cipher",
+      "severity": "INFO",
+      "finding": "No 128 cipher limit bug"
+     },
+     {
+      "id": "SSLv2",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "SSLv3",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1_1",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1_2",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1_3",
+      "severity": "OK",
+      "finding": "offered with final"
+     },
+     {
+      "id": "NPN",
+      "severity": "WARN",
+      "finding": "not possible for TLS 1.3-only hosts"
+     },
+     {
+      "id": "ALPN",
+      "severity": "INFO",
+      "finding": "http/1.1"
+     },
+     {
+      "id": "cipherlist_NULL",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_aNULL",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_EXPORT",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_LOW",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_3DES_IDEA",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_OBSOLETED",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_STRONG_NOFS",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_STRONG_FS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "cipher_order-tls1_3",
+      "severity": "OK",
+      "finding": "server"
+     },
+     {
+      "id": "cipher-tls1_3_x1302",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1302   TLS_AES_256_GCM_SHA384            ECDH/MLKEM AESGCM      256      TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_3_x1303",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1303   TLS_CHACHA20_POLY1305_SHA256      ECDH/MLKEM ChaCha20    256      TLS_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "cipher-tls1_3_x1301",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1301   TLS_AES_128_GCM_SHA256            ECDH/MLKEM AESGCM      128      TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipherorder_TLSv1_3",
+      "severity": "INFO",
+      "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "prioritize_chacha_TLSv1_3",
+      "severity": "INFO",
+      "finding": "false"
+     },
+     {
+      "id": "cipher_order",
+      "severity": "INFO",
+      "finding": "server (TLS 1.3)"
+     },
+     {
+      "id": "FS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "FS_ciphers",
+      "severity": "INFO",
+      "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "FS_KEMs",
+      "severity": "OK",
+      "finding": "SecP256r1MLKEM768 X25519MLKEM768"
+     },
+     {
+      "id": "FS_ECDHE_curves",
+      "severity": "OK",
+      "finding": "prime256v1 secp384r1 secp521r1 X25519 X448"
+     },
+     {
+      "id": "DH_groups",
+      "severity": "OK",
+      "finding": "ffdhe2048 ffdhe3072"
+     },
+     {
+      "id": "FS_TLS13_sig_algs",
+      "severity": "INFO",
+      "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512"
+     },
+     {
+      "id": "TLS_extensions",
+      "severity": "INFO",
+      "finding": "'supported versions/#43' 'key share/#51'"
+     },
+     {
+      "id": "TLS_session_ticket",
+      "severity": "INFO",
+      "finding": "valid for 7200 seconds only (<daily)"
+     },
+     {
+      "id": "SSL_sessionID_support",
+      "severity": "INFO",
+      "finding": "yes"
+     },
+     {
+      "id": "sessionresumption_ticket",
+      "severity": "INFO",
+      "finding": "supported"
+     },
+     {
+      "id": "sessionresumption_ID",
+      "severity": "INFO",
+      "finding": "supported"
+     },
+     {
+      "id": "TLS_timestamp",
+      "severity": "INFO",
+      "finding": "random"
+     },
+     {
+      "id": "certificate_compression",
+      "severity": "INFO",
+      "finding": "none"
+     },
+     {
+      "id": "clientAuth",
+      "severity": "INFO",
+      "finding": "none"
+     },
+     {
+      "id": "cert_numbers",
+      "severity": "INFO",
+      "finding": "1"
+     },
+     {
+      "id": "cert_signatureAlgorithm",
+      "severity": "OK",
+      "finding": "ECDSA with SHA256"
+     },
+     {
+      "id": "cert_keySize",
+      "severity": "INFO",
+      "finding": "RSA 2048 bits (exponent is 65537)"
+     },
+     {
+      "id": "cert_keyUsage",
+      "severity": "INFO",
+      "finding": "No server key usage information"
+     },
+     {
+      "id": "cert_extKeyUsage",
+      "severity": "INFO",
+      "finding": "TLS Web Server Authentication"
+     },
+     {
+      "id": "cert_serialNumber",
+      "severity": "INFO",
+      "finding": "502A34B0107AEFB3205D170BC254E826BAEF4040"
+     },
+     {
+      "id": "cert_serialNumberLen",
+      "severity": "INFO",
+      "finding": "20"
+     },
+     {
+      "id": "cert_fingerprintSHA1",
+      "severity": "INFO",
+      "finding": "04F2220EB09391A2239B8D24006679845AC22FBB"
+     },
+     {
+      "id": "cert_fingerprintSHA256",
+      "severity": "INFO",
+      "finding": "5C327FFE2CEC9C84EBAB3D04A2064E3E5F64CE6C6BEC727A72A7494FBBE8D57E"
+     },
+     {
+      "id": "cert",
+      "severity": "INFO",
+      "finding": "-----BEGIN CERTIFICATE-----\nMIICkTCCAjagAwIBAgIUUCo0sBB677MgXRcLwlToJrrvQEAwCgYIKoZIzj0EAwIwLTETMBEGA1UECgwKTG9jYWwgdGVzdDEWMBQGA1UEAwwNTG9jYWwgdGVzdCBDQTAeFw0yNjEyMjUwNjAzMDRaFw0yNzAzMjUwNjAzMDRaMBQxEjAQBgNVBAMMCWxvY2FsaG9zdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMQZQIFPgna9rq9g6VhtauX6ENbb4KXvLyq1HPTanpg+X4ctes0tNyCiizM/gaymoLWFSDL845Cc3LH9OfU+itaBVUz5kg0sPYCL2Q3vZV3wtpw28U/w1rcKV2PrvVCgm8r5NMzAqQQrq52B4tN0dEcxPTGXtjEkl/RNVtP8yNbwAEaNvOUehBTsEMac9+AV4++FudMJDokhy060OfqLbYgTL/yJf/bP+blkGYdJb5MD5Xdb1lbtu7aD0mJt53UUloq4w+wtWuWONag27i/TyrM+PP9MXzWeE0uegKEEF7+opSUl07LPxw25csSHhSfb1wgHXFPwjTd06n0ctz7HiFMCAwEAAaOBgTB/MB0GA1UdDgQWBBStDobHaGnNwCfGcve3AJIx7PcikDAfBgNVHSMEGDAWgBSH9SwWx5Uih5xmqttDj+XkZWGPnjAaBgNVHREEEzARgglsb2NhbGhvc3SHBH8AAAEwDAYDVR0TAQH/BAIwADATBgNVHSUEDDAKBggrBgEFBQcDATAKBggqhkjOPQQDAgNJADBGAiEAnf+e3rGm60oGjEeLU8QBtt36EWtRF7fKMDL/HWFgMFsCIQD/XFrkUSCQBKx428aWtI19TLVqfnKHUdU9kQ9YQDGwlg==\n-----END CERTIFICATE-----"
+     },
+     {
+      "id": "cert_commonName",
+      "severity": "OK",
+      "finding": "localhost"
+     },
+     {
+      "id": "cert_commonName_wo_SNI",
+      "severity": "INFO",
+      "finding": "localhost"
+     },
+     {
+      "id": "cert_subjectAltName",
+      "severity": "INFO",
+      "finding": "localhost 127.0.0.1"
+     },
+     {
+      "id": "cert_trust",
+      "severity": "OK",
+      "finding": "Ok via SAN and CN (same w/o SNI)"
+     },
+     {
+      "id": "cert_chain_of_trust",
+      "severity": "OK",
+      "finding": "passed."
+     },
+     {
+      "id": "cert_certificatePolicies_EV",
+      "severity": "INFO",
+      "finding": "no"
+     },
+     {
+      "id": "cert_expirationStatus",
+      "severity": "OK",
+      "finding": "89 >= 60 days"
+     },
+     {
+      "id": "cert_notBefore",
+      "severity": "INFO",
+      "finding": "2026-12-25 06:03"
+     },
+     {
+      "id": "cert_notAfter",
+      "severity": "OK",
+      "finding": "2027-03-25 06:03"
+     },
+     {
+      "id": "cert_extlifeSpan",
+      "severity": "OK",
+      "finding": "certificate has no extended life time according to browser forum"
+     },
+     {
+      "id": "cert_eTLS",
+      "severity": "INFO",
+      "finding": "not present"
+     },
+     {
+      "id": "cert_crlDistributionPoints",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "cert_ocspURL",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "cert_revocation",
+      "severity": "HIGH",
+      "finding": "Neither CRL nor OCSP URI provided"
+     },
+     {
+      "id": "OCSP_stapling",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cert_mustStapleExtension",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "DNS_CAArecord",
+      "severity": "INFO",
+      "finding": "check skipped as instructed"
+     },
+     {
+      "id": "certificate_transparency",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "certs_countServer",
+      "severity": "INFO",
+      "finding": "1"
+     },
+     {
+      "id": "certs_list_ordering_problem",
+      "severity": "INFO",
+      "finding": "no"
+     },
+     {
+      "id": "cert_caIssuers",
+      "severity": "INFO",
+      "finding": "Local test CA (Local test)"
+     },
+     {
+      "id": "intermediate_cert_badOCSP",
+      "severity": "OK",
+      "finding": "intermediate certificate(s) is/are ok"
+     },
+     {
+      "id": "HTTP_status_code",
+      "severity": "INFO",
+      "finding": "200 OK ('/')"
+     },
+     {
+      "id": "HTTP_clock_skew",
+      "severity": "INFO",
+      "finding": "0 seconds from localtime"
+     },
+     {
+      "id": "HTTP_headerTime",
+      "severity": "INFO",
+      "finding": "1798179094"
+     },
+     {
+      "id": "HSTS_time",
+      "severity": "OK",
+      "finding": "365 days (=31536000 seconds) > 15552000 seconds"
+     },
+     {
+      "id": "HSTS_subdomains",
+      "severity": "OK",
+      "finding": "includes subdomains"
+     },
+     {
+      "id": "HSTS_preload",
+      "severity": "INFO",
+      "finding": "domain is NOT marked for preloading"
+     },
+     {
+      "id": "HPKP",
+      "severity": "INFO",
+      "finding": "No support for HTTP Public Key Pinning"
+     },
+     {
+      "id": "banner_server",
+      "severity": "INFO",
+      "finding": "stand"
+     },
+     {
+      "id": "banner_application",
+      "severity": "INFO",
+      "finding": "No application banner found"
+     },
+     {
+      "id": "cookie_count",
+      "severity": "INFO",
+      "finding": "0 at '/'"
+     },
+     {
+      "id": "X-Content-Type-Options",
+      "severity": "OK",
+      "finding": "nosniff"
+     },
+     {
+      "id": "banner_reverseproxy",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "heartbleed",
+      "severity": "OK",
+      "finding": "not vulnerable, no heartbeat extension"
+     },
+     {
+      "id": "CCS",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "ticketbleed",
+      "severity": "OK",
+      "finding": "no session ticket extension"
+     },
+     {
+      "id": "ROBOT",
+      "severity": "OK",
+      "finding": "not vulnerable, no RSA key transport cipher"
+     },
+     {
+      "id": "secure_renego",
+      "severity": "OK",
+      "finding": "TLS 1.3 only server"
+     },
+     {
+      "id": "secure_client_renego",
+      "severity": "OK",
+      "finding": "not vulnerable, TLS 1.3 only"
+     },
+     {
+      "id": "CRIME_TLS",
+      "severity": "OK",
+      "finding": "TLS 1.3 only server"
+     },
+     {
+      "id": "BREACH",
+      "severity": "OK",
+      "finding": "not vulnerable, no gzip/deflate/compress/br HTTP compression  - only supplied '/' tested"
+     },
+     {
+      "id": "POODLE_SSL",
+      "severity": "OK",
+      "finding": "not vulnerable, no SSLv3"
+     },
+     {
+      "id": "fallback_SCSV",
+      "severity": "OK",
+      "finding": "only TLS 1.3 supported"
+     },
+     {
+      "id": "SWEET32",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "FREAK",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "DROWN",
+      "severity": "OK",
+      "finding": "not vulnerable on this host and port"
+     },
+     {
+      "id": "DROWN_hint",
+      "severity": "INFO",
+      "finding": "Make sure you don't use this certificate elsewhere with SSLv2 enabled services, see https://search.censys.io/search?resource=hosts&virtual_hosts=INCLUDE&q=5C327FFE2CEC9C84EBAB3D04A2064E3E5F64CE6C6BEC727A72A7494FBBE8D57E"
+     },
+     {
+      "id": "LOGJAM",
+      "severity": "OK",
+      "finding": "not vulnerable, no DH EXPORT ciphers,"
+     },
+     {
+      "id": "LOGJAM-common_primes",
+      "severity": "OK",
+      "finding": "no DH key with <= TLS 1.2"
+     },
+     {
+      "id": "BEAST",
+      "severity": "OK",
+      "finding": "not vulnerable, no SSL3 or TLS1"
+     },
+     {
+      "id": "LUCKY13",
+      "severity": "OK",
+      "finding": "not vulnerable, TLS 1.3 only"
+     },
+     {
+      "id": "winshock",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "RC4",
+      "severity": "OK",
+      "finding": "not vulnerable, TLS 1.3 only"
+     },
+     {
+      "id": "clientsimulation-android_70",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-android_81",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-android_90",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_X",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_11_12",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_13_14",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_15",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-chrome_101_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-chromium_137_win11",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-firefox_100_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-firefox_137_win11",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_8_win7",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-ie_11_win7",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-ie_11_win81",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-ie_11_winphone81",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-ie_11_win10",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-edge_15_win10",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-edge_101_win10_21h2",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-edge_133_win11_23h2",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-safari_184_ios_184",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-safari_154_osx_1231",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-safari_184_osx_154",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_7u25",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-java_80442",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_1102",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_1703",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_2106",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-go_1178",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-libressl_336",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_102e",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-openssl_111d",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_315",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_350",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-apple_mail_16_0",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-thunderbird_91_9",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "rating_spec",
+      "severity": "INFO",
+      "finding": "SSL Labs's 'SSL Server Rating Guide' (version 2009r from 2025-05-16)"
+     },
+     {
+      "id": "rating_doc",
+      "severity": "INFO",
+      "finding": "https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide"
+     },
+     {
+      "id": "protocol_support_score",
+      "severity": "INFO",
+      "finding": "100"
+     },
+     {
+      "id": "protocol_support_score_weighted",
+      "severity": "INFO",
+      "finding": "30"
+     },
+     {
+      "id": "key_exchange_score",
+      "severity": "INFO",
+      "finding": "90"
+     },
+     {
+      "id": "key_exchange_score_weighted",
+      "severity": "INFO",
+      "finding": "27"
+     },
+     {
+      "id": "cipher_strength_score",
+      "severity": "INFO",
+      "finding": "90"
+     },
+     {
+      "id": "cipher_strength_score_weighted",
+      "severity": "INFO",
+      "finding": "36"
+     },
+     {
+      "id": "final_score",
+      "severity": "INFO",
+      "finding": "93"
+     },
+     {
+      "id": "overall_grade",
+      "severity": "OK",
+      "finding": "A+"
+     },
+     {
+      "id": "scanTime",
+      "severity": "INFO",
+      "finding": "75"
+     }
+    ],
+    "certscan": [
+     {
+      "id": "service",
+      "severity": "INFO",
+      "finding": "HTTP"
+     },
+     {
+      "id": "pre_128cipher",
+      "severity": "INFO",
+      "finding": "No 128 cipher limit bug"
+     },
+     {
+      "id": "SSLv2",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "SSLv3",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1_1",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1_2",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1_3",
+      "severity": "OK",
+      "finding": "offered with final"
+     },
+     {
+      "id": "NPN",
+      "severity": "WARN",
+      "finding": "not possible for TLS 1.3-only hosts"
+     },
+     {
+      "id": "ALPN",
+      "severity": "INFO",
+      "finding": "http/1.1"
+     },
+     {
+      "id": "cipherlist_NULL",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_aNULL",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_EXPORT",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_LOW",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_3DES_IDEA",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_OBSOLETED",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_STRONG_NOFS",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_STRONG_FS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "cipher_order-tls1_3",
+      "severity": "OK",
+      "finding": "server"
+     },
+     {
+      "id": "cipher-tls1_3_x1302",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1302   TLS_AES_256_GCM_SHA384            ECDH/MLKEM AESGCM      256      TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_3_x1303",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1303   TLS_CHACHA20_POLY1305_SHA256      ECDH/MLKEM ChaCha20    256      TLS_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "cipher-tls1_3_x1301",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1301   TLS_AES_128_GCM_SHA256            ECDH/MLKEM AESGCM      128      TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipherorder_TLSv1_3",
+      "severity": "INFO",
+      "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "prioritize_chacha_TLSv1_3",
+      "severity": "INFO",
+      "finding": "false"
+     },
+     {
+      "id": "cipher_order",
+      "severity": "INFO",
+      "finding": "server (TLS 1.3)"
+     },
+     {
+      "id": "FS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "FS_ciphers",
+      "severity": "INFO",
+      "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "FS_KEMs",
+      "severity": "OK",
+      "finding": "SecP256r1MLKEM768 X25519MLKEM768"
+     },
+     {
+      "id": "FS_ECDHE_curves",
+      "severity": "OK",
+      "finding": "prime256v1 secp384r1 secp521r1 X25519 X448"
+     },
+     {
+      "id": "DH_groups",
+      "severity": "OK",
+      "finding": "ffdhe2048 ffdhe3072"
+     },
+     {
+      "id": "FS_TLS13_sig_algs",
+      "severity": "INFO",
+      "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512"
+     },
+     {
+      "id": "TLS_extensions",
+      "severity": "INFO",
+      "finding": "'supported versions/#43' 'key share/#51'"
+     },
+     {
+      "id": "TLS_session_ticket",
+      "severity": "INFO",
+      "finding": "valid for 7200 seconds only (<daily)"
+     },
+     {
+      "id": "SSL_sessionID_support",
+      "severity": "INFO",
+      "finding": "yes"
+     },
+     {
+      "id": "sessionresumption_ticket",
+      "severity": "INFO",
+      "finding": "supported"
+     },
+     {
+      "id": "sessionresumption_ID",
+      "severity": "INFO",
+      "finding": "supported"
+     },
+     {
+      "id": "TLS_timestamp",
+      "severity": "INFO",
+      "finding": "random"
+     },
+     {
+      "id": "certificate_compression",
+      "severity": "INFO",
+      "finding": "none"
+     },
+     {
+      "id": "clientAuth",
+      "severity": "INFO",
+      "finding": "none"
+     },
+     {
+      "id": "cert_numbers",
+      "severity": "INFO",
+      "finding": "1"
+     },
+     {
+      "id": "cert_signatureAlgorithm",
+      "severity": "OK",
+      "finding": "ECDSA with SHA256"
+     },
+     {
+      "id": "cert_keySize",
+      "severity": "INFO",
+      "finding": "RSA 2048 bits (exponent is 65537)"
+     },
+     {
+      "id": "cert_keyUsage",
+      "severity": "INFO",
+      "finding": "No server key usage information"
+     },
+     {
+      "id": "cert_extKeyUsage",
+      "severity": "INFO",
+      "finding": "TLS Web Server Authentication"
+     },
+     {
+      "id": "cert_serialNumber",
+      "severity": "INFO",
+      "finding": "502A34B0107AEFB3205D170BC254E826BAEF4040"
+     },
+     {
+      "id": "cert_serialNumberLen",
+      "severity": "INFO",
+      "finding": "20"
+     },
+     {
+      "id": "cert_fingerprintSHA1",
+      "severity": "INFO",
+      "finding": "04F2220EB09391A2239B8D24006679845AC22FBB"
+     },
+     {
+      "id": "cert_fingerprintSHA256",
+      "severity": "INFO",
+      "finding": "5C327FFE2CEC9C84EBAB3D04A2064E3E5F64CE6C6BEC727A72A7494FBBE8D57E"
+     },
+     {
+      "id": "cert",
+      "severity": "INFO",
+      "finding": "-----BEGIN CERTIFICATE-----\\nMIICkTCCAjagAwIBAgIUUCo0sBB677MgXRcLwlToJrrvQEAwCgYIKoZIzj0EAwIwLTETMBEGA1UECgwKTG9jYWwgdGVzdDEWMBQGA1UEAwwNTG9jYWwgdGVzdCBDQTAeFw0yNjEyMjUwNjAzMDRaFw0yNzAzMjUwNjAzMDRaMBQxEjAQBgNVBAMMCWxvY2FsaG9zdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMQZQIFPgna9rq9g6VhtauX6ENbb4KXvLyq1HPTanpg+X4ctes0tNyCiizM/gaymoLWFSDL845Cc3LH9OfU+itaBVUz5kg0sPYCL2Q3vZV3wtpw28U/w1rcKV2PrvVCgm8r5NMzAqQQrq52B4tN0dEcxPTGXtjEkl/RNVtP8yNbwAEaNvOUehBTsEMac9+AV4++FudMJDokhy060OfqLbYgTL/yJf/bP+blkGYdJb5MD5Xdb1lbtu7aD0mJt53UUloq4w+wtWuWONag27i/TyrM+PP9MXzWeE0uegKEEF7+opSUl07LPxw25csSHhSfb1wgHXFPwjTd06n0ctz7HiFMCAwEAAaOBgTB/MB0GA1UdDgQWBBStDobHaGnNwCfGcve3AJIx7PcikDAfBgNVHSMEGDAWgBSH9SwWx5Uih5xmqttDj+XkZWGPnjAaBgNVHREEEzARgglsb2NhbGhvc3SHBH8AAAEwDAYDVR0TAQH/BAIwADATBgNVHSUEDDAKBggrBgEFBQcDATAKBggqhkjOPQQDAgNJADBGAiEAnf+e3rGm60oGjEeLU8QBtt36EWtRF7fKMDL/HWFgMFsCIQD/XFrkUSCQBKx428aWtI19TLVqfnKHUdU9kQ9YQDGwlg==\\n-----END CERTIFICATE-----"
+     },
+     {
+      "id": "cert_commonName",
+      "severity": "OK",
+      "finding": "localhost"
+     },
+     {
+      "id": "cert_commonName_wo_SNI",
+      "severity": "INFO",
+      "finding": "localhost"
+     },
+     {
+      "id": "cert_subjectAltName",
+      "severity": "INFO",
+      "finding": "localhost 127.0.0.1"
+     },
+     {
+      "id": "cert_trust",
+      "severity": "OK",
+      "finding": "Ok via SAN and CN (same w/o SNI)"
+     },
+     {
+      "id": "cert_chain_of_trust",
+      "severity": "OK",
+      "finding": "passed."
+     },
+     {
+      "id": "cert_certificatePolicies_EV",
+      "severity": "INFO",
+      "finding": "no"
+     },
+     {
+      "id": "cert_expirationStatus",
+      "severity": "OK",
+      "finding": "89 >= 60 days"
+     },
+     {
+      "id": "cert_notBefore",
+      "severity": "INFO",
+      "finding": "2026-12-25 06:03"
+     },
+     {
+      "id": "cert_notAfter",
+      "severity": "OK",
+      "finding": "2027-03-25 06:03"
+     },
+     {
+      "id": "cert_extlifeSpan",
+      "severity": "OK",
+      "finding": "certificate has no extended life time according to browser forum"
+     },
+     {
+      "id": "cert_eTLS",
+      "severity": "INFO",
+      "finding": "not present"
+     },
+     {
+      "id": "cert_crlDistributionPoints",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "cert_ocspURL",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "cert_revocation",
+      "severity": "HIGH",
+      "finding": "Neither CRL nor OCSP URI provided"
+     },
+     {
+      "id": "OCSP_stapling",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cert_mustStapleExtension",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "DNS_CAArecord",
+      "severity": "INFO",
+      "finding": "check skipped as instructed"
+     },
+     {
+      "id": "certificate_transparency",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "certs_countServer",
+      "severity": "INFO",
+      "finding": "1"
+     },
+     {
+      "id": "certs_list_ordering_problem",
+      "severity": "INFO",
+      "finding": "no"
+     },
+     {
+      "id": "cert_caIssuers",
+      "severity": "INFO",
+      "finding": "Local test CA (Local test)"
+     },
+     {
+      "id": "intermediate_cert_badOCSP",
+      "severity": "OK",
+      "finding": "intermediate certificate(s) is/are ok"
+     },
+     {
+      "id": "HTTP_status_code",
+      "severity": "INFO",
+      "finding": "200 OK ('/')"
+     },
+     {
+      "id": "HTTP_clock_skew",
+      "severity": "INFO",
+      "finding": "0 seconds from localtime"
+     },
+     {
+      "id": "HTTP_headerTime",
+      "severity": "INFO",
+      "finding": "1798179052"
+     },
+     {
+      "id": "HSTS_time",
+      "severity": "OK",
+      "finding": "365 days (=31536000 seconds) > 15552000 seconds"
+     },
+     {
+      "id": "HSTS_subdomains",
+      "severity": "OK",
+      "finding": "includes subdomains"
+     },
+     {
+      "id": "HSTS_preload",
+      "severity": "INFO",
+      "finding": "domain is NOT marked for preloading"
+     },
+     {
+      "id": "HPKP",
+      "severity": "INFO",
+      "finding": "No support for HTTP Public Key Pinning"
+     },
+     {
+      "id": "banner_server",
+      "severity": "INFO",
+      "finding": "stand"
+     },
+     {
+      "id": "banner_application",
+      "severity": "INFO",
+      "finding": "No application banner found"
+     },
+     {
+      "id": "cookie_count",
+      "severity": "INFO",
+      "finding": "0 at '/'"
+     },
+     {
+      "id": "X-Content-Type-Options",
+      "severity": "OK",
+      "finding": "nosniff"
+     },
+     {
+      "id": "banner_reverseproxy",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "secure_renego",
+      "severity": "OK",
+      "finding": "TLS 1.3 only server"
+     },
+     {
+      "id": "secure_client_renego",
+      "severity": "OK",
+      "finding": "not vulnerable, TLS 1.3 only"
+     },
+     {
+      "id": "CRIME_TLS",
+      "severity": "OK",
+      "finding": "TLS 1.3 only server"
+     },
+     {
+      "id": "BREACH",
+      "severity": "OK",
+      "finding": "not vulnerable, no gzip/deflate/compress/br HTTP compression  - only supplied '/' tested"
+     },
+     {
+      "id": "POODLE_SSL",
+      "severity": "OK",
+      "finding": "not vulnerable, no SSLv3"
+     },
+     {
+      "id": "fallback_SCSV",
+      "severity": "OK",
+      "finding": "only TLS 1.3 supported"
+     },
+     {
+      "id": "SWEET32",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "FREAK",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "DROWN",
+      "severity": "OK",
+      "finding": "not vulnerable on this host and port"
+     },
+     {
+      "id": "DROWN_hint",
+      "severity": "INFO",
+      "finding": "Make sure you don't use this certificate elsewhere with SSLv2 enabled services, see https://search.censys.io/search?resource=hosts&virtual_hosts=INCLUDE&q=5C327FFE2CEC9C84EBAB3D04A2064E3E5F64CE6C6BEC727A72A7494FBBE8D57E"
+     },
+     {
+      "id": "LOGJAM",
+      "severity": "OK",
+      "finding": "not vulnerable, no DH EXPORT ciphers,"
+     },
+     {
+      "id": "LOGJAM-common_primes",
+      "severity": "OK",
+      "finding": "no DH key with <= TLS 1.2"
+     },
+     {
+      "id": "BEAST",
+      "severity": "OK",
+      "finding": "not vulnerable, no SSL3 or TLS1"
+     },
+     {
+      "id": "LUCKY13",
+      "severity": "OK",
+      "finding": "not vulnerable, TLS 1.3 only"
+     },
+     {
+      "id": "winshock",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "RC4",
+      "severity": "OK",
+      "finding": "not vulnerable, TLS 1.3 only"
+     },
+     {
+      "id": "clientsimulation-android_70",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-android_81",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-android_90",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_X",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_11_12",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_13_14",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-android_15",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-chrome_101_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-chromium_137_win11",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-firefox_100_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-firefox_137_win11",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_8_win7",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-ie_11_win7",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-ie_11_win81",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-ie_11_winphone81",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-ie_11_win10",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-edge_15_win10",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-edge_101_win10_21h2",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-edge_133_win11_23h2",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-safari_184_ios_184",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-safari_154_osx_1231",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-safari_184_osx_154",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_7u25",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-java_80442",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_1102",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_1703",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_2106",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-go_1178",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-libressl_336",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_102e",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-openssl_111d",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_315",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_350",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-apple_mail_16_0",
+      "severity": "INFO",
+      "finding": "No connection"
+     },
+     {
+      "id": "clientsimulation-thunderbird_91_9",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "rating_spec",
+      "severity": "INFO",
+      "finding": "SSL Labs's 'SSL Server Rating Guide' (version 2009r from 2025-05-16)"
+     },
+     {
+      "id": "rating_doc",
+      "severity": "INFO",
+      "finding": "https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide"
+     },
+     {
+      "id": "protocol_support_score",
+      "severity": "INFO",
+      "finding": "100"
+     },
+     {
+      "id": "protocol_support_score_weighted",
+      "severity": "INFO",
+      "finding": "30"
+     },
+     {
+      "id": "key_exchange_score",
+      "severity": "INFO",
+      "finding": "90"
+     },
+     {
+      "id": "key_exchange_score_weighted",
+      "severity": "INFO",
+      "finding": "27"
+     },
+     {
+      "id": "cipher_strength_score",
+      "severity": "INFO",
+      "finding": "90"
+     },
+     {
+      "id": "cipher_strength_score_weighted",
+      "severity": "INFO",
+      "finding": "36"
+     },
+     {
+      "id": "final_score",
+      "severity": "INFO",
+      "finding": "93"
+     },
+     {
+      "id": "overall_grade",
+      "severity": "OK",
+      "finding": "A+"
+     },
+     {
+      "id": "rating_note",
+      "severity": "INFO",
+      "finding": "Heartbleed, CCS, Ticketbleed, ROBOT are not part of this grade: those probes are not sent"
+     },
+     {
+      "id": "scanTime",
+      "severity": "INFO",
+      "finding": "1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "legacy",
+   "about": "TLS 1.0 to 1.3, RSA 2048, CBC and static RSA, self-signed, no HSTS",
+   "certscan": {
+    "median_s": 0.193,
+    "samples_s": [
+     0.381,
+     0.193,
+     0.18
+    ],
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "findings": [
+     218,
+     218,
+     218
+    ],
+    "connections": [
+     209,
+     209,
+     209
+    ],
+    "load_1m": [
+     35.13,
+     6.485,
+     6.485
+    ]
+   },
+   "testssl": {
+    "median_s": 223.194,
+    "samples_s": [
+     180.315,
+     223.194,
+     241.383
+    ],
+    "exit_codes": [
+     0,
+     0,
+     0
+    ],
+    "findings": [
+     222,
+     222,
+     222
+    ],
+    "connections": [
+     293,
+     293,
+     293
+    ],
+    "load_1m": [
+     14.665,
+     6.485,
+     4.396
+    ]
+   },
+   "counts_per_run": [
+    {
+     "same": 196,
+     "text_differs": 20,
+     "severity_differs": 0,
+     "only_testssl": 5,
+     "only_certscan": 1
+    },
+    {
+     "same": 196,
+     "text_differs": 20,
+     "severity_differs": 0,
+     "only_testssl": 5,
+     "only_certscan": 1
+    },
+    {
+     "same": 196,
+     "text_differs": 20,
+     "severity_differs": 0,
+     "only_testssl": 5,
+     "only_certscan": 1
+    }
+   ],
+   "comparison": {
+    "same": [
+     "service",
+     "pre_128cipher",
+     "SSLv2",
+     "SSLv3",
+     "TLS1",
+     "TLS1_1",
+     "TLS1_2",
+     "TLS1_3",
+     "NPN",
+     "ALPN",
+     "cipherlist_NULL",
+     "cipherlist_aNULL",
+     "cipherlist_EXPORT",
+     "cipherlist_LOW",
+     "cipherlist_3DES_IDEA",
+     "cipherlist_OBSOLETED",
+     "cipherlist_STRONG_NOFS",
+     "cipherlist_STRONG_FS",
+     "cipher_order-tls1",
+     "cipher-tls1_x39",
+     "cipher-tls1_x88",
+     "cipher-tls1_x35",
+     "cipher-tls1_x84",
+     "cipher-tls1_x33",
+     "cipher-tls1_x45",
+     "cipher-tls1_x2f",
+     "cipher-tls1_x41",
+     "supportedciphers_TLSv1",
+     "cipher_order-tls1_1",
+     "cipher-tls1_1_x39",
+     "cipher-tls1_1_x88",
+     "cipher-tls1_1_x35",
+     "cipher-tls1_1_x84",
+     "cipher-tls1_1_x33",
+     "cipher-tls1_1_x45",
+     "cipher-tls1_1_x2f",
+     "cipher-tls1_1_x41",
+     "supportedciphers_TLSv1_1",
+     "cipher_order-tls1_2",
+     "cipher-tls1_2_x9f",
+     "cipher-tls1_2_xccaa",
+     "cipher-tls1_2_xc0a3",
+     "cipher-tls1_2_xc09f",
+     "cipher-tls1_2_x6b",
+     "cipher-tls1_2_x39",
+     "cipher-tls1_2_xc4",
+     "cipher-tls1_2_x88",
+     "cipher-tls1_2_x9d",
+     "cipher-tls1_2_xc0a1",
+     "cipher-tls1_2_xc09d",
+     "cipher-tls1_2_x3d",
+     "cipher-tls1_2_x35",
+     "cipher-tls1_2_xc0",
+     "cipher-tls1_2_x84",
+     "cipher-tls1_2_xc051",
+     "cipher-tls1_2_xc053",
+     "cipher-tls1_2_x9e",
+     "cipher-tls1_2_xc0a2",
+     "cipher-tls1_2_xc09e",
+     "cipher-tls1_2_xc0a0",
+     "cipher-tls1_2_xc09c",
+     "cipher-tls1_2_x67",
+     "cipher-tls1_2_x33",
+     "cipher-tls1_2_xbe",
+     "cipher-tls1_2_x45",
+     "cipher-tls1_2_x9c",
+     "cipher-tls1_2_x3c",
+     "cipher-tls1_2_x2f",
+     "cipher-tls1_2_xba",
+     "cipher-tls1_2_x41",
+     "cipher-tls1_2_xc050",
+     "cipher-tls1_2_xc052",
+     "supportedciphers_TLSv1_2",
+     "cipher_order-tls1_3",
+     "cipher-tls1_3_x1302",
+     "cipher-tls1_3_x1303",
+     "cipher-tls1_3_x1301",
+     "supportedciphers_TLSv1_3",
+     "cipher_order",
+     "FS",
+     "FS_ciphers",
+     "FS_KEMs",
+     "FS_ECDHE_curves",
+     "DH_groups",
+     "FS_TLS12_sig_algs",
+     "FS_TLS13_sig_algs",
+     "TLS_session_ticket",
+     "SSL_sessionID_support",
+     "sessionresumption_ticket",
+     "TLS_timestamp",
+     "certificate_compression",
+     "clientAuth",
+     "cert_numbers",
+     "cert_signatureAlgorithm",
+     "cert_keySize",
+     "cert_keyUsage",
+     "cert_extKeyUsage",
+     "cert_serialNumber",
+     "cert_serialNumberLen",
+     "cert_fingerprintSHA1",
+     "cert_fingerprintSHA256",
+     "cert_commonName",
+     "cert_commonName_wo_SNI",
+     "cert_subjectAltName",
+     "cert_trust",
+     "cert_chain_of_trust",
+     "cert_certificatePolicies_EV",
+     "cert_expirationStatus",
+     "cert_notBefore",
+     "cert_notAfter",
+     "cert_extlifeSpan",
+     "cert_eTLS",
+     "cert_crlDistributionPoints",
+     "cert_ocspURL",
+     "cert_revocation",
+     "OCSP_stapling",
+     "cert_mustStapleExtension",
+     "DNS_CAArecord",
+     "certificate_transparency",
+     "certs_countServer",
+     "certs_list_ordering_problem",
+     "cert_caIssuers",
+     "intermediate_cert_badOCSP",
+     "HTTP_status_code",
+     "HTTP_clock_skew",
+     "HSTS",
+     "HPKP",
+     "banner_server",
+     "banner_application",
+     "cookie_count",
+     "security_headers",
+     "banner_reverseproxy",
+     "secure_renego",
+     "secure_client_renego",
+     "CRIME_TLS",
+     "BREACH",
+     "POODLE_SSL",
+     "fallback_SCSV",
+     "SWEET32",
+     "FREAK",
+     "DROWN",
+     "DROWN_hint",
+     "LOGJAM",
+     "BEAST_CBC_TLS1",
+     "BEAST",
+     "LUCKY13",
+     "winshock",
+     "RC4",
+     "clientsimulation-android_70",
+     "clientsimulation-android_81",
+     "clientsimulation-android_90",
+     "clientsimulation-android_X",
+     "clientsimulation-android_11_12",
+     "clientsimulation-android_13_14",
+     "clientsimulation-android_15",
+     "clientsimulation-chrome_101_win10",
+     "clientsimulation-chromium_137_win11",
+     "clientsimulation-firefox_100_win10",
+     "clientsimulation-firefox_137_win11",
+     "clientsimulation-ie_8_win7",
+     "clientsimulation-ie_11_win7",
+     "clientsimulation-ie_11_win81",
+     "clientsimulation-ie_11_winphone81",
+     "clientsimulation-ie_11_win10",
+     "clientsimulation-edge_15_win10",
+     "clientsimulation-edge_101_win10_21h2",
+     "clientsimulation-edge_133_win11_23h2",
+     "clientsimulation-safari_184_ios_184",
+     "clientsimulation-safari_154_osx_1231",
+     "clientsimulation-safari_184_osx_154",
+     "clientsimulation-java_7u25",
+     "clientsimulation-java_80442",
+     "clientsimulation-java_1102",
+     "clientsimulation-java_1703",
+     "clientsimulation-java_2106",
+     "clientsimulation-go_1178",
+     "clientsimulation-libressl_336",
+     "clientsimulation-openssl_102e",
+     "clientsimulation-openssl_111d",
+     "clientsimulation-openssl_315",
+     "clientsimulation-openssl_350",
+     "clientsimulation-apple_mail_16_0",
+     "clientsimulation-thunderbird_91_9",
+     "rating_spec",
+     "rating_doc",
+     "protocol_support_score",
+     "protocol_support_score_weighted",
+     "key_exchange_score",
+     "key_exchange_score_weighted",
+     "cipher_strength_score",
+     "cipher_strength_score_weighted",
+     "final_score",
+     "overall_grade",
+     "grade_cap_reason_1",
+     "grade_cap_reason_2",
+     "grade_cap_reason_3"
+    ],
+    "text_differs": [
+     {
+      "id": "cipher-tls1_xc014",
+      "severity": "LOW",
+      "testssl": "TLSv1   xc014   ECDHE-RSA-AES256-SHA              ECDH 253   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+      "certscan": "TLSv1   xc014   ECDHE-RSA-AES256-SHA              ECDH 521   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_xc013",
+      "severity": "LOW",
+      "testssl": "TLSv1   xc013   ECDHE-RSA-AES128-SHA              ECDH 253   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+      "certscan": "TLSv1   xc013   ECDHE-RSA-AES128-SHA              ECDH 521   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_xc014",
+      "severity": "LOW",
+      "testssl": "TLSv1.1   xc014   ECDHE-RSA-AES256-SHA              ECDH 253   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+      "certscan": "TLSv1.1   xc014   ECDHE-RSA-AES256-SHA              ECDH 521   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_xc013",
+      "severity": "LOW",
+      "testssl": "TLSv1.1   xc013   ECDHE-RSA-AES128-SHA              ECDH 253   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+      "certscan": "TLSv1.1   xc013   ECDHE-RSA-AES128-SHA              ECDH 521   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xc030",
+      "severity": "OK",
+      "testssl": "TLSv1.2   xc030   ECDHE-RSA-AES256-GCM-SHA384       ECDH 253   AESGCM      256      TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+      "certscan": "TLSv1.2   xc030   ECDHE-RSA-AES256-GCM-SHA384       ECDH 521   AESGCM      256      TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc028",
+      "severity": "LOW",
+      "testssl": "TLSv1.2   xc028   ECDHE-RSA-AES256-SHA384           ECDH 253   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384",
+      "certscan": "TLSv1.2   xc028   ECDHE-RSA-AES256-SHA384           ECDH 521   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc014",
+      "severity": "LOW",
+      "testssl": "TLSv1.2   xc014   ECDHE-RSA-AES256-SHA              ECDH 253   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA",
+      "certscan": "TLSv1.2   xc014   ECDHE-RSA-AES256-SHA              ECDH 521   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xcca8",
+      "severity": "OK",
+      "testssl": "TLSv1.2   xcca8   ECDHE-RSA-CHACHA20-POLY1305       ECDH 253   ChaCha20    256      TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+      "certscan": "TLSv1.2   xcca8   ECDHE-RSA-CHACHA20-POLY1305       ECDH 521   ChaCha20    256      TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc077",
+      "severity": "LOW",
+      "testssl": "TLSv1.2   xc077   ECDHE-RSA-CAMELLIA256-SHA384      ECDH 253   Camellia    256      TLS_ECDHE_RSA_WITH_CAMELLIA_256_CBC_SHA384",
+      "certscan": "TLSv1.2   xc077   ECDHE-RSA-CAMELLIA256-SHA384      ECDH 521   Camellia    256      TLS_ECDHE_RSA_WITH_CAMELLIA_256_CBC_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc061",
+      "severity": "OK",
+      "testssl": "TLSv1.2   xc061   ECDHE-ARIA256-GCM-SHA384          ECDH 253   ARIAGCM     256      TLS_ECDHE_RSA_WITH_ARIA_256_GCM_SHA384",
+      "certscan": "TLSv1.2   xc061   ECDHE-ARIA256-GCM-SHA384          ECDH 521   ARIAGCM     256      TLS_ECDHE_RSA_WITH_ARIA_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc02f",
+      "severity": "OK",
+      "testssl": "TLSv1.2   xc02f   ECDHE-RSA-AES128-GCM-SHA256       ECDH 253   AESGCM      128      TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+      "certscan": "TLSv1.2   xc02f   ECDHE-RSA-AES128-GCM-SHA256       ECDH 521   AESGCM      128      TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc027",
+      "severity": "LOW",
+      "testssl": "TLSv1.2   xc027   ECDHE-RSA-AES128-SHA256           ECDH 253   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256",
+      "certscan": "TLSv1.2   xc027   ECDHE-RSA-AES128-SHA256           ECDH 521   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc013",
+      "severity": "LOW",
+      "testssl": "TLSv1.2   xc013   ECDHE-RSA-AES128-SHA              ECDH 253   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+      "certscan": "TLSv1.2   xc013   ECDHE-RSA-AES128-SHA              ECDH 521   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xc076",
+      "severity": "LOW",
+      "testssl": "TLSv1.2   xc076   ECDHE-RSA-CAMELLIA128-SHA256      ECDH 253   Camellia    128      TLS_ECDHE_RSA_WITH_CAMELLIA_128_CBC_SHA256",
+      "certscan": "TLSv1.2   xc076   ECDHE-RSA-CAMELLIA128-SHA256      ECDH 521   Camellia    128      TLS_ECDHE_RSA_WITH_CAMELLIA_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc060",
+      "severity": "OK",
+      "testssl": "TLSv1.2   xc060   ECDHE-ARIA128-GCM-SHA256          ECDH 253   ARIAGCM     128      TLS_ECDHE_RSA_WITH_ARIA_128_GCM_SHA256",
+      "certscan": "TLSv1.2   xc060   ECDHE-ARIA128-GCM-SHA256          ECDH 521   ARIAGCM     128      TLS_ECDHE_RSA_WITH_ARIA_128_GCM_SHA256"
+     },
+     {
+      "id": "TLS_extensions",
+      "severity": "INFO",
+      "testssl": "'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'encrypt-then-mac/#22' 'extended master secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+      "certscan": "'max fragment length/#1' 'supported_groups/#10' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'encrypt-then-mac/#22' 'extended master secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'"
+     },
+     {
+      "id": "sessionresumption_ID",
+      "severity": "INFO",
+      "testssl": "supported",
+      "certscan": "not supported"
+     },
+     {
+      "id": "cert",
+      "severity": "INFO",
+      "testssl": "-----BEGIN CERTIFICATE-----\nMIIDJTCCAg2gAwIBAgIUcvqfVgtZAzxBYpgA+AKk/30eRoAwDQYJKoZIhvcNAQELBQAwFDESMBAGA1UEAwwJbG9jYWxob3N0MB4XDTI2MTIyNTA2MDMwNFoXDTI3MDMyNTA2MDMwNFowFDESMBAGA1UEAwwJbG9jYWxob3N0MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAma66U7qQ+oXlrljSguMgXgbSXr68A6vmqYDQpUf2Rjzcc5AS/1qIRneNb3PR5E4Bir0n8QdIpopgbM6OZHp8kJlAabTNaNgmjbrt7mRPiMgMmidL8x71dg8a4de3xZ++J6RyhjvsNSc1ffPXH5PlH1mnae9WbPB8wrQSRWvoT32uHfhFCao4jAvuc0RG54BeQ0ym6RaQ3Gd8S7DLjruvTbEDlaxesYh8mL0k4+JqxvLqFn21d9PN+X+ii5/EjR8aDevEUAa8nQAjpZj20GZPbyi5YQ2ubDB45fYpnkQJFRbceP4AFN0WbbrbmByYJ1f/hQ9LCWUlW40kB+B4lVmgIQIDAQABo28wbTAdBgNVHQ4EFgQU8dHg2fGqXAKIKAdhCrB7pGvoTCgwHwYDVR0jBBgwFoAU8dHg2fGqXAKIKAdhCrB7pGvoTCgwDwYDVR0TAQH/BAUwAwEB/zAaBgNVHREEEzARgglsb2NhbGhvc3SHBH8AAAEwDQYJKoZIhvcNAQELBQADggEBAC4KUln2UO5GL45C+voEuaUzztd7boo6pMK58ndt24TPRI24GzkCsup6X7NXnqP1p4UyCp15+LNXuaYCtZrHhlo/pP6A3E6VoOQ+nuxqP5QWzcg2wlpKo869KnHHmMR4Boc4NE1NzYEJrlSnHsHP8Mh+sPb1sbOWkGdmzQHU2AbRcaekoRRMEX7A9EvLZ+chcjbuZZNWuFGi8FBR6YFLg6j47/ERweCZTrU+LRRjNABK1TbvRLdHo2sRF4K6y8Ti3fiaYF6sbCLs95oZlMY/jUk4W1WDPN7TSJCCvsV4K3+0EM+QlJasIEl+cq9KwzF7O/HSVH8dOaPlgpib7fYMILA=\n-----END CERTIFICATE-----",
+      "certscan": "-----BEGIN CERTIFICATE-----\\nMIIDJTCCAg2gAwIBAgIUcvqfVgtZAzxBYpgA+AKk/30eRoAwDQYJKoZIhvcNAQELBQAwFDESMBAGA1UEAwwJbG9jYWxob3N0MB4XDTI2MTIyNTA2MDMwNFoXDTI3MDMyNTA2MDMwNFowFDESMBAGA1UEAwwJbG9jYWxob3N0MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAma66U7qQ+oXlrljSguMgXgbSXr68A6vmqYDQpUf2Rjzcc5AS/1qIRneNb3PR5E4Bir0n8QdIpopgbM6OZHp8kJlAabTNaNgmjbrt7mRPiMgMmidL8x71dg8a4de3xZ++J6RyhjvsNSc1ffPXH5PlH1mnae9WbPB8wrQSRWvoT32uHfhFCao4jAvuc0RG54BeQ0ym6RaQ3Gd8S7DLjruvTbEDlaxesYh8mL0k4+JqxvLqFn21d9PN+X+ii5/EjR8aDevEUAa8nQAjpZj20GZPbyi5YQ2ubDB45fYpnkQJFRbceP4AFN0WbbrbmByYJ1f/hQ9LCWUlW40kB+B4lVmgIQIDAQABo28wbTAdBgNVHQ4EFgQU8dHg2fGqXAKIKAdhCrB7pGvoTCgwHwYDVR0jBBgwFoAU8dHg2fGqXAKIKAdhCrB7pGvoTCgwDwYDVR0TAQH/BAUwAwEB/zAaBgNVHREEEzARgglsb2NhbGhvc3SHBH8AAAEwDQYJKoZIhvcNAQELBQADggEBAC4KUln2UO5GL45C+voEuaUzztd7boo6pMK58ndt24TPRI24GzkCsup6X7NXnqP1p4UyCp15+LNXuaYCtZrHhlo/pP6A3E6VoOQ+nuxqP5QWzcg2wlpKo869KnHHmMR4Boc4NE1NzYEJrlSnHsHP8Mh+sPb1sbOWkGdmzQHU2AbRcaekoRRMEX7A9EvLZ+chcjbuZZNWuFGi8FBR6YFLg6j47/ERweCZTrU+LRRjNABK1TbvRLdHo2sRF4K6y8Ti3fiaYF6sbCLs95oZlMY/jUk4W1WDPN7TSJCCvsV4K3+0EM+QlJasIEl+cq9KwzF7O/HSVH8dOaPlgpib7fYMILA=\\n-----END CERTIFICATE-----"
+     },
+     {
+      "id": "HTTP_headerTime",
+      "severity": "INFO",
+      "testssl": "1798179653",
+      "certscan": "1798179531"
+     },
+     {
+      "id": "LOGJAM-common_primes",
+      "severity": "INFO",
+      "testssl": "RFC3526/Oakley Group 14",
+      "certscan": "RFC7919/ffdhe2048"
+     }
+    ],
+    "severity_differs": [],
+    "only_testssl": [
+     {
+      "id": "engine_problem",
+      "severity": "WARN",
+      "finding": "No engine or GOST support via engine with your /opt/homebrew/opt/openssl@3/bin/openssl"
+     },
+     {
+      "id": "heartbleed",
+      "severity": "OK",
+      "finding": "not vulnerable, no heartbeat extension"
+     },
+     {
+      "id": "CCS",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "ticketbleed",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "ROBOT",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     }
+    ],
+    "only_certscan": [
+     {
+      "id": "rating_note",
+      "severity": "INFO",
+      "finding": "Heartbleed, CCS, Ticketbleed, ROBOT are not part of this grade: those probes are not sent"
+     }
+    ]
+   },
+   "findings": {
+    "testssl": [
+     {
+      "id": "engine_problem",
+      "severity": "WARN",
+      "finding": "No engine or GOST support via engine with your /opt/homebrew/opt/openssl@3/bin/openssl"
+     },
+     {
+      "id": "service",
+      "severity": "INFO",
+      "finding": "HTTP"
+     },
+     {
+      "id": "pre_128cipher",
+      "severity": "INFO",
+      "finding": "No 128 cipher limit bug"
+     },
+     {
+      "id": "SSLv2",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "SSLv3",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1",
+      "severity": "LOW",
+      "finding": "offered (deprecated)"
+     },
+     {
+      "id": "TLS1_1",
+      "severity": "LOW",
+      "finding": "offered (deprecated)"
+     },
+     {
+      "id": "TLS1_2",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "TLS1_3",
+      "severity": "OK",
+      "finding": "offered with final"
+     },
+     {
+      "id": "NPN",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "ALPN",
+      "severity": "INFO",
+      "finding": "http/1.1"
+     },
+     {
+      "id": "cipherlist_NULL",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_aNULL",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_EXPORT",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_LOW",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_3DES_IDEA",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_OBSOLETED",
+      "severity": "LOW",
+      "finding": "offered"
+     },
+     {
+      "id": "cipherlist_STRONG_NOFS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "cipherlist_STRONG_FS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "cipher_order-tls1",
+      "severity": "INFO",
+      "finding": "NOT a cipher order configured"
+     },
+     {
+      "id": "cipher-tls1_xc014",
+      "severity": "LOW",
+      "finding": "TLSv1   xc014   ECDHE-RSA-AES256-SHA              ECDH 253   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x39",
+      "severity": "LOW",
+      "finding": "TLSv1   x39     DHE-RSA-AES256-SHA                DH 2048    AES         256      TLS_DHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x88",
+      "severity": "LOW",
+      "finding": "TLSv1   x88     DHE-RSA-CAMELLIA256-SHA           DH 2048    Camellia    256      TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x35",
+      "severity": "LOW",
+      "finding": "TLSv1   x35     AES256-SHA                        RSA        AES         256      TLS_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x84",
+      "severity": "LOW",
+      "finding": "TLSv1   x84     CAMELLIA256-SHA                   RSA        Camellia    256      TLS_RSA_WITH_CAMELLIA_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_xc013",
+      "severity": "LOW",
+      "finding": "TLSv1   xc013   ECDHE-RSA-AES128-SHA              ECDH 253   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x33",
+      "severity": "LOW",
+      "finding": "TLSv1   x33     DHE-RSA-AES128-SHA                DH 2048    AES         128      TLS_DHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x45",
+      "severity": "LOW",
+      "finding": "TLSv1   x45     DHE-RSA-CAMELLIA128-SHA           DH 2048    Camellia    128      TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x2f",
+      "severity": "LOW",
+      "finding": "TLSv1   x2f     AES128-SHA                        RSA        AES         128      TLS_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x41",
+      "severity": "LOW",
+      "finding": "TLSv1   x41     CAMELLIA128-SHA                   RSA        Camellia    128      TLS_RSA_WITH_CAMELLIA_128_CBC_SHA"
+     },
+     {
+      "id": "supportedciphers_TLSv1",
+      "severity": "INFO",
+      "finding": "ECDHE-RSA-AES256-SHA DHE-RSA-AES256-SHA DHE-RSA-CAMELLIA256-SHA AES256-SHA CAMELLIA256-SHA ECDHE-RSA-AES128-SHA DHE-RSA-AES128-SHA DHE-RSA-CAMELLIA128-SHA AES128-SHA CAMELLIA128-SHA"
+     },
+     {
+      "id": "cipher_order-tls1_1",
+      "severity": "INFO",
+      "finding": "NOT a cipher order configured"
+     },
+     {
+      "id": "cipher-tls1_1_xc014",
+      "severity": "LOW",
+      "finding": "TLSv1.1   xc014   ECDHE-RSA-AES256-SHA              ECDH 253   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x39",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x39     DHE-RSA-AES256-SHA                DH 2048    AES         256      TLS_DHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x88",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x88     DHE-RSA-CAMELLIA256-SHA           DH 2048    Camellia    256      TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x35",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x35     AES256-SHA                        RSA        AES         256      TLS_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x84",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x84     CAMELLIA256-SHA                   RSA        Camellia    256      TLS_RSA_WITH_CAMELLIA_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_xc013",
+      "severity": "LOW",
+      "finding": "TLSv1.1   xc013   ECDHE-RSA-AES128-SHA              ECDH 253   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x33",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x33     DHE-RSA-AES128-SHA                DH 2048    AES         128      TLS_DHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x45",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x45     DHE-RSA-CAMELLIA128-SHA           DH 2048    Camellia    128      TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x2f",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x2f     AES128-SHA                        RSA        AES         128      TLS_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x41",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x41     CAMELLIA128-SHA                   RSA        Camellia    128      TLS_RSA_WITH_CAMELLIA_128_CBC_SHA"
+     },
+     {
+      "id": "supportedciphers_TLSv1_1",
+      "severity": "INFO",
+      "finding": "ECDHE-RSA-AES256-SHA DHE-RSA-AES256-SHA DHE-RSA-CAMELLIA256-SHA AES256-SHA CAMELLIA256-SHA ECDHE-RSA-AES128-SHA DHE-RSA-AES128-SHA DHE-RSA-CAMELLIA128-SHA AES128-SHA CAMELLIA128-SHA"
+     },
+     {
+      "id": "cipher_order-tls1_2",
+      "severity": "LOW",
+      "finding": "NOT a cipher order configured"
+     },
+     {
+      "id": "cipher-tls1_2_xc030",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc030   ECDHE-RSA-AES256-GCM-SHA384       ECDH 253   AESGCM      256      TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc028",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc028   ECDHE-RSA-AES256-SHA384           ECDH 253   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc014",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc014   ECDHE-RSA-AES256-SHA              ECDH 253   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_x9f",
+      "severity": "OK",
+      "finding": "TLSv1.2   x9f     DHE-RSA-AES256-GCM-SHA384         DH 2048    AESGCM      256      TLS_DHE_RSA_WITH_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xcca8",
+      "severity": "OK",
+      "finding": "TLSv1.2   xcca8   ECDHE-RSA-CHACHA20-POLY1305       ECDH 253   ChaCha20    256      TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xccaa",
+      "severity": "OK",
+      "finding": "TLSv1.2   xccaa   DHE-RSA-CHACHA20-POLY1305         DH 2048    ChaCha20    256      TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc0a3",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc0a3   DHE-RSA-AES256-CCM8               DH 2048    AESCCM8     256      TLS_DHE_RSA_WITH_AES_256_CCM_8"
+     },
+     {
+      "id": "cipher-tls1_2_xc09f",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc09f   DHE-RSA-AES256-CCM                DH 2048    AESCCM      256      TLS_DHE_RSA_WITH_AES_256_CCM"
+     },
+     {
+      "id": "cipher-tls1_2_x6b",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x6b     DHE-RSA-AES256-SHA256             DH 2048    AES         256      TLS_DHE_RSA_WITH_AES_256_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x39",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x39     DHE-RSA-AES256-SHA                DH 2048    AES         256      TLS_DHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xc077",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc077   ECDHE-RSA-CAMELLIA256-SHA384      ECDH 253   Camellia    256      TLS_ECDHE_RSA_WITH_CAMELLIA_256_CBC_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc4",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc4     DHE-RSA-CAMELLIA256-SHA256        DH 2048    Camellia    256      TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x88",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x88     DHE-RSA-CAMELLIA256-SHA           DH 2048    Camellia    256      TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_x9d",
+      "severity": "OK",
+      "finding": "TLSv1.2   x9d     AES256-GCM-SHA384                 RSA        AESGCM      256      TLS_RSA_WITH_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc0a1",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc0a1   AES256-CCM8                       RSA        AESCCM8     256      TLS_RSA_WITH_AES_256_CCM_8"
+     },
+     {
+      "id": "cipher-tls1_2_xc09d",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc09d   AES256-CCM                        RSA        AESCCM      256      TLS_RSA_WITH_AES_256_CCM"
+     },
+     {
+      "id": "cipher-tls1_2_x3d",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x3d     AES256-SHA256                     RSA        AES         256      TLS_RSA_WITH_AES_256_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x35",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x35     AES256-SHA                        RSA        AES         256      TLS_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xc0",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc0     CAMELLIA256-SHA256                RSA        Camellia    256      TLS_RSA_WITH_CAMELLIA_256_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x84",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x84     CAMELLIA256-SHA                   RSA        Camellia    256      TLS_RSA_WITH_CAMELLIA_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xc051",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc051   ARIA256-GCM-SHA384                RSA        ARIAGCM     256      TLS_RSA_WITH_ARIA_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc053",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc053   DHE-RSA-ARIA256-GCM-SHA384        DH 2048    ARIAGCM     256      TLS_DHE_RSA_WITH_ARIA_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc061",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc061   ECDHE-ARIA256-GCM-SHA384          ECDH 253   ARIAGCM     256      TLS_ECDHE_RSA_WITH_ARIA_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc02f",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc02f   ECDHE-RSA-AES128-GCM-SHA256       ECDH 253   AESGCM      128      TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc027",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc027   ECDHE-RSA-AES128-SHA256           ECDH 253   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc013",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc013   ECDHE-RSA-AES128-SHA              ECDH 253   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_x9e",
+      "severity": "OK",
+      "finding": "TLSv1.2   x9e     DHE-RSA-AES128-GCM-SHA256         DH 2048    AESGCM      128      TLS_DHE_RSA_WITH_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc0a2",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc0a2   DHE-RSA-AES128-CCM8               DH 2048    AESCCM8     128      TLS_DHE_RSA_WITH_AES_128_CCM_8"
+     },
+     {
+      "id": "cipher-tls1_2_xc09e",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc09e   DHE-RSA-AES128-CCM                DH 2048    AESCCM      128      TLS_DHE_RSA_WITH_AES_128_CCM"
+     },
+     {
+      "id": "cipher-tls1_2_xc0a0",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc0a0   AES128-CCM8                       RSA        AESCCM8     128      TLS_RSA_WITH_AES_128_CCM_8"
+     },
+     {
+      "id": "cipher-tls1_2_xc09c",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc09c   AES128-CCM                        RSA        AESCCM      128      TLS_RSA_WITH_AES_128_CCM"
+     },
+     {
+      "id": "cipher-tls1_2_x67",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x67     DHE-RSA-AES128-SHA256             DH 2048    AES         128      TLS_DHE_RSA_WITH_AES_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x33",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x33     DHE-RSA-AES128-SHA                DH 2048    AES         128      TLS_DHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xc076",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc076   ECDHE-RSA-CAMELLIA128-SHA256      ECDH 253   Camellia    128      TLS_ECDHE_RSA_WITH_CAMELLIA_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xbe",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xbe     DHE-RSA-CAMELLIA128-SHA256        DH 2048    Camellia    128      TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x45",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x45     DHE-RSA-CAMELLIA128-SHA           DH 2048    Camellia    128      TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_x9c",
+      "severity": "OK",
+      "finding": "TLSv1.2   x9c     AES128-GCM-SHA256                 RSA        AESGCM      128      TLS_RSA_WITH_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x3c",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x3c     AES128-SHA256                     RSA        AES         128      TLS_RSA_WITH_AES_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x2f",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x2f     AES128-SHA                        RSA        AES         128      TLS_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xba",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xba     CAMELLIA128-SHA256                RSA        Camellia    128      TLS_RSA_WITH_CAMELLIA_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x41",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x41     CAMELLIA128-SHA                   RSA        Camellia    128      TLS_RSA_WITH_CAMELLIA_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xc050",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc050   ARIA128-GCM-SHA256                RSA        ARIAGCM     128      TLS_RSA_WITH_ARIA_128_GCM_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc052",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc052   DHE-RSA-ARIA128-GCM-SHA256        DH 2048    ARIAGCM     128      TLS_DHE_RSA_WITH_ARIA_128_GCM_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc060",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc060   ECDHE-ARIA128-GCM-SHA256          ECDH 253   ARIAGCM     128      TLS_ECDHE_RSA_WITH_ARIA_128_GCM_SHA256"
+     },
+     {
+      "id": "supportedciphers_TLSv1_2",
+      "severity": "INFO",
+      "finding": "ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 ECDHE-RSA-AES256-SHA DHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-CHACHA20-POLY1305 DHE-RSA-CHACHA20-POLY1305 DHE-RSA-AES256-CCM8 DHE-RSA-AES256-CCM DHE-RSA-AES256-SHA256 DHE-RSA-AES256-SHA ECDHE-RSA-CAMELLIA256-SHA384 DHE-RSA-CAMELLIA256-SHA256 DHE-RSA-CAMELLIA256-SHA AES256-GCM-SHA384 AES256-CCM8 AES256-CCM AES256-SHA256 AES256-SHA CAMELLIA256-SHA256 CAMELLIA256-SHA ARIA256-GCM-SHA384 DHE-RSA-ARIA256-GCM-SHA384 ECDHE-ARIA256-GCM-SHA384 ECDHE-RSA-AES128-GCM-SHA256 ECDHE-RSA-AES128-SHA256 ECDHE-RSA-AES128-SHA DHE-RSA-AES128-GCM-SHA256 DHE-RSA-AES128-CCM8 DHE-RSA-AES128-CCM AES128-CCM8 AES128-CCM DHE-RSA-AES128-SHA256 DHE-RSA-AES128-SHA ECDHE-RSA-CAMELLIA128-SHA256 DHE-RSA-CAMELLIA128-SHA256 DHE-RSA-CAMELLIA128-SHA AES128-GCM-SHA256 AES128-SHA256 AES128-SHA CAMELLIA128-SHA256 CAMELLIA128-SHA ARIA128-GCM-SHA256 DHE-RSA-ARIA128-GCM-SHA256 ECDHE-ARIA128-GCM-SHA256"
+     },
+     {
+      "id": "cipher_order-tls1_3",
+      "severity": "INFO",
+      "finding": "NOT a cipher order configured"
+     },
+     {
+      "id": "cipher-tls1_3_x1302",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1302   TLS_AES_256_GCM_SHA384            ECDH/MLKEM AESGCM      256      TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_3_x1303",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1303   TLS_CHACHA20_POLY1305_SHA256      ECDH/MLKEM ChaCha20    256      TLS_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "cipher-tls1_3_x1301",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1301   TLS_AES_128_GCM_SHA256            ECDH/MLKEM AESGCM      128      TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "supportedciphers_TLSv1_3",
+      "severity": "INFO",
+      "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipher_order",
+      "severity": "LOW",
+      "finding": "NOT a server cipher order configured"
+     },
+     {
+      "id": "FS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "FS_ciphers",
+      "severity": "INFO",
+      "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 ECDHE-RSA-AES256-SHA DHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-CHACHA20-POLY1305 DHE-RSA-CHACHA20-POLY1305 DHE-RSA-AES256-CCM8 DHE-RSA-AES256-CCM DHE-RSA-AES256-SHA256 DHE-RSA-AES256-SHA ECDHE-RSA-CAMELLIA256-SHA384 DHE-RSA-CAMELLIA256-SHA256 DHE-RSA-CAMELLIA256-SHA DHE-RSA-ARIA256-GCM-SHA384 ECDHE-ARIA256-GCM-SHA384 TLS_AES_128_GCM_SHA256 ECDHE-RSA-AES128-GCM-SHA256 ECDHE-RSA-AES128-SHA256 ECDHE-RSA-AES128-SHA DHE-RSA-AES128-GCM-SHA256 DHE-RSA-AES128-CCM8 DHE-RSA-AES128-CCM DHE-RSA-AES128-SHA256 DHE-RSA-AES128-SHA ECDHE-RSA-CAMELLIA128-SHA256 DHE-RSA-CAMELLIA128-SHA256 DHE-RSA-CAMELLIA128-SHA DHE-RSA-ARIA128-GCM-SHA256 ECDHE-ARIA128-GCM-SHA256"
+     },
+     {
+      "id": "FS_KEMs",
+      "severity": "OK",
+      "finding": "SecP256r1MLKEM768 X25519MLKEM768"
+     },
+     {
+      "id": "FS_ECDHE_curves",
+      "severity": "OK",
+      "finding": "prime256v1 secp384r1 secp521r1 X25519 X448"
+     },
+     {
+      "id": "DH_groups",
+      "severity": "OK",
+      "finding": "ffdhe2048 ffdhe3072"
+     },
+     {
+      "id": "FS_TLS12_sig_algs",
+      "severity": "LOW",
+      "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256 RSA+SHA512 RSA+SHA384 RSA+SHA256 RSA+SHA224 RSA+SHA1"
+     },
+     {
+      "id": "FS_TLS13_sig_algs",
+      "severity": "INFO",
+      "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256"
+     },
+     {
+      "id": "TLS_extensions",
+      "severity": "INFO",
+      "finding": "'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'encrypt-then-mac/#22' 'extended master secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'"
+     },
+     {
+      "id": "TLS_session_ticket",
+      "severity": "INFO",
+      "finding": "valid for 7200 seconds only (<daily)"
+     },
+     {
+      "id": "SSL_sessionID_support",
+      "severity": "INFO",
+      "finding": "yes"
+     },
+     {
+      "id": "sessionresumption_ticket",
+      "severity": "INFO",
+      "finding": "supported"
+     },
+     {
+      "id": "sessionresumption_ID",
+      "severity": "INFO",
+      "finding": "supported"
+     },
+     {
+      "id": "TLS_timestamp",
+      "severity": "INFO",
+      "finding": "random"
+     },
+     {
+      "id": "certificate_compression",
+      "severity": "INFO",
+      "finding": "none"
+     },
+     {
+      "id": "clientAuth",
+      "severity": "INFO",
+      "finding": "none"
+     },
+     {
+      "id": "cert_numbers",
+      "severity": "INFO",
+      "finding": "1"
+     },
+     {
+      "id": "cert_signatureAlgorithm",
+      "severity": "OK",
+      "finding": "SHA256 with RSA"
+     },
+     {
+      "id": "cert_keySize",
+      "severity": "INFO",
+      "finding": "RSA 2048 bits (exponent is 65537)"
+     },
+     {
+      "id": "cert_keyUsage",
+      "severity": "INFO",
+      "finding": "No server key usage information"
+     },
+     {
+      "id": "cert_extKeyUsage",
+      "severity": "INFO",
+      "finding": "No server extended key usage information"
+     },
+     {
+      "id": "cert_serialNumber",
+      "severity": "INFO",
+      "finding": "72FA9F560B59033C41629800F802A4FF7D1E4680"
+     },
+     {
+      "id": "cert_serialNumberLen",
+      "severity": "INFO",
+      "finding": "20"
+     },
+     {
+      "id": "cert_fingerprintSHA1",
+      "severity": "INFO",
+      "finding": "9A91200E13D261887F9248A557A5574EE5563E00"
+     },
+     {
+      "id": "cert_fingerprintSHA256",
+      "severity": "INFO",
+      "finding": "24187C6793724668AC4D63DF10DAD3AA2ED3FA09EA2305844BA1592F52182182"
+     },
+     {
+      "id": "cert",
+      "severity": "INFO",
+      "finding": "-----BEGIN CERTIFICATE-----\nMIIDJTCCAg2gAwIBAgIUcvqfVgtZAzxBYpgA+AKk/30eRoAwDQYJKoZIhvcNAQELBQAwFDESMBAGA1UEAwwJbG9jYWxob3N0MB4XDTI2MTIyNTA2MDMwNFoXDTI3MDMyNTA2MDMwNFowFDESMBAGA1UEAwwJbG9jYWxob3N0MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAma66U7qQ+oXlrljSguMgXgbSXr68A6vmqYDQpUf2Rjzcc5AS/1qIRneNb3PR5E4Bir0n8QdIpopgbM6OZHp8kJlAabTNaNgmjbrt7mRPiMgMmidL8x71dg8a4de3xZ++J6RyhjvsNSc1ffPXH5PlH1mnae9WbPB8wrQSRWvoT32uHfhFCao4jAvuc0RG54BeQ0ym6RaQ3Gd8S7DLjruvTbEDlaxesYh8mL0k4+JqxvLqFn21d9PN+X+ii5/EjR8aDevEUAa8nQAjpZj20GZPbyi5YQ2ubDB45fYpnkQJFRbceP4AFN0WbbrbmByYJ1f/hQ9LCWUlW40kB+B4lVmgIQIDAQABo28wbTAdBgNVHQ4EFgQU8dHg2fGqXAKIKAdhCrB7pGvoTCgwHwYDVR0jBBgwFoAU8dHg2fGqXAKIKAdhCrB7pGvoTCgwDwYDVR0TAQH/BAUwAwEB/zAaBgNVHREEEzARgglsb2NhbGhvc3SHBH8AAAEwDQYJKoZIhvcNAQELBQADggEBAC4KUln2UO5GL45C+voEuaUzztd7boo6pMK58ndt24TPRI24GzkCsup6X7NXnqP1p4UyCp15+LNXuaYCtZrHhlo/pP6A3E6VoOQ+nuxqP5QWzcg2wlpKo869KnHHmMR4Boc4NE1NzYEJrlSnHsHP8Mh+sPb1sbOWkGdmzQHU2AbRcaekoRRMEX7A9EvLZ+chcjbuZZNWuFGi8FBR6YFLg6j47/ERweCZTrU+LRRjNABK1TbvRLdHo2sRF4K6y8Ti3fiaYF6sbCLs95oZlMY/jUk4W1WDPN7TSJCCvsV4K3+0EM+QlJasIEl+cq9KwzF7O/HSVH8dOaPlgpib7fYMILA=\n-----END CERTIFICATE-----"
+     },
+     {
+      "id": "cert_commonName",
+      "severity": "OK",
+      "finding": "localhost"
+     },
+     {
+      "id": "cert_commonName_wo_SNI",
+      "severity": "INFO",
+      "finding": "localhost"
+     },
+     {
+      "id": "cert_subjectAltName",
+      "severity": "INFO",
+      "finding": "localhost 127.0.0.1"
+     },
+     {
+      "id": "cert_trust",
+      "severity": "OK",
+      "finding": "Ok via SAN and CN (same w/o SNI)"
+     },
+     {
+      "id": "cert_chain_of_trust",
+      "severity": "CRITICAL",
+      "finding": "failed (self signed)."
+     },
+     {
+      "id": "cert_certificatePolicies_EV",
+      "severity": "INFO",
+      "finding": "no"
+     },
+     {
+      "id": "cert_expirationStatus",
+      "severity": "OK",
+      "finding": "89 >= 60 days"
+     },
+     {
+      "id": "cert_notBefore",
+      "severity": "INFO",
+      "finding": "2026-12-25 06:03"
+     },
+     {
+      "id": "cert_notAfter",
+      "severity": "OK",
+      "finding": "2027-03-25 06:03"
+     },
+     {
+      "id": "cert_extlifeSpan",
+      "severity": "OK",
+      "finding": "certificate has no extended life time according to browser forum"
+     },
+     {
+      "id": "cert_eTLS",
+      "severity": "INFO",
+      "finding": "not present"
+     },
+     {
+      "id": "cert_crlDistributionPoints",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "cert_ocspURL",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "cert_revocation",
+      "severity": "HIGH",
+      "finding": "Neither CRL nor OCSP URI provided"
+     },
+     {
+      "id": "OCSP_stapling",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cert_mustStapleExtension",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "DNS_CAArecord",
+      "severity": "INFO",
+      "finding": "check skipped as instructed"
+     },
+     {
+      "id": "certificate_transparency",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "certs_countServer",
+      "severity": "INFO",
+      "finding": "1"
+     },
+     {
+      "id": "certs_list_ordering_problem",
+      "severity": "INFO",
+      "finding": "no"
+     },
+     {
+      "id": "cert_caIssuers",
+      "severity": "INFO",
+      "finding": "localhost"
+     },
+     {
+      "id": "intermediate_cert_badOCSP",
+      "severity": "OK",
+      "finding": "intermediate certificate(s) is/are ok"
+     },
+     {
+      "id": "HTTP_status_code",
+      "severity": "INFO",
+      "finding": "200 OK ('/')"
+     },
+     {
+      "id": "HTTP_clock_skew",
+      "severity": "INFO",
+      "finding": "0 seconds from localtime"
+     },
+     {
+      "id": "HTTP_headerTime",
+      "severity": "INFO",
+      "finding": "1798179653"
+     },
+     {
+      "id": "HSTS",
+      "severity": "LOW",
+      "finding": "not offered"
+     },
+     {
+      "id": "HPKP",
+      "severity": "INFO",
+      "finding": "No support for HTTP Public Key Pinning"
+     },
+     {
+      "id": "banner_server",
+      "severity": "INFO",
+      "finding": "stand"
+     },
+     {
+      "id": "banner_application",
+      "severity": "INFO",
+      "finding": "No application banner found"
+     },
+     {
+      "id": "cookie_count",
+      "severity": "INFO",
+      "finding": "0 at '/'"
+     },
+     {
+      "id": "security_headers",
+      "severity": "MEDIUM",
+      "finding": "--"
+     },
+     {
+      "id": "banner_reverseproxy",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "heartbleed",
+      "severity": "OK",
+      "finding": "not vulnerable, no heartbeat extension"
+     },
+     {
+      "id": "CCS",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "ticketbleed",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "ROBOT",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "secure_renego",
+      "severity": "OK",
+      "finding": "supported"
+     },
+     {
+      "id": "secure_client_renego",
+      "severity": "OK",
+      "finding": "not vulnerable, mitigated"
+     },
+     {
+      "id": "CRIME_TLS",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "BREACH",
+      "severity": "OK",
+      "finding": "not vulnerable, no gzip/deflate/compress/br HTTP compression  - only supplied '/' tested"
+     },
+     {
+      "id": "POODLE_SSL",
+      "severity": "OK",
+      "finding": "not vulnerable, no SSLv3"
+     },
+     {
+      "id": "fallback_SCSV",
+      "severity": "OK",
+      "finding": "supported"
+     },
+     {
+      "id": "SWEET32",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "FREAK",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "DROWN",
+      "severity": "OK",
+      "finding": "not vulnerable on this host and port"
+     },
+     {
+      "id": "DROWN_hint",
+      "severity": "INFO",
+      "finding": "Make sure you don't use this certificate elsewhere with SSLv2 enabled services, see https://search.censys.io/search?resource=hosts&virtual_hosts=INCLUDE&q=24187C6793724668AC4D63DF10DAD3AA2ED3FA09EA2305844BA1592F52182182"
+     },
+     {
+      "id": "LOGJAM-common_primes",
+      "severity": "INFO",
+      "finding": "RFC3526/Oakley Group 14"
+     },
+     {
+      "id": "LOGJAM",
+      "severity": "OK",
+      "finding": "not vulnerable, no DH EXPORT ciphers,"
+     },
+     {
+      "id": "BEAST_CBC_TLS1",
+      "severity": "MEDIUM",
+      "finding": "ECDHE-RSA-AES256-SHA DHE-RSA-AES256-SHA DHE-RSA-CAMELLIA256-SHA AES256-SHA CAMELLIA256-SHA ECDHE-RSA-AES128-SHA DHE-RSA-AES128-SHA DHE-RSA-CAMELLIA128-SHA AES128-SHA CAMELLIA128-SHA"
+     },
+     {
+      "id": "BEAST",
+      "severity": "LOW",
+      "finding": "VULNERABLE -- but also supports higher protocols  TLSv1.1 TLSv1.2 (likely mitigated)"
+     },
+     {
+      "id": "LUCKY13",
+      "severity": "LOW",
+      "finding": "potentially vulnerable, uses obsolete TLS CBC ciphers"
+     },
+     {
+      "id": "winshock",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "RC4",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "clientsimulation-android_70",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES128-GCM-SHA256"
+     },
+     {
+      "id": "clientsimulation-android_81",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES128-GCM-SHA256"
+     },
+     {
+      "id": "clientsimulation-android_90",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-android_X",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-android_11_12",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-android_13_14",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-android_15",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-chrome_101_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-chromium_137_win11",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-firefox_100_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-firefox_137_win11",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-ie_8_win7",
+      "severity": "INFO",
+      "finding": "TLSv1.0 AES128-SHA"
+     },
+     {
+      "id": "clientsimulation-ie_11_win7",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES256-SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_11_win81",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES256-SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_11_winphone81",
+      "severity": "INFO",
+      "finding": "TLSv1.2 AES128-SHA256"
+     },
+     {
+      "id": "clientsimulation-ie_11_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-edge_15_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-edge_101_win10_21h2",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-edge_133_win11_23h2",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-safari_184_ios_184",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-safari_154_osx_1231",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-safari_184_osx_154",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-java_7u25",
+      "severity": "INFO",
+      "finding": "TLSv1.0 ECDHE-RSA-AES128-SHA"
+     },
+     {
+      "id": "clientsimulation-java_80442",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_1102",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-java_1703",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_2106",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-go_1178",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-libressl_336",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "clientsimulation-openssl_102e",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_111d",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_315",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_350",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-apple_mail_16_0",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-thunderbird_91_9",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "rating_spec",
+      "severity": "INFO",
+      "finding": "SSL Labs's 'SSL Server Rating Guide' (version 2009r from 2025-05-16)"
+     },
+     {
+      "id": "rating_doc",
+      "severity": "INFO",
+      "finding": "https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide"
+     },
+     {
+      "id": "protocol_support_score",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "protocol_support_score_weighted",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "key_exchange_score",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "key_exchange_score_weighted",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "cipher_strength_score",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "cipher_strength_score_weighted",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "final_score",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "overall_grade",
+      "severity": "CRITICAL",
+      "finding": "T"
+     },
+     {
+      "id": "grade_cap_reason_1",
+      "severity": "INFO",
+      "finding": "Grade capped to T. Issues with chain of trust (self signed)"
+     },
+     {
+      "id": "grade_cap_reason_2",
+      "severity": "INFO",
+      "finding": "Grade capped to B. TLS 1.1 offered"
+     },
+     {
+      "id": "grade_cap_reason_3",
+      "severity": "INFO",
+      "finding": "Grade capped to B. TLS 1.0 offered"
+     },
+     {
+      "id": "scanTime",
+      "severity": "INFO",
+      "finding": "241"
+     }
+    ],
+    "certscan": [
+     {
+      "id": "service",
+      "severity": "INFO",
+      "finding": "HTTP"
+     },
+     {
+      "id": "pre_128cipher",
+      "severity": "INFO",
+      "finding": "No 128 cipher limit bug"
+     },
+     {
+      "id": "SSLv2",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "SSLv3",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "TLS1",
+      "severity": "LOW",
+      "finding": "offered (deprecated)"
+     },
+     {
+      "id": "TLS1_1",
+      "severity": "LOW",
+      "finding": "offered (deprecated)"
+     },
+     {
+      "id": "TLS1_2",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "TLS1_3",
+      "severity": "OK",
+      "finding": "offered with final"
+     },
+     {
+      "id": "NPN",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "ALPN",
+      "severity": "INFO",
+      "finding": "http/1.1"
+     },
+     {
+      "id": "cipherlist_NULL",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_aNULL",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_EXPORT",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_LOW",
+      "severity": "OK",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_3DES_IDEA",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cipherlist_OBSOLETED",
+      "severity": "LOW",
+      "finding": "offered"
+     },
+     {
+      "id": "cipherlist_STRONG_NOFS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "cipherlist_STRONG_FS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "cipher_order-tls1",
+      "severity": "INFO",
+      "finding": "NOT a cipher order configured"
+     },
+     {
+      "id": "cipher-tls1_xc014",
+      "severity": "LOW",
+      "finding": "TLSv1   xc014   ECDHE-RSA-AES256-SHA              ECDH 521   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x39",
+      "severity": "LOW",
+      "finding": "TLSv1   x39     DHE-RSA-AES256-SHA                DH 2048    AES         256      TLS_DHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x88",
+      "severity": "LOW",
+      "finding": "TLSv1   x88     DHE-RSA-CAMELLIA256-SHA           DH 2048    Camellia    256      TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x35",
+      "severity": "LOW",
+      "finding": "TLSv1   x35     AES256-SHA                        RSA        AES         256      TLS_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x84",
+      "severity": "LOW",
+      "finding": "TLSv1   x84     CAMELLIA256-SHA                   RSA        Camellia    256      TLS_RSA_WITH_CAMELLIA_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_xc013",
+      "severity": "LOW",
+      "finding": "TLSv1   xc013   ECDHE-RSA-AES128-SHA              ECDH 521   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x33",
+      "severity": "LOW",
+      "finding": "TLSv1   x33     DHE-RSA-AES128-SHA                DH 2048    AES         128      TLS_DHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x45",
+      "severity": "LOW",
+      "finding": "TLSv1   x45     DHE-RSA-CAMELLIA128-SHA           DH 2048    Camellia    128      TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x2f",
+      "severity": "LOW",
+      "finding": "TLSv1   x2f     AES128-SHA                        RSA        AES         128      TLS_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_x41",
+      "severity": "LOW",
+      "finding": "TLSv1   x41     CAMELLIA128-SHA                   RSA        Camellia    128      TLS_RSA_WITH_CAMELLIA_128_CBC_SHA"
+     },
+     {
+      "id": "supportedciphers_TLSv1",
+      "severity": "INFO",
+      "finding": "ECDHE-RSA-AES256-SHA DHE-RSA-AES256-SHA DHE-RSA-CAMELLIA256-SHA AES256-SHA CAMELLIA256-SHA ECDHE-RSA-AES128-SHA DHE-RSA-AES128-SHA DHE-RSA-CAMELLIA128-SHA AES128-SHA CAMELLIA128-SHA"
+     },
+     {
+      "id": "cipher_order-tls1_1",
+      "severity": "INFO",
+      "finding": "NOT a cipher order configured"
+     },
+     {
+      "id": "cipher-tls1_1_xc014",
+      "severity": "LOW",
+      "finding": "TLSv1.1   xc014   ECDHE-RSA-AES256-SHA              ECDH 521   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x39",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x39     DHE-RSA-AES256-SHA                DH 2048    AES         256      TLS_DHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x88",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x88     DHE-RSA-CAMELLIA256-SHA           DH 2048    Camellia    256      TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x35",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x35     AES256-SHA                        RSA        AES         256      TLS_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x84",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x84     CAMELLIA256-SHA                   RSA        Camellia    256      TLS_RSA_WITH_CAMELLIA_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_xc013",
+      "severity": "LOW",
+      "finding": "TLSv1.1   xc013   ECDHE-RSA-AES128-SHA              ECDH 521   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x33",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x33     DHE-RSA-AES128-SHA                DH 2048    AES         128      TLS_DHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x45",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x45     DHE-RSA-CAMELLIA128-SHA           DH 2048    Camellia    128      TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x2f",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x2f     AES128-SHA                        RSA        AES         128      TLS_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_1_x41",
+      "severity": "LOW",
+      "finding": "TLSv1.1   x41     CAMELLIA128-SHA                   RSA        Camellia    128      TLS_RSA_WITH_CAMELLIA_128_CBC_SHA"
+     },
+     {
+      "id": "supportedciphers_TLSv1_1",
+      "severity": "INFO",
+      "finding": "ECDHE-RSA-AES256-SHA DHE-RSA-AES256-SHA DHE-RSA-CAMELLIA256-SHA AES256-SHA CAMELLIA256-SHA ECDHE-RSA-AES128-SHA DHE-RSA-AES128-SHA DHE-RSA-CAMELLIA128-SHA AES128-SHA CAMELLIA128-SHA"
+     },
+     {
+      "id": "cipher_order-tls1_2",
+      "severity": "LOW",
+      "finding": "NOT a cipher order configured"
+     },
+     {
+      "id": "cipher-tls1_2_xc030",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc030   ECDHE-RSA-AES256-GCM-SHA384       ECDH 521   AESGCM      256      TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc028",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc028   ECDHE-RSA-AES256-SHA384           ECDH 521   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc014",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc014   ECDHE-RSA-AES256-SHA              ECDH 521   AES         256      TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_x9f",
+      "severity": "OK",
+      "finding": "TLSv1.2   x9f     DHE-RSA-AES256-GCM-SHA384         DH 2048    AESGCM      256      TLS_DHE_RSA_WITH_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xcca8",
+      "severity": "OK",
+      "finding": "TLSv1.2   xcca8   ECDHE-RSA-CHACHA20-POLY1305       ECDH 521   ChaCha20    256      TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xccaa",
+      "severity": "OK",
+      "finding": "TLSv1.2   xccaa   DHE-RSA-CHACHA20-POLY1305         DH 2048    ChaCha20    256      TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc0a3",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc0a3   DHE-RSA-AES256-CCM8               DH 2048    AESCCM8     256      TLS_DHE_RSA_WITH_AES_256_CCM_8"
+     },
+     {
+      "id": "cipher-tls1_2_xc09f",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc09f   DHE-RSA-AES256-CCM                DH 2048    AESCCM      256      TLS_DHE_RSA_WITH_AES_256_CCM"
+     },
+     {
+      "id": "cipher-tls1_2_x6b",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x6b     DHE-RSA-AES256-SHA256             DH 2048    AES         256      TLS_DHE_RSA_WITH_AES_256_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x39",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x39     DHE-RSA-AES256-SHA                DH 2048    AES         256      TLS_DHE_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xc077",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc077   ECDHE-RSA-CAMELLIA256-SHA384      ECDH 521   Camellia    256      TLS_ECDHE_RSA_WITH_CAMELLIA_256_CBC_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc4",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc4     DHE-RSA-CAMELLIA256-SHA256        DH 2048    Camellia    256      TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x88",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x88     DHE-RSA-CAMELLIA256-SHA           DH 2048    Camellia    256      TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_x9d",
+      "severity": "OK",
+      "finding": "TLSv1.2   x9d     AES256-GCM-SHA384                 RSA        AESGCM      256      TLS_RSA_WITH_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc0a1",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc0a1   AES256-CCM8                       RSA        AESCCM8     256      TLS_RSA_WITH_AES_256_CCM_8"
+     },
+     {
+      "id": "cipher-tls1_2_xc09d",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc09d   AES256-CCM                        RSA        AESCCM      256      TLS_RSA_WITH_AES_256_CCM"
+     },
+     {
+      "id": "cipher-tls1_2_x3d",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x3d     AES256-SHA256                     RSA        AES         256      TLS_RSA_WITH_AES_256_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x35",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x35     AES256-SHA                        RSA        AES         256      TLS_RSA_WITH_AES_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xc0",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc0     CAMELLIA256-SHA256                RSA        Camellia    256      TLS_RSA_WITH_CAMELLIA_256_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x84",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x84     CAMELLIA256-SHA                   RSA        Camellia    256      TLS_RSA_WITH_CAMELLIA_256_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xc051",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc051   ARIA256-GCM-SHA384                RSA        ARIAGCM     256      TLS_RSA_WITH_ARIA_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc053",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc053   DHE-RSA-ARIA256-GCM-SHA384        DH 2048    ARIAGCM     256      TLS_DHE_RSA_WITH_ARIA_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc061",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc061   ECDHE-ARIA256-GCM-SHA384          ECDH 521   ARIAGCM     256      TLS_ECDHE_RSA_WITH_ARIA_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_2_xc02f",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc02f   ECDHE-RSA-AES128-GCM-SHA256       ECDH 521   AESGCM      128      TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc027",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc027   ECDHE-RSA-AES128-SHA256           ECDH 521   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc013",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc013   ECDHE-RSA-AES128-SHA              ECDH 521   AES         128      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_x9e",
+      "severity": "OK",
+      "finding": "TLSv1.2   x9e     DHE-RSA-AES128-GCM-SHA256         DH 2048    AESGCM      128      TLS_DHE_RSA_WITH_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc0a2",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc0a2   DHE-RSA-AES128-CCM8               DH 2048    AESCCM8     128      TLS_DHE_RSA_WITH_AES_128_CCM_8"
+     },
+     {
+      "id": "cipher-tls1_2_xc09e",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc09e   DHE-RSA-AES128-CCM                DH 2048    AESCCM      128      TLS_DHE_RSA_WITH_AES_128_CCM"
+     },
+     {
+      "id": "cipher-tls1_2_xc0a0",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc0a0   AES128-CCM8                       RSA        AESCCM8     128      TLS_RSA_WITH_AES_128_CCM_8"
+     },
+     {
+      "id": "cipher-tls1_2_xc09c",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc09c   AES128-CCM                        RSA        AESCCM      128      TLS_RSA_WITH_AES_128_CCM"
+     },
+     {
+      "id": "cipher-tls1_2_x67",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x67     DHE-RSA-AES128-SHA256             DH 2048    AES         128      TLS_DHE_RSA_WITH_AES_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x33",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x33     DHE-RSA-AES128-SHA                DH 2048    AES         128      TLS_DHE_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xc076",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xc076   ECDHE-RSA-CAMELLIA128-SHA256      ECDH 521   Camellia    128      TLS_ECDHE_RSA_WITH_CAMELLIA_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xbe",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xbe     DHE-RSA-CAMELLIA128-SHA256        DH 2048    Camellia    128      TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x45",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x45     DHE-RSA-CAMELLIA128-SHA           DH 2048    Camellia    128      TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_x9c",
+      "severity": "OK",
+      "finding": "TLSv1.2   x9c     AES128-GCM-SHA256                 RSA        AESGCM      128      TLS_RSA_WITH_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x3c",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x3c     AES128-SHA256                     RSA        AES         128      TLS_RSA_WITH_AES_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x2f",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x2f     AES128-SHA                        RSA        AES         128      TLS_RSA_WITH_AES_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xba",
+      "severity": "LOW",
+      "finding": "TLSv1.2   xba     CAMELLIA128-SHA256                RSA        Camellia    128      TLS_RSA_WITH_CAMELLIA_128_CBC_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_x41",
+      "severity": "LOW",
+      "finding": "TLSv1.2   x41     CAMELLIA128-SHA                   RSA        Camellia    128      TLS_RSA_WITH_CAMELLIA_128_CBC_SHA"
+     },
+     {
+      "id": "cipher-tls1_2_xc050",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc050   ARIA128-GCM-SHA256                RSA        ARIAGCM     128      TLS_RSA_WITH_ARIA_128_GCM_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc052",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc052   DHE-RSA-ARIA128-GCM-SHA256        DH 2048    ARIAGCM     128      TLS_DHE_RSA_WITH_ARIA_128_GCM_SHA256"
+     },
+     {
+      "id": "cipher-tls1_2_xc060",
+      "severity": "OK",
+      "finding": "TLSv1.2   xc060   ECDHE-ARIA128-GCM-SHA256          ECDH 521   ARIAGCM     128      TLS_ECDHE_RSA_WITH_ARIA_128_GCM_SHA256"
+     },
+     {
+      "id": "supportedciphers_TLSv1_2",
+      "severity": "INFO",
+      "finding": "ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 ECDHE-RSA-AES256-SHA DHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-CHACHA20-POLY1305 DHE-RSA-CHACHA20-POLY1305 DHE-RSA-AES256-CCM8 DHE-RSA-AES256-CCM DHE-RSA-AES256-SHA256 DHE-RSA-AES256-SHA ECDHE-RSA-CAMELLIA256-SHA384 DHE-RSA-CAMELLIA256-SHA256 DHE-RSA-CAMELLIA256-SHA AES256-GCM-SHA384 AES256-CCM8 AES256-CCM AES256-SHA256 AES256-SHA CAMELLIA256-SHA256 CAMELLIA256-SHA ARIA256-GCM-SHA384 DHE-RSA-ARIA256-GCM-SHA384 ECDHE-ARIA256-GCM-SHA384 ECDHE-RSA-AES128-GCM-SHA256 ECDHE-RSA-AES128-SHA256 ECDHE-RSA-AES128-SHA DHE-RSA-AES128-GCM-SHA256 DHE-RSA-AES128-CCM8 DHE-RSA-AES128-CCM AES128-CCM8 AES128-CCM DHE-RSA-AES128-SHA256 DHE-RSA-AES128-SHA ECDHE-RSA-CAMELLIA128-SHA256 DHE-RSA-CAMELLIA128-SHA256 DHE-RSA-CAMELLIA128-SHA AES128-GCM-SHA256 AES128-SHA256 AES128-SHA CAMELLIA128-SHA256 CAMELLIA128-SHA ARIA128-GCM-SHA256 DHE-RSA-ARIA128-GCM-SHA256 ECDHE-ARIA128-GCM-SHA256"
+     },
+     {
+      "id": "cipher_order-tls1_3",
+      "severity": "INFO",
+      "finding": "NOT a cipher order configured"
+     },
+     {
+      "id": "cipher-tls1_3_x1302",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1302   TLS_AES_256_GCM_SHA384            ECDH/MLKEM AESGCM      256      TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "cipher-tls1_3_x1303",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1303   TLS_CHACHA20_POLY1305_SHA256      ECDH/MLKEM ChaCha20    256      TLS_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "cipher-tls1_3_x1301",
+      "severity": "OK",
+      "finding": "TLSv1.3   x1301   TLS_AES_128_GCM_SHA256            ECDH/MLKEM AESGCM      128      TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "supportedciphers_TLSv1_3",
+      "severity": "INFO",
+      "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "cipher_order",
+      "severity": "LOW",
+      "finding": "NOT a server cipher order configured"
+     },
+     {
+      "id": "FS",
+      "severity": "OK",
+      "finding": "offered"
+     },
+     {
+      "id": "FS_ciphers",
+      "severity": "INFO",
+      "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 ECDHE-RSA-AES256-SHA DHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-CHACHA20-POLY1305 DHE-RSA-CHACHA20-POLY1305 DHE-RSA-AES256-CCM8 DHE-RSA-AES256-CCM DHE-RSA-AES256-SHA256 DHE-RSA-AES256-SHA ECDHE-RSA-CAMELLIA256-SHA384 DHE-RSA-CAMELLIA256-SHA256 DHE-RSA-CAMELLIA256-SHA DHE-RSA-ARIA256-GCM-SHA384 ECDHE-ARIA256-GCM-SHA384 TLS_AES_128_GCM_SHA256 ECDHE-RSA-AES128-GCM-SHA256 ECDHE-RSA-AES128-SHA256 ECDHE-RSA-AES128-SHA DHE-RSA-AES128-GCM-SHA256 DHE-RSA-AES128-CCM8 DHE-RSA-AES128-CCM DHE-RSA-AES128-SHA256 DHE-RSA-AES128-SHA ECDHE-RSA-CAMELLIA128-SHA256 DHE-RSA-CAMELLIA128-SHA256 DHE-RSA-CAMELLIA128-SHA DHE-RSA-ARIA128-GCM-SHA256 ECDHE-ARIA128-GCM-SHA256"
+     },
+     {
+      "id": "FS_KEMs",
+      "severity": "OK",
+      "finding": "SecP256r1MLKEM768 X25519MLKEM768"
+     },
+     {
+      "id": "FS_ECDHE_curves",
+      "severity": "OK",
+      "finding": "prime256v1 secp384r1 secp521r1 X25519 X448"
+     },
+     {
+      "id": "DH_groups",
+      "severity": "OK",
+      "finding": "ffdhe2048 ffdhe3072"
+     },
+     {
+      "id": "FS_TLS12_sig_algs",
+      "severity": "LOW",
+      "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256 RSA+SHA512 RSA+SHA384 RSA+SHA256 RSA+SHA224 RSA+SHA1"
+     },
+     {
+      "id": "FS_TLS13_sig_algs",
+      "severity": "INFO",
+      "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256"
+     },
+     {
+      "id": "TLS_extensions",
+      "severity": "INFO",
+      "finding": "'max fragment length/#1' 'supported_groups/#10' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'encrypt-then-mac/#22' 'extended master secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'"
+     },
+     {
+      "id": "TLS_session_ticket",
+      "severity": "INFO",
+      "finding": "valid for 7200 seconds only (<daily)"
+     },
+     {
+      "id": "SSL_sessionID_support",
+      "severity": "INFO",
+      "finding": "yes"
+     },
+     {
+      "id": "sessionresumption_ticket",
+      "severity": "INFO",
+      "finding": "supported"
+     },
+     {
+      "id": "sessionresumption_ID",
+      "severity": "INFO",
+      "finding": "not supported"
+     },
+     {
+      "id": "TLS_timestamp",
+      "severity": "INFO",
+      "finding": "random"
+     },
+     {
+      "id": "certificate_compression",
+      "severity": "INFO",
+      "finding": "none"
+     },
+     {
+      "id": "clientAuth",
+      "severity": "INFO",
+      "finding": "none"
+     },
+     {
+      "id": "cert_numbers",
+      "severity": "INFO",
+      "finding": "1"
+     },
+     {
+      "id": "cert_signatureAlgorithm",
+      "severity": "OK",
+      "finding": "SHA256 with RSA"
+     },
+     {
+      "id": "cert_keySize",
+      "severity": "INFO",
+      "finding": "RSA 2048 bits (exponent is 65537)"
+     },
+     {
+      "id": "cert_keyUsage",
+      "severity": "INFO",
+      "finding": "No server key usage information"
+     },
+     {
+      "id": "cert_extKeyUsage",
+      "severity": "INFO",
+      "finding": "No server extended key usage information"
+     },
+     {
+      "id": "cert_serialNumber",
+      "severity": "INFO",
+      "finding": "72FA9F560B59033C41629800F802A4FF7D1E4680"
+     },
+     {
+      "id": "cert_serialNumberLen",
+      "severity": "INFO",
+      "finding": "20"
+     },
+     {
+      "id": "cert_fingerprintSHA1",
+      "severity": "INFO",
+      "finding": "9A91200E13D261887F9248A557A5574EE5563E00"
+     },
+     {
+      "id": "cert_fingerprintSHA256",
+      "severity": "INFO",
+      "finding": "24187C6793724668AC4D63DF10DAD3AA2ED3FA09EA2305844BA1592F52182182"
+     },
+     {
+      "id": "cert",
+      "severity": "INFO",
+      "finding": "-----BEGIN CERTIFICATE-----\\nMIIDJTCCAg2gAwIBAgIUcvqfVgtZAzxBYpgA+AKk/30eRoAwDQYJKoZIhvcNAQELBQAwFDESMBAGA1UEAwwJbG9jYWxob3N0MB4XDTI2MTIyNTA2MDMwNFoXDTI3MDMyNTA2MDMwNFowFDESMBAGA1UEAwwJbG9jYWxob3N0MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAma66U7qQ+oXlrljSguMgXgbSXr68A6vmqYDQpUf2Rjzcc5AS/1qIRneNb3PR5E4Bir0n8QdIpopgbM6OZHp8kJlAabTNaNgmjbrt7mRPiMgMmidL8x71dg8a4de3xZ++J6RyhjvsNSc1ffPXH5PlH1mnae9WbPB8wrQSRWvoT32uHfhFCao4jAvuc0RG54BeQ0ym6RaQ3Gd8S7DLjruvTbEDlaxesYh8mL0k4+JqxvLqFn21d9PN+X+ii5/EjR8aDevEUAa8nQAjpZj20GZPbyi5YQ2ubDB45fYpnkQJFRbceP4AFN0WbbrbmByYJ1f/hQ9LCWUlW40kB+B4lVmgIQIDAQABo28wbTAdBgNVHQ4EFgQU8dHg2fGqXAKIKAdhCrB7pGvoTCgwHwYDVR0jBBgwFoAU8dHg2fGqXAKIKAdhCrB7pGvoTCgwDwYDVR0TAQH/BAUwAwEB/zAaBgNVHREEEzARgglsb2NhbGhvc3SHBH8AAAEwDQYJKoZIhvcNAQELBQADggEBAC4KUln2UO5GL45C+voEuaUzztd7boo6pMK58ndt24TPRI24GzkCsup6X7NXnqP1p4UyCp15+LNXuaYCtZrHhlo/pP6A3E6VoOQ+nuxqP5QWzcg2wlpKo869KnHHmMR4Boc4NE1NzYEJrlSnHsHP8Mh+sPb1sbOWkGdmzQHU2AbRcaekoRRMEX7A9EvLZ+chcjbuZZNWuFGi8FBR6YFLg6j47/ERweCZTrU+LRRjNABK1TbvRLdHo2sRF4K6y8Ti3fiaYF6sbCLs95oZlMY/jUk4W1WDPN7TSJCCvsV4K3+0EM+QlJasIEl+cq9KwzF7O/HSVH8dOaPlgpib7fYMILA=\\n-----END CERTIFICATE-----"
+     },
+     {
+      "id": "cert_commonName",
+      "severity": "OK",
+      "finding": "localhost"
+     },
+     {
+      "id": "cert_commonName_wo_SNI",
+      "severity": "INFO",
+      "finding": "localhost"
+     },
+     {
+      "id": "cert_subjectAltName",
+      "severity": "INFO",
+      "finding": "localhost 127.0.0.1"
+     },
+     {
+      "id": "cert_trust",
+      "severity": "OK",
+      "finding": "Ok via SAN and CN (same w/o SNI)"
+     },
+     {
+      "id": "cert_chain_of_trust",
+      "severity": "CRITICAL",
+      "finding": "failed (self signed)."
+     },
+     {
+      "id": "cert_certificatePolicies_EV",
+      "severity": "INFO",
+      "finding": "no"
+     },
+     {
+      "id": "cert_expirationStatus",
+      "severity": "OK",
+      "finding": "89 >= 60 days"
+     },
+     {
+      "id": "cert_notBefore",
+      "severity": "INFO",
+      "finding": "2026-12-25 06:03"
+     },
+     {
+      "id": "cert_notAfter",
+      "severity": "OK",
+      "finding": "2027-03-25 06:03"
+     },
+     {
+      "id": "cert_extlifeSpan",
+      "severity": "OK",
+      "finding": "certificate has no extended life time according to browser forum"
+     },
+     {
+      "id": "cert_eTLS",
+      "severity": "INFO",
+      "finding": "not present"
+     },
+     {
+      "id": "cert_crlDistributionPoints",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "cert_ocspURL",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "cert_revocation",
+      "severity": "HIGH",
+      "finding": "Neither CRL nor OCSP URI provided"
+     },
+     {
+      "id": "OCSP_stapling",
+      "severity": "INFO",
+      "finding": "not offered"
+     },
+     {
+      "id": "cert_mustStapleExtension",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "DNS_CAArecord",
+      "severity": "INFO",
+      "finding": "check skipped as instructed"
+     },
+     {
+      "id": "certificate_transparency",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "certs_countServer",
+      "severity": "INFO",
+      "finding": "1"
+     },
+     {
+      "id": "certs_list_ordering_problem",
+      "severity": "INFO",
+      "finding": "no"
+     },
+     {
+      "id": "cert_caIssuers",
+      "severity": "INFO",
+      "finding": "localhost"
+     },
+     {
+      "id": "intermediate_cert_badOCSP",
+      "severity": "OK",
+      "finding": "intermediate certificate(s) is/are ok"
+     },
+     {
+      "id": "HTTP_status_code",
+      "severity": "INFO",
+      "finding": "200 OK ('/')"
+     },
+     {
+      "id": "HTTP_clock_skew",
+      "severity": "INFO",
+      "finding": "0 seconds from localtime"
+     },
+     {
+      "id": "HTTP_headerTime",
+      "severity": "INFO",
+      "finding": "1798179531"
+     },
+     {
+      "id": "HSTS",
+      "severity": "LOW",
+      "finding": "not offered"
+     },
+     {
+      "id": "HPKP",
+      "severity": "INFO",
+      "finding": "No support for HTTP Public Key Pinning"
+     },
+     {
+      "id": "banner_server",
+      "severity": "INFO",
+      "finding": "stand"
+     },
+     {
+      "id": "banner_application",
+      "severity": "INFO",
+      "finding": "No application banner found"
+     },
+     {
+      "id": "cookie_count",
+      "severity": "INFO",
+      "finding": "0 at '/'"
+     },
+     {
+      "id": "security_headers",
+      "severity": "MEDIUM",
+      "finding": "--"
+     },
+     {
+      "id": "banner_reverseproxy",
+      "severity": "INFO",
+      "finding": "--"
+     },
+     {
+      "id": "secure_renego",
+      "severity": "OK",
+      "finding": "supported"
+     },
+     {
+      "id": "secure_client_renego",
+      "severity": "OK",
+      "finding": "not vulnerable, mitigated"
+     },
+     {
+      "id": "CRIME_TLS",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "BREACH",
+      "severity": "OK",
+      "finding": "not vulnerable, no gzip/deflate/compress/br HTTP compression  - only supplied '/' tested"
+     },
+     {
+      "id": "POODLE_SSL",
+      "severity": "OK",
+      "finding": "not vulnerable, no SSLv3"
+     },
+     {
+      "id": "fallback_SCSV",
+      "severity": "OK",
+      "finding": "supported"
+     },
+     {
+      "id": "SWEET32",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "FREAK",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "DROWN",
+      "severity": "OK",
+      "finding": "not vulnerable on this host and port"
+     },
+     {
+      "id": "DROWN_hint",
+      "severity": "INFO",
+      "finding": "Make sure you don't use this certificate elsewhere with SSLv2 enabled services, see https://search.censys.io/search?resource=hosts&virtual_hosts=INCLUDE&q=24187C6793724668AC4D63DF10DAD3AA2ED3FA09EA2305844BA1592F52182182"
+     },
+     {
+      "id": "LOGJAM-common_primes",
+      "severity": "INFO",
+      "finding": "RFC7919/ffdhe2048"
+     },
+     {
+      "id": "LOGJAM",
+      "severity": "OK",
+      "finding": "not vulnerable, no DH EXPORT ciphers,"
+     },
+     {
+      "id": "BEAST_CBC_TLS1",
+      "severity": "MEDIUM",
+      "finding": "ECDHE-RSA-AES256-SHA DHE-RSA-AES256-SHA DHE-RSA-CAMELLIA256-SHA AES256-SHA CAMELLIA256-SHA ECDHE-RSA-AES128-SHA DHE-RSA-AES128-SHA DHE-RSA-CAMELLIA128-SHA AES128-SHA CAMELLIA128-SHA"
+     },
+     {
+      "id": "BEAST",
+      "severity": "LOW",
+      "finding": "VULNERABLE -- but also supports higher protocols  TLSv1.1 TLSv1.2 (likely mitigated)"
+     },
+     {
+      "id": "LUCKY13",
+      "severity": "LOW",
+      "finding": "potentially vulnerable, uses obsolete TLS CBC ciphers"
+     },
+     {
+      "id": "winshock",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "RC4",
+      "severity": "OK",
+      "finding": "not vulnerable"
+     },
+     {
+      "id": "clientsimulation-android_70",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES128-GCM-SHA256"
+     },
+     {
+      "id": "clientsimulation-android_81",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES128-GCM-SHA256"
+     },
+     {
+      "id": "clientsimulation-android_90",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-android_X",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-android_11_12",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-android_13_14",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-android_15",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-chrome_101_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-chromium_137_win11",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-firefox_100_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-firefox_137_win11",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-ie_8_win7",
+      "severity": "INFO",
+      "finding": "TLSv1.0 AES128-SHA"
+     },
+     {
+      "id": "clientsimulation-ie_11_win7",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES256-SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_11_win81",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES256-SHA384"
+     },
+     {
+      "id": "clientsimulation-ie_11_winphone81",
+      "severity": "INFO",
+      "finding": "TLSv1.2 AES128-SHA256"
+     },
+     {
+      "id": "clientsimulation-ie_11_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-edge_15_win10",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-edge_101_win10_21h2",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-edge_133_win11_23h2",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-safari_184_ios_184",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-safari_154_osx_1231",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-safari_184_osx_154",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-java_7u25",
+      "severity": "INFO",
+      "finding": "TLSv1.0 ECDHE-RSA-AES128-SHA"
+     },
+     {
+      "id": "clientsimulation-java_80442",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_1102",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-java_1703",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-java_2106",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-go_1178",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "clientsimulation-libressl_336",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_CHACHA20_POLY1305_SHA256"
+     },
+     {
+      "id": "clientsimulation-openssl_102e",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_111d",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_315",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-openssl_350",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_256_GCM_SHA384"
+     },
+     {
+      "id": "clientsimulation-apple_mail_16_0",
+      "severity": "INFO",
+      "finding": "TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384"
+     },
+     {
+      "id": "clientsimulation-thunderbird_91_9",
+      "severity": "INFO",
+      "finding": "TLSv1.3 TLS_AES_128_GCM_SHA256"
+     },
+     {
+      "id": "rating_spec",
+      "severity": "INFO",
+      "finding": "SSL Labs's 'SSL Server Rating Guide' (version 2009r from 2025-05-16)"
+     },
+     {
+      "id": "rating_doc",
+      "severity": "INFO",
+      "finding": "https://github.com/ssllabs/research/wiki/SSL-Server-Rating-Guide"
+     },
+     {
+      "id": "protocol_support_score",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "protocol_support_score_weighted",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "key_exchange_score",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "key_exchange_score_weighted",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "cipher_strength_score",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "cipher_strength_score_weighted",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "final_score",
+      "severity": "INFO",
+      "finding": "0"
+     },
+     {
+      "id": "overall_grade",
+      "severity": "CRITICAL",
+      "finding": "T"
+     },
+     {
+      "id": "grade_cap_reason_1",
+      "severity": "INFO",
+      "finding": "Grade capped to T. Issues with chain of trust (self signed)"
+     },
+     {
+      "id": "grade_cap_reason_2",
+      "severity": "INFO",
+      "finding": "Grade capped to B. TLS 1.1 offered"
+     },
+     {
+      "id": "grade_cap_reason_3",
+      "severity": "INFO",
+      "finding": "Grade capped to B. TLS 1.0 offered"
+     },
+     {
+      "id": "rating_note",
+      "severity": "INFO",
+      "finding": "Heartbleed, CCS, Ticketbleed, ROBOT are not part of this grade: those probes are not sent"
+     },
+     {
+      "id": "scanTime",
+      "severity": "INFO",
+      "finding": "1"
+     }
+    ]
+   }
+  }
+ ]
+}
