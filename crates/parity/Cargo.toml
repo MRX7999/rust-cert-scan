@@ -15,7 +15,7 @@ workspace = true
 aes = "0.8"
 des = "0.8"
 hmac = "0.12"
-md-5 = "0.10"
+md-5 = "0.11"
 miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
 ml-kem = { version = "0.3", default-features = false, features = ["hazmat"] }
 net.workspace = true
