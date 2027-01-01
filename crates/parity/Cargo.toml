@@ -14,7 +14,7 @@ workspace = true
 [dependencies]
 aes = "0.8"
 des = "0.8"
-hmac = "0.12"
+hmac = "0.13"
 md-5 = "0.10"
 miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
 ml-kem = { version = "0.3", default-features = false, features = ["hazmat"] }
